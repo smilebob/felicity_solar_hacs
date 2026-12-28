@@ -38,6 +38,14 @@ except ImportError:
     ha_const.UnitOfEnergy.KILO_WATT_HOUR = "kWh"
     ha_const.UnitOfTemperature = MagicMock()
     ha_const.UnitOfTemperature.CELSIUS = "°C"
+    ha_const.UnitOfFrequency = MagicMock()
+    ha_const.UnitOfFrequency.HERTZ = "Hz"
+    ha_const.UnitOfApparentPower = MagicMock()
+    ha_const.UnitOfApparentPower.VOLT_AMPERE = "VA"
+    ha_exceptions = types.ModuleType("homeassistant.exceptions")
+    class ConfigEntryAuthFailed(Exception):
+        pass
+    ha_exceptions.ConfigEntryAuthFailed = ConfigEntryAuthFailed
     ha_sensor = types.ModuleType("homeassistant.components.sensor")
     ha_sensor.SensorDeviceClass = MagicMock()
     ha_sensor.SensorStateClass = MagicMock()
@@ -76,13 +84,14 @@ except ImportError:
     sys.modules["homeassistant.components.sensor"] = ha_sensor
     sys.modules["homeassistant.helpers"] = MagicMock()
     sys.modules["homeassistant.helpers.update_coordinator"] = ha_coord
+    sys.modules["homeassistant.exceptions"] = ha_exceptions
     sys.modules["jwt"] = MagicMock()
     sys.modules["Crypto"] = MagicMock()
     sys.modules["Crypto.PublicKey"] = MagicMock()
     sys.modules["Crypto.Cipher"] = MagicMock()
     sys.modules["aiohttp"] = MagicMock()
 
-sys.path.insert(0, "/home/pierre/Projets/felicity_solar_hacs")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from custom_components.felicity_solar.coordinator import (
     _parse_cell_voltage,

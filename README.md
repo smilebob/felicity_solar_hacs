@@ -3,7 +3,7 @@
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg?style=for-the-badge)](https://github.com/smilebob/felicity_solar_hacs)
 [![GitHub Release](https://img.shields.io/github/v/release/smilebob/felicity_solar_hacs?style=for-the-badge&color=brightgreen)](https://github.com/smilebob/felicity_solar_hacs/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![HA Compatibility](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-blue.svg?style=for-the-badge&logo=home-assistant)](https://www.home-assistant.io)
+[![HA Compatibility](https://img.shields.io/badge/Home%20Assistant-2026.02.2%2B-blue.svg?style=for-the-badge&logo=home-assistant)](https://www.home-assistant.io)
 [![Python Version](https://img.shields.io/badge/Python-3.12%2B-yellow.svg?style=for-the-badge&logo=python)](https://www.python.org)
 
 > [!NOTE]
@@ -86,7 +86,7 @@ Control inverter parameters directly from Home Assistant cards, automations, or 
 
 ### 🔌 5. Home Assistant Services (`services.yaml`)
 * `felicity_solar.set_device_setting`: Send custom parameter payloads to your inverter.
-* `felicity_solar.set_eco_rule`: Program automated Time-of-Use (TOU) or ECO schedules (Rules 1 to 6) with customizable start/stop times, power, and target SOC.
+* `felicity_solar.set_eco_rule`: Program automated Time-of-Use (TOU) or ECO schedules (Rules 1 to 6) with customizable start/stop times, power, target SOC, voltage, date range (`start_day`/`stop_day`), and active weekdays (`days_of_effective_week`).
 * `felicity_solar.query_energy_data`: Query historical production/consumption aggregates by day, month, year, or lifetime.
 * `felicity_solar.query_history_data`: Query real-time historical snapshot records.
 
@@ -190,3 +190,27 @@ This integration was originally conceived, designed, and created by **Matheus Ta
 * **[Fábio Matavelli / @fabiomatavelli](https://github.com/fabiomatavelli)**: Lithium battery telemetry contributions (PR #1).
 * **[viprosite/vue-element-admin-simple](https://github.com/viprosite/vue-element-admin-simple)**: Essential frontend reference for Felicity Solar dashboard data structures (`actualIVGM.vue`, `actualBattery.vue`).
 * **[johanmeijer/grott](https://github.com/johanmeijer/grott)**: Open-source solar telemetry mapping standards.
+
+---
+
+## System Overview
+Home Assistant custom component repository (`hacs.json` name: `Felicity Solar Integration (Smilebob)`) with no root source modules. All runtime integration code resides under `custom_components/felicity_solar/` (`cloud_polling`, v1.1.4), exposing telemetry sensors, writable inverter controls, and 4 Home Assistant services backed by the Felicity Solar Shine cloud API and OpenAPI.
+
+## Subdirectories & System Boundaries
+- custom_components: [./custom_components/README.md](./custom_components/README.md) - Container for the Home Assistant custom integration (`felicity_solar`).
+
+## Global Invariants
+- `[custom_components/felicity_solar/__init__.py:async_setup_entry]` Integration stores coordinators under `hass.data["felicity_solar"][entry.entry_id]`, completes the first refresh before forwarding platform setup (`sensor`, `select`, `number`, `switch`), and registers the 4 HA services once per domain; `[custom_components/felicity_solar/__init__.py:async_unload_entry]` removes services only when the last config entry unloads.
+- `[custom_components/felicity_solar/api.py:create_felicity_client_session]` All HTTP calls use a session with TLS verification disabled (`aiohttp.TCPConnector(ssl=False)`) and no explicit request timeout.
+- `[custom_components/felicity_solar/api.py:FelicitySolarAPI._handle_permission_denied]` OpenAPI permission error code `2001528` flips `has_openapi_permissions = False`, short-circuiting subsequent OpenAPI read/write calls (including `set_device_setting`) and skipping creation of `number`/`select`/`switch` control entities (`[custom_components/felicity_solar/number.py:async_setup_entry]`, `[custom_components/felicity_solar/select.py:async_setup_entry]`, `[custom_components/felicity_solar/switch.py:async_setup_entry]`).
+- `[custom_components/felicity_solar/api.py:FelicitySolarAPI]` Core API methods recursively retry on response codes `(999, 998)` after `_login()` with no retry cap or backoff; token state and `"data/felicitySolarToken.json"` access are unguarded by locks.
+- `[custom_components/felicity_solar/coordinator.py:FelicitySolarCoordinator._async_update_data]` Non-battery devices are normalized as `DeviceTypeEnum.HIGH_FREQUENCY_INVERTER`; per-device non-auth failures are isolated so healthy devices still update, `[custom_components/felicity_solar/api.py:FelicityAuthError]` propagates to raise `ConfigEntryAuthFailed` (triggering Home Assistant reauthentication), and other top-level failures raise `UpdateFailed`.
+
+## Global Side Effects
+- **External Cloud Services**: `[custom_components/felicity_solar/api.py:FelicitySolarAPI]` performs HTTPS GET/POST requests to `shine.felicitysolar.com` (JS bundle scraping for RSA public key) and `shine-api.felicitysolar.com` (auth, token refresh, device list, snapshots, basic info, warnings, settings read/write, energy, and history).
+- **Local Disk Persistence**: `[custom_components/felicity_solar/api.py:FelicitySolarAPI._write_token_file_sync]` / `[custom_components/felicity_solar/api.py:FelicitySolarAPI._read_token_file_sync]` persist and read plaintext JWT tokens and email at relative path `"data/felicitySolarToken.json"`.
+- **Home Assistant State & Registries**: `[custom_components/felicity_solar/__init__.py:async_setup_entry]`, platform `async_setup_entry` handlers, and control entity write methods mutate `hass.data["felicity_solar"]`, register/remove services and entities, update config entries on reauth, and trigger remote device writes followed by coordinator refreshes.
+
+## System Verification
+- Run: `python3 -m unittest discover -s tests -v`
+- Syntax check: `python3 -m py_compile custom_components/felicity_solar/*.py`

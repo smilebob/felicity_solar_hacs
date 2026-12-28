@@ -88,6 +88,52 @@ set_eco_rule:
           min: 0
           max: 100
           step: 1
+    voltage:
+      name: Target Voltage (V)
+      description: Target battery voltage in Volts (48 to 60 V).
+      required: false
+      example: 54.0
+      selector:
+        number:
+          min: 48
+          max: 60
+          step: 0.1
+    start_day:
+      name: Start Day
+      description: Schedule start date in MM:DD format.
+      required: false
+      example: "01:01"
+      selector:
+        text:
+    stop_day:
+      name: Stop Day
+      description: Schedule stop date in MM:DD format.
+      required: false
+      example: "12:31"
+      selector:
+        text:
+    days_of_effective_week:
+      name: Days of Effective Week
+      description: Days of the week when the rule is active.
+      required: false
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: Monday
+              value: "MONDAY"
+            - label: Tuesday
+              value: "TUESDAY"
+            - label: Wednesday
+              value: "WEDNESDAY"
+            - label: Thursday
+              value: "THURSDAY"
+            - label: Friday
+              value: "FRIDAY"
+            - label: Saturday
+              value: "SATURDAY"
+            - label: Sunday
+              value: "SUNDAY"
 
 query_energy_data:
   name: Query Historical Energy Data

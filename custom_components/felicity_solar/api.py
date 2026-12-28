@@ -15,6 +15,10 @@ import aiohttp
 _LOGGER = logging.getLogger(__name__)
 
 
+class FelicityAuthError(ValueError):
+    """Raised when Felicity Cloud rejects credentials or reports an inactive account."""
+
+
 def create_felicity_client_session(hass=None) -> aiohttp.ClientSession:
     """Create an aiohttp ClientSession with SSL verification disabled.
 
@@ -147,6 +151,8 @@ class FelicitySolarAPI:
                 else:
                     body = await response.text()
                     _LOGGER.warning("Basic info query for %s returned HTTP %s: %s", device_sn, response.status, body)
+        except FelicityAuthError:
+            raise
         except Exception as err:
             _LOGGER.warning("Failed to fetch basic info for device %s: %s", device_sn, err)
         return {}
@@ -188,6 +194,8 @@ class FelicitySolarAPI:
                 else:
                     body = await response.text()
                     _LOGGER.warning("Warning query for %s returned HTTP %s: %s", device_sn, response.status, body)
+        except FelicityAuthError:
+            raise
         except Exception as err:
             _LOGGER.warning("Failed to fetch warnings for device %s: %s", device_sn, err)
         return []
@@ -257,6 +265,8 @@ class FelicitySolarAPI:
                 else:
                     body = await response.text()
                     _LOGGER.warning("Settings query for %s returned HTTP %s: %s", device_sn, response.status, body)
+        except FelicityAuthError:
+            raise
         except Exception as err:
             _LOGGER.warning("Failed to fetch settings for device %s: %s", device_sn, err)
         return {}
@@ -295,11 +305,14 @@ class FelicitySolarAPI:
                     elif code == 1006051:
                         _LOGGER.error("Failed to send command to device %s (code 1006051) — device may be offline or unreachable", device_sn)
                     elif code == 2001528:
-                        _LOGGER.error("Insufficient permissions to set parameters on device %s (code 2001528)", device_sn)
+                        self._handle_permission_denied(device_sn, "set device setting")
+                        return False
                     else:
                         _LOGGER.error("Setting command failed for %s (code %s): %s", device_sn, code, data.get("message"))
                 else:
                     _LOGGER.error("HTTP error %s when setting parameters on %s", response.status, device_sn)
+        except FelicityAuthError:
+            raise
         except Exception as err:
             _LOGGER.error("Exception when sending setting command to device %s: %s", device_sn, err)
         return False
@@ -350,6 +363,8 @@ class FelicitySolarAPI:
                         return {}
                     else:
                         _LOGGER.debug("Energy data query returned code %s for %s: %s", code, device_sn, data.get("message"))
+        except FelicityAuthError:
+            raise
         except Exception as err:
             _LOGGER.warning("Failed to fetch energy data for device %s: %s", device_sn, err)
         return {}
@@ -396,6 +411,8 @@ class FelicitySolarAPI:
                         return {}
                     else:
                         _LOGGER.debug("History data query returned code %s for %s: %s", code, device_sn, data.get("message"))
+        except FelicityAuthError:
+            raise
         except Exception as err:
             _LOGGER.warning("Failed to fetch history data for device %s: %s", device_sn, err)
         return {}
@@ -596,10 +613,10 @@ class FelicitySolarAPI:
             code = data.get("code")
             if code == 1002006:
                 _LOGGER.error("Login failed — Incorrect password for %s", self.email)
-                raise ValueError("Wrong password (code 1002006).")
+                raise FelicityAuthError("Wrong password (code 1002006).")
             elif code == 1002001:
                 _LOGGER.error("Login failed — Account not activated for %s", self.email)
-                raise ValueError("Account not activated (code 1002001).")
+                raise FelicityAuthError("Account not activated (code 1002001).")
 
             res_data = data.get("data", {})
             bearer = res_data.get("token") if isinstance(res_data, dict) else None

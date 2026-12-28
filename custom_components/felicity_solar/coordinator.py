@@ -2,10 +2,11 @@ import json
 import logging
 import re
 from datetime import timedelta
+from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.core import HomeAssistant
 
-from .api import FelicitySolarAPI, DeviceTypeEnum, create_felicity_client_session
+from .api import FelicityAuthError, FelicitySolarAPI, DeviceTypeEnum, create_felicity_client_session
 from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
@@ -426,7 +427,7 @@ class FelicitySolarCoordinator(DataUpdateCoordinator):
                                 "connectedInverterSn": str(snapshot.get("invSn")) if snapshot.get("invSn") else None,
                                 "bmsCommunicationStatus": bms_status_str,
                                 "warnCount": warn_count,
-                                "lastWarnMsg": last_warn_msg,
+                                "warnMsg": last_warn_msg,
                             }
                         }
                     else:
@@ -635,6 +636,8 @@ class FelicitySolarCoordinator(DataUpdateCoordinator):
 
                     _LOGGER.debug("Data fetched successfully for %s (%s)", device_sn, device_type)
 
+                except FelicityAuthError:
+                    raise
                 except Exception as err:
                     _LOGGER.error("Failed to fetch snapshot for device %s: %s", device_sn, err)
                     continue
@@ -645,6 +648,9 @@ class FelicitySolarCoordinator(DataUpdateCoordinator):
             )
             return devices_data
 
+        except FelicityAuthError as err:
+            _LOGGER.error("Authentication failed for %s: %s", self.api.email, err)
+            raise ConfigEntryAuthFailed(f"Authentication failed: {err}") from err
         except Exception as err:
             _LOGGER.error("Update failed: %s", err)
             raise UpdateFailed(f"Error communicating with API: {err}")
