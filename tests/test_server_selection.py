@@ -242,7 +242,7 @@ class TestServerSelection(unittest.IsolatedAsyncioTestCase):
     def test_resolve_server_url_presets_and_custom(self):
         self.assertEqual(resolve_server_url(), SERVER_URLS[DEFAULT_SERVER])
         self.assertEqual(resolve_server_url(SERVER_INTERNATIONAL), "https://shine-api.felicitysolar.com")
-        self.assertEqual(resolve_server_url(SERVER_EUROPE), "https://open-api-eu.felicitysolar.com")
+        self.assertEqual(resolve_server_url(SERVER_EUROPE), "https://shine-api-eu.felicitysolar.com")
         self.assertEqual(
             resolve_server_url(SERVER_INTERNATIONAL, "  https://open-api.felicitysolar.com/  "),
             "https://open-api.felicitysolar.com",
@@ -277,18 +277,19 @@ class TestServerSelection(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(resolve_entry_server_url(data, options_custom), "https://custom.felicitysolar.com")
 
     def test_api_derives_all_endpoints_from_base_url(self):
-        eu_client = FelicitySolarAPI("user@example.com", "pw", MagicMock(), base_url="https://open-api-eu.felicitysolar.com/")
-        self.assertEqual(eu_client.base_url, "https://open-api-eu.felicitysolar.com")
-        self.assertEqual(eu_client.API_URL_DEVICE_LIST, "https://open-api-eu.felicitysolar.com/device/list_device_all_type")
-        self.assertEqual(eu_client.API_URL_DEVICE_SNAPSHOT, "https://open-api-eu.felicitysolar.com/device/get_device_snapshot")
-        self.assertEqual(eu_client.API_URL_USER_LOGIN, "https://open-api-eu.felicitysolar.com/userlogin")
-        self.assertEqual(eu_client.API_URL_REFRESH_TOKEN, "https://open-api-eu.felicitysolar.com/openApi/sec/refreshToken")
-        self.assertEqual(eu_client.API_URL_DEVICE_BASIC, "https://open-api-eu.felicitysolar.com/openApi/data/deviceDataBasic/")
-        self.assertEqual(eu_client.API_URL_DEVICE_WARN, "https://open-api-eu.felicitysolar.com/openApi/data/deviceDataWarn/")
-        self.assertEqual(eu_client.API_URL_DEVICE_SETTING, "https://open-api-eu.felicitysolar.com/openApi/cmd/deviceSetting")
-        self.assertEqual(eu_client.API_URL_DEVICE_SETTING_QUERY, "https://open-api-eu.felicitysolar.com/openApi/cmd/deviceSetting/")
-        self.assertEqual(eu_client.API_URL_DEVICE_ENERGY, "https://open-api-eu.felicitysolar.com/openApi/data/deviceDataEnergy")
-        self.assertEqual(eu_client.API_URL_DEVICE_HISTORY, "https://open-api-eu.felicitysolar.com/openApi/data/deviceDataHistory/")
+        eu_client = FelicitySolarAPI("user@example.com", "pw", MagicMock(), base_url="https://shine-api-eu.felicitysolar.com/")
+        self.assertEqual(eu_client.base_url, "https://shine-api-eu.felicitysolar.com")
+        self.assertEqual(eu_client.node_code, "EU")
+        self.assertEqual(eu_client.API_URL_DEVICE_LIST, "https://shine-api-eu.felicitysolar.com/device/list_device_all_type")
+        self.assertEqual(eu_client.API_URL_DEVICE_SNAPSHOT, "https://shine-api-eu.felicitysolar.com/device/get_device_snapshot")
+        self.assertEqual(eu_client.API_URL_USER_LOGIN, "https://shine-api-eu.felicitysolar.com/userlogin")
+        self.assertEqual(eu_client.API_URL_REFRESH_TOKEN, "https://shine-api-eu.felicitysolar.com/openApi/sec/refreshToken")
+        self.assertEqual(eu_client.API_URL_DEVICE_BASIC, "https://shine-api-eu.felicitysolar.com/openApi/data/deviceDataBasic/")
+        self.assertEqual(eu_client.API_URL_DEVICE_WARN, "https://shine-api-eu.felicitysolar.com/openApi/data/deviceDataWarn/")
+        self.assertEqual(eu_client.API_URL_DEVICE_SETTING, "https://shine-api-eu.felicitysolar.com/openApi/cmd/deviceSetting")
+        self.assertEqual(eu_client.API_URL_DEVICE_SETTING_QUERY, "https://shine-api-eu.felicitysolar.com/openApi/cmd/deviceSetting/")
+        self.assertEqual(eu_client.API_URL_DEVICE_ENERGY, "https://shine-api-eu.felicitysolar.com/openApi/data/deviceDataEnergy")
+        self.assertEqual(eu_client.API_URL_DEVICE_HISTORY, "https://shine-api-eu.felicitysolar.com/openApi/data/deviceDataHistory/")
 
     async def test_token_cache_isolated_by_email_and_base_url(self):
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -354,6 +355,23 @@ class TestServerSelection(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(FelicityServerRegionError) as ctx:
             await client._login()
         self.assertIsInstance(ctx.exception, FelicityAuthError)
+        self.assertEqual(session.post.call_args.kwargs["headers"]["Node"], "INT")
+
+        # Device list sends Node header and handles 999 re-auth + 1006062 region error
+        eu_session = MagicMock()
+        eu_session.post = MagicMock(
+            side_effect=[
+                _AsyncResponseCM(200, {"code": 999, "message": "expired"}),
+                _AsyncResponseCM(200, {"code": 200, "data": {"dataList": [{"deviceSn": "SN_EU_1"}]}}),
+            ]
+        )
+        eu_client = FelicitySolarAPI("user@example.com", "pw", eu_session, base_url=SERVER_URLS[SERVER_EUROPE], node_code="EU")
+        eu_client.bearer_token = "Bearer_old"
+        eu_client._login = AsyncMock()
+        await eu_client._load_devices_serial_numbers()
+        eu_client._login.assert_awaited_once()
+        self.assertEqual(eu_client.devices_serial_numbers, ["SN_EU_1"])
+        self.assertEqual(eu_session.post.call_args.kwargs["headers"]["Node"], "EU")
 
         coord = FelicitySolarCoordinator.__new__(FelicitySolarCoordinator)
         coord.api = MagicMock()
@@ -407,9 +425,10 @@ class TestServerSelection(unittest.IsolatedAsyncioTestCase):
         hass.config_entries.async_reload.assert_awaited_once_with("entry_1")
         coord.async_request_refresh.assert_not_awaited()
 
-        # 3. Coordinator present with SAME base_url -> updates interval & refreshes without reload
+        # 3. Coordinator present with SAME base_url and node_code -> updates interval & refreshes without reload
         hass.config_entries.async_reload.reset_mock()
         coord.api.base_url = SERVER_URLS[SERVER_EUROPE]
+        coord.api.node_code = "EU"
         await async_update_options(hass, entry)
         hass.config_entries.async_reload.assert_not_awaited()
         self.assertEqual(coord.update_interval.total_seconds(), 60)
@@ -434,9 +453,9 @@ class TestServerSelection(unittest.IsolatedAsyncioTestCase):
                     patch("custom_components.felicity_solar.config_flow.create_felicity_client_session", return_value=session),
                     patch("custom_components.felicity_solar.config_flow.FelicitySolarAPI", return_value=api_instance) as mock_api_cls,
                 ):
-                    result = await _validate_credentials(MagicMock(), "a@b.com", "pw", SERVER_URLS[SERVER_EUROPE])
+                    result = await _validate_credentials(MagicMock(), "a@b.com", "pw", SERVER_URLS[SERVER_EUROPE], "EU")
                 self.assertEqual(result, expected)
-                mock_api_cls.assert_called_once_with("a@b.com", "pw", session, base_url=SERVER_URLS[SERVER_EUROPE])
+                mock_api_cls.assert_called_once_with("a@b.com", "pw", session, base_url=SERVER_URLS[SERVER_EUROPE], node_code="EU")
                 session.close.assert_awaited_once()
 
     async def test_config_flow_user_step_validation_and_creation(self):
@@ -570,7 +589,7 @@ class TestServerSelection(unittest.IsolatedAsyncioTestCase):
                 CONF_SERVER: SERVER_EUROPE,
                 CONF_CUSTOM_SERVER_URL: "",
             })
-        mock_val.assert_awaited_once_with(handler.hass, "a@b.com", "pw", SERVER_URLS[SERVER_EUROPE])
+        mock_val.assert_awaited_once_with(handler.hass, "a@b.com", "pw", SERVER_URLS[SERVER_EUROPE], "EU")
         self.assertEqual(res_fail["type"], "form")
         self.assertEqual(res_fail["errors"], {"base": "wrong_server"})
 

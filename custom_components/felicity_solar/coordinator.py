@@ -220,6 +220,7 @@ class FelicitySolarCoordinator(DataUpdateCoordinator):
         password: str,
         update_interval: int,
         base_url: str | None = None,
+        node_code: str | None = None,
     ):
         super().__init__(
             hass,
@@ -233,6 +234,7 @@ class FelicitySolarCoordinator(DataUpdateCoordinator):
             password=password,
             session=self._session,
             base_url=base_url,
+            node_code=node_code,
         )
         self._unsupported_cells_logged: set[str] = set()
 

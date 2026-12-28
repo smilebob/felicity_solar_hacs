@@ -16,6 +16,7 @@ from .const import (
     SERVER_INTERNATIONAL,
     SERVER_EUROPE,
     DEFAULT_SERVER,
+    resolve_node_code,
     resolve_server_url,
     resolve_entry_server_url,
 )
@@ -52,11 +53,13 @@ DATA_SCHEMA = vol.Schema({
 })
 
 
-async def _validate_credentials(hass, email: str, password: str, base_url: str) -> str | None:
+async def _validate_credentials(
+    hass, email: str, password: str, base_url: str, node_code: str | None = None
+) -> str | None:
     """Validate credentials against the target server, returning an error key or None on success."""
     session = create_felicity_client_session(hass)
     try:
-        api = FelicitySolarAPI(email, password, session, base_url=base_url)
+        api = FelicitySolarAPI(email, password, session, base_url=base_url, node_code=node_code)
         await api.initialize()
         return None
     except FelicityServerRegionError as err:
@@ -100,7 +103,8 @@ class FelicitySolarConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             except ValueError:
                 errors["base"] = "invalid_server_url"
             else:
-                error_key = await _validate_credentials(self.hass, email, password, base_url)
+                node_code = resolve_node_code(server, base_url)
+                error_key = await _validate_credentials(self.hass, email, password, base_url, node_code)
                 if error_key is None:
                     entry_data = {
                         CONF_EMAIL: email,
@@ -154,7 +158,8 @@ class FelicitySolarConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             except ValueError:
                 errors["base"] = "invalid_server_url"
             else:
-                error_key = await _validate_credentials(self.hass, email, new_password, base_url)
+                node_code = resolve_node_code(server, base_url)
+                error_key = await _validate_credentials(self.hass, email, new_password, base_url, node_code)
                 if error_key is None:
                     updated_data = {
                         **entry.data,
@@ -227,13 +232,16 @@ class FelicitySolarOptionsFlowHandler(config_entries.OptionsFlow):
                 errors["base"] = "invalid_server_url"
             else:
                 old_base_url = resolve_entry_server_url(entry.data, entry.options)
+                new_node_code = resolve_node_code(server, new_base_url)
+                old_node_code = resolve_node_code(current_server, old_base_url)
                 error_key = None
-                if new_base_url != old_base_url:
+                if new_base_url != old_base_url or new_node_code != old_node_code:
                     error_key = await _validate_credentials(
                         self.hass,
                         entry.data[CONF_EMAIL],
                         entry.data[CONF_PASSWORD],
                         new_base_url,
+                        new_node_code,
                     )
                 if error_key is None:
                     normalized_options = {

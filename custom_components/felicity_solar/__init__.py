@@ -10,6 +10,7 @@ from .const import (
     CONF_PASSWORD,
     CONF_UPDATE_INTERVAL,
     DEFAULT_UPDATE_INTERVAL,
+    resolve_entry_node_code,
     resolve_entry_server_url,
 )
 from .coordinator import FelicitySolarCoordinator
@@ -53,8 +54,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     password = entry.data[CONF_PASSWORD]
     update_interval = int(entry.options.get(CONF_UPDATE_INTERVAL, entry.data.get(CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL)))
     base_url = resolve_entry_server_url(entry.data, entry.options)
+    node_code = resolve_entry_node_code(entry.data, entry.options)
 
-    _LOGGER.info("Update interval set to %d seconds (server=%s)", update_interval, base_url)
+    _LOGGER.info("Update interval set to %d seconds (server=%s, node=%s)", update_interval, base_url, node_code)
 
     # Boot up the background worker
     coordinator = FelicitySolarCoordinator(
@@ -63,6 +65,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         password=password,
         update_interval=update_interval,
         base_url=base_url,
+        node_code=node_code,
     )
 
     # Listen for options changes (update interval adjustment)
@@ -180,16 +183,22 @@ async def async_update_options(hass: HomeAssistant, entry: ConfigEntry) -> None:
         return
 
     new_base_url = resolve_entry_server_url(entry.data, entry.options)
+    new_node_code = resolve_entry_node_code(entry.data, entry.options)
     if not coordinator or not isinstance(coordinator, FelicitySolarCoordinator):
         _LOGGER.info("Coordinator not registered for entry %s; reloading integration", entry.entry_id)
         await hass.config_entries.async_reload(entry.entry_id)
         return
 
-    if getattr(coordinator.api, "base_url", None) != new_base_url:
+    if (
+        getattr(coordinator.api, "base_url", None) != new_base_url
+        or getattr(coordinator.api, "node_code", None) != new_node_code
+    ):
         _LOGGER.info(
-            "Felicity Solar server changed (%s -> %s); reloading integration",
+            "Felicity Solar server changed (%s/%s -> %s/%s); reloading integration",
             getattr(coordinator.api, "base_url", None),
+            getattr(coordinator.api, "node_code", None),
             new_base_url,
+            new_node_code,
         )
         await hass.config_entries.async_reload(entry.entry_id)
         return

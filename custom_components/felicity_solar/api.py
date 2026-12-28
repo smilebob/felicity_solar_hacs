@@ -12,7 +12,7 @@ from Crypto.PublicKey import RSA
 from Crypto.Cipher import PKCS1_v1_5
 import aiohttp
 
-from .const import DEFAULT_SERVER, SERVER_URLS
+from .const import DEFAULT_SERVER, SERVER_URLS, resolve_node_code
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -27,8 +27,13 @@ class FelicityServerRegionError(FelicityAuthError):
 
 DEFAULT_RSA_PUBLIC_KEY = (
     "-----BEGIN PUBLIC KEY-----\n"
-    "MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBAK0GDivaRzIKeTmQnAxAYh2LChuHWDp0"
-    "yHZ0zIvm+Eoi7J+rx7phqR7EtkBDO3HWqAXVkNDeeQaU32P5w1Q4FVUCAwEAAQ==\n"
+    "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnAJE68pjWZmtSg6ZJs9F"
+    "ZugJXC6bBSluTW6mJttOLOaljrdErVnM5DNN+YFzpB9pAysTErjY1bnSVuEwQSwp"
+    "tnqUji7Ch2qMj2n+0eCp8p6vtSh7/tFr2ul8nDRtkoswLANAIwtUk/G85ipMpmY1"
+    "W642LImnEJmGkkddlbjbjxJTZWR5hc/d9cPWb+AR77LxFFrMik3c+44v1kQlIPFP"
+    "6EjIbOvt/Lv7fHWD9JI/YzN4y1gK7C/VQdNGuikQyNg+5W3rg9ecYf9I5uLAQwY/"
+    "hxeI3lbNsErebqKe2EbJ8AwcNIC0lDBz53Sq0ML89QapEuy3fB+upuctxLULVDCb"
+    "NwIDAQAB\n"
     "-----END PUBLIC KEY-----"
 )
 
@@ -76,6 +81,7 @@ class FelicitySolarAPI:
         password: str,
         session: aiohttp.ClientSession,
         base_url: str | None = None,
+        node_code: str | None = None,
     ):
         self.email = email
         self.password = password
@@ -83,6 +89,7 @@ class FelicitySolarAPI:
 
         resolved_base = (base_url or SERVER_URLS[DEFAULT_SERVER]).strip().rstrip("/")
         self.base_url: str = resolved_base
+        self.node_code: str = node_code or resolve_node_code(base_url=resolved_base)
         self.API_URL_DEVICE_LIST = f"{resolved_base}/device/list_device_all_type"
         self.API_URL_DEVICE_SNAPSHOT = f"{resolved_base}/device/get_device_snapshot"
         self.API_URL_USER_LOGIN = f"{resolved_base}/userlogin"
@@ -161,6 +168,7 @@ class FelicitySolarAPI:
             "Accept": "application/json, text/plain, */*",
             "Authorization": self.bearer_token,
             "Lang": "en_US",
+            "Node": self.node_code,
         }
         url = f"{self.API_URL_DEVICE_BASIC}{device_sn}"
 
@@ -201,6 +209,7 @@ class FelicitySolarAPI:
             "Accept": "application/json, text/plain, */*",
             "Authorization": self.bearer_token,
             "Lang": "en_US",
+            "Node": self.node_code,
         }
         url = f"{self.API_URL_DEVICE_WARN}{device_sn}"
 
@@ -244,6 +253,7 @@ class FelicitySolarAPI:
             "Accept": "application/json, text/plain, */*",
             "Authorization": self.bearer_token,
             "Lang": "en_US",
+            "Node": self.node_code,
         }
         url = f"{self.API_URL_DEVICE_SETTING_QUERY}{device_sn}"
         params = {"deviceSn": device_sn}
@@ -317,6 +327,7 @@ class FelicitySolarAPI:
             "authorization": self.bearer_token,
             "content-type": "application/json",
             "lang": "en_US",
+            "Node": self.node_code,
         }
         payload = {
             "deviceSn": device_sn,
@@ -368,6 +379,7 @@ class FelicitySolarAPI:
             "Accept": "application/json, text/plain, */*",
             "Authorization": self.bearer_token,
             "Lang": "en_US",
+            "Node": self.node_code,
         }
         params = {
             "deviceSn": device_sn,
@@ -419,6 +431,7 @@ class FelicitySolarAPI:
             "Accept": "application/json, text/plain, */*",
             "Authorization": self.bearer_token,
             "Lang": "en_US",
+            "Node": self.node_code,
         }
         url = f"{self.API_URL_DEVICE_HISTORY}{device_sn}"
         params = {
@@ -459,6 +472,7 @@ class FelicitySolarAPI:
             "accept": "application/json, text/plain, */*",
             "authorization": self.bearer_token,
             "content-type": "application/json",
+            "Node": self.node_code,
         }
         payload = {
             "deviceSn": device_sn,
@@ -582,6 +596,7 @@ class FelicitySolarAPI:
         headers = {
             "accept": "application/json, text/plain, */*",
             "content-type": "application/json",
+            "Node": self.node_code,
         }
         payload = {"refreshToken": self.refresh_token}
         try:
@@ -608,12 +623,13 @@ class FelicitySolarAPI:
             _LOGGER.warning("Token refresh request failed for %s: %s", self.email, err)
         return False
 
-    async def _load_devices_serial_numbers(self) -> None:
+    async def _load_devices_serial_numbers(self, _retried: bool = False) -> None:
         _LOGGER.debug("Fetching device list from API")
         headers = {
             "accept": "application/json, text/plain, */*",
             "authorization": self.bearer_token,
             "content-type": "application/json",
+            "Node": self.node_code,
         }
         payload = {
             "pageNum": 1,
@@ -627,7 +643,18 @@ class FelicitySolarAPI:
         async with self.session.post(self.API_URL_DEVICE_LIST, headers=headers, json=payload) as response:
             response.raise_for_status()
             data = await response.json()
-            data_list = data.get("data", {}).get("dataList", [])
+            code = data.get("code")
+            if code in (999, 998) and not _retried:
+                _LOGGER.warning("Token expired during device list fetch, re-authenticating")
+                await self._login()
+                await self._load_devices_serial_numbers(_retried=True)
+                return
+            if code == 1006062:
+                raise FelicityServerRegionError(
+                    f"Server region mismatch on {self.base_url} (code 1006062): {data.get('message', '')}"
+                )
+            res_data = data.get("data")
+            data_list = res_data.get("dataList", []) if isinstance(res_data, dict) else []
             devices_sn = [device["deviceSn"] for device in data_list]
             _LOGGER.info(
                 "Device list loaded: %d device(s) found — %s",
@@ -641,6 +668,7 @@ class FelicitySolarAPI:
         headers = {
             "accept": "application/json, text/plain, */*",
             "content-type": "application/json",
+            "Node": self.node_code,
         }
         payload = {
             "userName": self.email,

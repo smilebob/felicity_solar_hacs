@@ -138,7 +138,7 @@ Control inverter parameters directly from Home Assistant cards, automations, or 
 4. Enter your credentials and server region:
    * **Email**: The email address of your Shine Felicity Solar / FSolar / FelicityESS account.
    * **Password**: Your account password.
-   * **Server Region**: Select **International** (`shine-api.felicitysolar.com`) or **Europe / EU** (`open-api-eu.felicitysolar.com`, for migrated EU accounts — e.g. Netherlands, Spain, Portugal, UK).
+   * **Server Region**: Select **International** (`shine-api.felicitysolar.com`, header `Node: INT`) or **Europe / EU** (`shine-api-eu.felicitysolar.com`, header `Node: EU`, for migrated EU accounts — e.g. Netherlands, Spain, Portugal, UK).
    * **Custom API Server URL (optional)**: Leave blank to use the selected region preset, or specify an explicit `https://` base URL (e.g. `https://open-api.felicitysolar.com`).
 5. Click **Submit**. Your inverters and battery packs will be automatically discovered with all sensors created! (Existing installations can switch servers anytime via **Configure** or during **Reauthentication** if error `1006062` occurs.)
 
@@ -196,7 +196,7 @@ This integration was originally conceived, designed, and created by **Matheus Ta
 ---
 
 ## System Overview
-Home Assistant custom component repository (`hacs.json` name: `Felicity Solar Integration (Smilebob)`) with no root source modules. All runtime integration code resides under `custom_components/felicity_solar/` (`cloud_polling`, v1.1.6), exposing telemetry sensors, writable inverter controls, and 4 Home Assistant services backed by the Felicity Solar Shine cloud API and OpenAPI.
+Home Assistant custom component repository (`hacs.json` name: `Felicity Solar Integration (Smilebob)`) with no root source modules. All runtime integration code resides under `custom_components/felicity_solar/` (`cloud_polling`, v1.1.7), exposing telemetry sensors, writable inverter controls, and 4 Home Assistant services backed by the Felicity Solar Shine cloud API and OpenAPI.
 
 ## Subdirectories & System Boundaries
 - custom_components: [./custom_components/README.md](./custom_components/README.md) - Container for the Home Assistant custom integration (`felicity_solar`).
@@ -209,7 +209,7 @@ Home Assistant custom component repository (`hacs.json` name: `Felicity Solar In
 - `[custom_components/felicity_solar/coordinator.py:FelicitySolarCoordinator._async_update_data]` Non-battery devices are normalized as `DeviceTypeEnum.HIGH_FREQUENCY_INVERTER`; per-device non-auth failures are isolated so healthy devices still update, `[custom_components/felicity_solar/api.py:FelicityAuthError]` propagates to raise `ConfigEntryAuthFailed` (triggering Home Assistant reauthentication), and other top-level failures raise `UpdateFailed`.
 
 ## Global Side Effects
-- **External Cloud Services**: `[custom_components/felicity_solar/api.py:FelicitySolarAPI]` performs HTTPS GET/POST requests to `shine.felicitysolar.com` (JS bundle scraping for RSA public key, with static fallback) and the configured regional API base URL (`shine-api.felicitysolar.com`, `open-api-eu.felicitysolar.com`, or a validated custom `https://` server URL) for auth, token refresh, device list, snapshots, basic info, warnings, settings read/write, energy, and history.
+- **External Cloud Services**: `[custom_components/felicity_solar/api.py:FelicitySolarAPI]` performs HTTPS GET/POST requests with the `Node` header (`INT` or `EU`) to `shine.felicitysolar.com` (JS bundle scraping for RSA public key, with static fallback) and the configured regional API base URL (`shine-api.felicitysolar.com`, `shine-api-eu.felicitysolar.com`, or a validated custom `https://` server URL) for auth, token refresh, device list, snapshots, basic info, warnings, settings read/write, energy, and history.
 - **Local Disk Persistence**: `[custom_components/felicity_solar/api.py:FelicitySolarAPI._write_token_file_sync]` / `[custom_components/felicity_solar/api.py:FelicitySolarAPI._read_token_file_sync]` persist and read plaintext JWT tokens keyed by `(email, baseUrl)` at relative path `"data/felicitySolarToken.json"`.
 - **Home Assistant State & Registries**: `[custom_components/felicity_solar/__init__.py:async_setup_entry]`, platform `async_setup_entry` handlers, and control entity write methods mutate `hass.data["felicity_solar"]`, register/remove services and entities, update config entries on reauth, and trigger remote device writes followed by coordinator refreshes.
 

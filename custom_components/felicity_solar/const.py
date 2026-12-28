@@ -15,8 +15,30 @@ DEFAULT_SERVER = SERVER_INTERNATIONAL
 
 SERVER_URLS: dict[str, str] = {
     SERVER_INTERNATIONAL: "https://shine-api.felicitysolar.com",
-    SERVER_EUROPE: "https://open-api-eu.felicitysolar.com",
+    SERVER_EUROPE: "https://shine-api-eu.felicitysolar.com",
 }
+
+SERVER_NODE_CODES: dict[str, str] = {
+    SERVER_INTERNATIONAL: "INT",
+    SERVER_EUROPE: "EU",
+}
+
+
+def resolve_node_code(server: str | None = None, base_url: str | None = None) -> str:
+    """Resolve the Felicity Solar HTTP `Node` header value ('INT' or 'EU')."""
+    if server in SERVER_NODE_CODES:
+        return SERVER_NODE_CODES[server]
+    if base_url and "-eu." in base_url.lower():
+        return SERVER_NODE_CODES[SERVER_EUROPE]
+    return SERVER_NODE_CODES[DEFAULT_SERVER]
+
+
+def resolve_entry_node_code(entry_data: dict, entry_options: dict | None = None) -> str:
+    """Resolve the active `Node` header code from ConfigEntry options and data."""
+    options = entry_options or {}
+    server = options[CONF_SERVER] if CONF_SERVER in options else entry_data.get(CONF_SERVER, DEFAULT_SERVER)
+    base_url = resolve_entry_server_url(entry_data, entry_options)
+    return resolve_node_code(server, base_url)
 
 
 def resolve_server_url(server: str | None = None, custom_url: str | None = None) -> str:
