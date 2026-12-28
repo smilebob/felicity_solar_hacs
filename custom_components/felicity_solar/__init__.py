@@ -4,7 +4,14 @@ from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 
-from .const import DOMAIN, CONF_EMAIL, CONF_PASSWORD, CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL
+from .const import (
+    DOMAIN,
+    CONF_EMAIL,
+    CONF_PASSWORD,
+    CONF_UPDATE_INTERVAL,
+    DEFAULT_UPDATE_INTERVAL,
+    resolve_entry_server_url,
+)
 from .coordinator import FelicitySolarCoordinator
 
 _LOGGER = logging.getLogger(__name__)
@@ -45,8 +52,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     email = entry.data[CONF_EMAIL]
     password = entry.data[CONF_PASSWORD]
     update_interval = int(entry.options.get(CONF_UPDATE_INTERVAL, entry.data.get(CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL)))
+    base_url = resolve_entry_server_url(entry.data, entry.options)
 
-    _LOGGER.info("Update interval set to %d seconds", update_interval)
+    _LOGGER.info("Update interval set to %d seconds (server=%s)", update_interval, base_url)
 
     # Boot up the background worker
     coordinator = FelicitySolarCoordinator(
@@ -54,6 +62,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         email=email,
         password=password,
         update_interval=update_interval,
+        base_url=base_url,
     )
 
     # Listen for options changes (update interval adjustment)
@@ -164,13 +173,31 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 
 async def async_update_options(hass: HomeAssistant, entry: ConfigEntry) -> None:
-    """Update coordinator update interval when options change."""
+    """Update coordinator options or reload entry when the server URL changes."""
     coordinator = hass.data.get(DOMAIN, {}).get(entry.entry_id)
-    if coordinator and isinstance(coordinator, FelicitySolarCoordinator):
-        new_interval = int(entry.options.get(CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL))
-        coordinator.update_interval = timedelta(seconds=new_interval)
-        _LOGGER.info("Felicity Solar update interval dynamically changed to %d seconds", new_interval)
-        await coordinator.async_request_refresh()
+    if coordinator is not None and getattr(coordinator, "_reauth_reloading", False):
+        coordinator._reauth_reloading = False
+        return
+
+    new_base_url = resolve_entry_server_url(entry.data, entry.options)
+    if not coordinator or not isinstance(coordinator, FelicitySolarCoordinator):
+        _LOGGER.info("Coordinator not registered for entry %s; reloading integration", entry.entry_id)
+        await hass.config_entries.async_reload(entry.entry_id)
+        return
+
+    if getattr(coordinator.api, "base_url", None) != new_base_url:
+        _LOGGER.info(
+            "Felicity Solar server changed (%s -> %s); reloading integration",
+            getattr(coordinator.api, "base_url", None),
+            new_base_url,
+        )
+        await hass.config_entries.async_reload(entry.entry_id)
+        return
+
+    new_interval = int(entry.options.get(CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL))
+    coordinator.update_interval = timedelta(seconds=new_interval)
+    _LOGGER.info("Felicity Solar update interval dynamically changed to %d seconds", new_interval)
+    await coordinator.async_request_refresh()
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:

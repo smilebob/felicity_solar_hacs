@@ -3,22 +3,34 @@
     "step": {
       "user": {
         "title": "Connect to Felicity Solar",
-        "description": "Enter your Felicity Solar Shine cloud credentials.",
+        "description": "Enter your Felicity Solar Shine / FSolar cloud credentials and select your server region.",
         "data": {
           "email": "Email Address",
-          "password": "Password"
+          "password": "Password",
+          "server": "Server Region",
+          "custom_server_url": "Custom API Server URL (optional)"
+        },
+        "data_description": {
+          "custom_server_url": "Leave blank to use the selected region preset. Must start with https:// (e.g. https://open-api.felicitysolar.com)."
         }
       },
       "reauth_confirm": {
         "title": "Reauthenticate with Felicity Solar",
-        "description": "Please enter the updated password for {email}.",
+        "description": "Please verify your password and server region for {email}.",
         "data": {
-          "password": "Password"
+          "password": "Password",
+          "server": "Server Region",
+          "custom_server_url": "Custom API Server URL (optional)"
+        },
+        "data_description": {
+          "custom_server_url": "Leave blank to use the selected region preset. Must start with https://."
         }
       }
     },
     "error": {
       "invalid_auth": "Invalid email or password. Please check your credentials.",
+      "wrong_server": "Wrong server region selected (code 1006062). Please switch between International and Europe (EU).",
+      "invalid_server_url": "Invalid custom server URL. It must start with https:// and include a valid hostname.",
       "cannot_connect": "Failed to connect to Felicity Solar cloud servers.",
       "unknown": "Unexpected error occurred. Please check Home Assistant logs."
     },
@@ -31,10 +43,30 @@
     "step": {
       "init": {
         "title": "Felicity Solar Options",
-        "description": "Configure the polling interval for telemetry updates.",
+        "description": "Configure the polling interval and cloud server region.",
         "data": {
-          "update_interval": "Telemetry Update Interval (seconds)"
+          "update_interval": "Telemetry Update Interval (seconds)",
+          "server": "Server Region",
+          "custom_server_url": "Custom API Server URL (optional)"
+        },
+        "data_description": {
+          "custom_server_url": "Leave blank to use the selected region preset. Must start with https://."
         }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid email or password for the selected server.",
+      "wrong_server": "Wrong server region selected (code 1006062). Please switch between International and Europe (EU).",
+      "invalid_server_url": "Invalid custom server URL. It must start with https:// and include a valid hostname.",
+      "cannot_connect": "Failed to connect to the selected Felicity Solar server.",
+      "unknown": "Unexpected error occurred. Please check Home Assistant logs."
+    }
+  },
+  "selector": {
+    "server": {
+      "options": {
+        "international": "International (shine-api.felicitysolar.com)",
+        "europe": "Europe / EU (open-api-eu.felicitysolar.com)"
       }
     }
   }

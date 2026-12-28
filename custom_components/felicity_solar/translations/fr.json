@@ -3,22 +3,34 @@
     "step": {
       "user": {
         "title": "Connexion à Felicity Solar",
-        "description": "Entrez vos identifiants du cloud Felicity Solar Shine.",
+        "description": "Entrez vos identifiants Felicity Solar Shine / FSolar et choisissez la région de votre serveur.",
         "data": {
           "email": "Adresse e-mail",
-          "password": "Mot de passe"
+          "password": "Mot de passe",
+          "server": "Région du serveur",
+          "custom_server_url": "URL de serveur API personnalisée (optionnel)"
+        },
+        "data_description": {
+          "custom_server_url": "Laissez vide pour utiliser le serveur régional sélectionné. Doit commencer par https:// (ex. https://open-api.felicitysolar.com)."
         }
       },
       "reauth_confirm": {
         "title": "Réauthentification Felicity Solar",
-        "description": "Veuillez saisir le nouveau mot de passe pour {email}.",
+        "description": "Veuillez vérifier votre mot de passe et la région du serveur pour {email}.",
         "data": {
-          "password": "Mot de passe"
+          "password": "Mot de passe",
+          "server": "Région du serveur",
+          "custom_server_url": "URL de serveur API personnalisée (optionnel)"
+        },
+        "data_description": {
+          "custom_server_url": "Laissez vide pour utiliser le serveur régional sélectionné. Doit commencer par https://."
         }
       }
     },
     "error": {
       "invalid_auth": "Adresse e-mail ou mot de passe invalide. Veuillez vérifier vos identifiants.",
+      "wrong_server": "Mauvaise région de serveur sélectionnée (code 1006062). Basculez entre International et Europe (EU).",
+      "invalid_server_url": "URL de serveur personnalisée invalide. Elle doit commencer par https:// avec un nom d'hôte valide.",
       "cannot_connect": "Échec de connexion aux serveurs Felicity Solar.",
       "unknown": "Une erreur inattendue est survenue. Veuillez consulter les journaux Home Assistant."
     },
@@ -31,10 +43,30 @@
     "step": {
       "init": {
         "title": "Options Felicity Solar",
-        "description": "Configurez l'intervalle d'actualisation de la télémétrie.",
+        "description": "Configurez l'intervalle d'actualisation et la région du serveur cloud.",
         "data": {
-          "update_interval": "Intervalle d'actualisation (secondes)"
+          "update_interval": "Intervalle d'actualisation (secondes)",
+          "server": "Région du serveur",
+          "custom_server_url": "URL de serveur API personnalisée (optionnel)"
+        },
+        "data_description": {
+          "custom_server_url": "Laissez vide pour utiliser le serveur régional sélectionné. Doit commencer par https://."
         }
+      }
+    },
+    "error": {
+      "invalid_auth": "Adresse e-mail ou mot de passe invalide pour le serveur sélectionné.",
+      "wrong_server": "Mauvaise région de serveur sélectionnée (code 1006062). Basculez entre International et Europe (EU).",
+      "invalid_server_url": "URL de serveur personnalisée invalide. Elle doit commencer par https:// avec un nom d'hôte valide.",
+      "cannot_connect": "Échec de connexion au serveur Felicity Solar sélectionné.",
+      "unknown": "Une erreur inattendue est survenue. Veuillez consulter les journaux Home Assistant."
+    }
+  },
+  "selector": {
+    "server": {
+      "options": {
+        "international": "International (shine-api.felicitysolar.com)",
+        "europe": "Europe / EU (open-api-eu.felicitysolar.com)"
       }
     }
   }

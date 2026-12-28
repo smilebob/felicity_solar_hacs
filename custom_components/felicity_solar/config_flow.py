@@ -1,13 +1,44 @@
 import logging
+import aiohttp
 import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.core import callback
 from homeassistant.helpers import selector
 
-from .const import DOMAIN, CONF_EMAIL, CONF_PASSWORD, CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL
-from .api import FelicitySolarAPI, create_felicity_client_session
+from .const import (
+    DOMAIN,
+    CONF_EMAIL,
+    CONF_PASSWORD,
+    CONF_UPDATE_INTERVAL,
+    DEFAULT_UPDATE_INTERVAL,
+    CONF_SERVER,
+    CONF_CUSTOM_SERVER_URL,
+    SERVER_INTERNATIONAL,
+    SERVER_EUROPE,
+    DEFAULT_SERVER,
+    resolve_server_url,
+    resolve_entry_server_url,
+)
+from .api import (
+    FelicityAuthError,
+    FelicityServerRegionError,
+    FelicitySolarAPI,
+    create_felicity_client_session,
+)
 
 _LOGGER = logging.getLogger(__name__)
+
+SERVER_SELECTOR = selector.SelectSelector(
+    selector.SelectSelectorConfig(
+        options=[SERVER_INTERNATIONAL, SERVER_EUROPE],
+        mode=selector.SelectSelectorMode.DROPDOWN,
+        translation_key="server",
+    )
+)
+
+CUSTOM_URL_SELECTOR = selector.TextSelector(
+    selector.TextSelectorConfig(type=selector.TextSelectorType.URL)
+)
 
 DATA_SCHEMA = vol.Schema({
     vol.Required(CONF_EMAIL): selector.TextSelector(
@@ -16,7 +47,32 @@ DATA_SCHEMA = vol.Schema({
     vol.Required(CONF_PASSWORD): selector.TextSelector(
         selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)
     ),
+    vol.Required(CONF_SERVER, default=DEFAULT_SERVER): SERVER_SELECTOR,
+    vol.Optional(CONF_CUSTOM_SERVER_URL, default=""): CUSTOM_URL_SELECTOR,
 })
+
+
+async def _validate_credentials(hass, email: str, password: str, base_url: str) -> str | None:
+    """Validate credentials against the target server, returning an error key or None on success."""
+    session = create_felicity_client_session(hass)
+    try:
+        api = FelicitySolarAPI(email, password, session, base_url=base_url)
+        await api.initialize()
+        return None
+    except FelicityServerRegionError as err:
+        _LOGGER.error("Server region mismatch for %s on %s: %s", email, base_url, err)
+        return "wrong_server"
+    except FelicityAuthError as err:
+        _LOGGER.error("Authentication failed for %s on %s: %s", email, base_url, err)
+        return "invalid_auth"
+    except (aiohttp.ClientError, TimeoutError) as err:
+        _LOGGER.error("Connection error for %s on %s: %s", email, base_url, err)
+        return "cannot_connect"
+    except Exception as err:
+        _LOGGER.error("Unexpected error authenticating %s on %s: %s", email, base_url, err)
+        return "unknown"
+    finally:
+        await session.close()
 
 
 class FelicitySolarConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -36,31 +92,32 @@ class FelicitySolarConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             email = user_input[CONF_EMAIL]
             password = user_input[CONF_PASSWORD]
+            server = user_input.get(CONF_SERVER, DEFAULT_SERVER)
+            custom_url = (user_input.get(CONF_CUSTOM_SERVER_URL) or "").strip()
 
             try:
-                # Create a session with custom SSL handling for Felicity Solar
-                session = create_felicity_client_session(self.hass)
+                base_url = resolve_server_url(server, custom_url)
+            except ValueError:
+                errors["base"] = "invalid_server_url"
+            else:
+                error_key = await _validate_credentials(self.hass, email, password, base_url)
+                if error_key is None:
+                    entry_data = {
+                        CONF_EMAIL: email,
+                        CONF_PASSWORD: password,
+                        CONF_SERVER: server,
+                        CONF_CUSTOM_SERVER_URL: custom_url,
+                    }
+                    return self.async_create_entry(
+                        title=email,
+                        data=entry_data,
+                    )
+                errors["base"] = error_key
 
-                # Initialize the API to test credentials
-                api = FelicitySolarAPI(email, password, session)
-
-                # If initialize() passes without throwing an error, credentials are valid!
-                await api.initialize()
-
-                return self.async_create_entry(
-                    title=email,
-                    data=user_input
-                )
-            except Exception as err:
-                _LOGGER.error(
-                    f"Failed to authenticate with Felicity Solar: {err}")
-                errors["base"] = "invalid_auth"
-
-        # Show the form (with red errors if authentication failed)
         return self.async_show_form(
             step_id="user",
             data_schema=DATA_SCHEMA,
-            errors=errors
+            errors=errors,
         )
 
     async def async_step_reauth(self, entry_data=None):
@@ -74,27 +131,53 @@ class FelicitySolarConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if not hasattr(self, "_reauth_entry") or self._reauth_entry is None:
             self._reauth_entry = self.hass.config_entries.async_get_entry(self.context.get("entry_id"))
 
-        email = self._reauth_entry.data.get(CONF_EMAIL, "") if self._reauth_entry else ""
+        entry = self._reauth_entry
+        email = entry.data.get(CONF_EMAIL, "") if entry else ""
+        current_server = (
+            entry.options[CONF_SERVER]
+            if entry and CONF_SERVER in entry.options
+            else (entry.data.get(CONF_SERVER, DEFAULT_SERVER) if entry else DEFAULT_SERVER)
+        )
+        current_custom_url = (
+            entry.options[CONF_CUSTOM_SERVER_URL]
+            if entry and CONF_CUSTOM_SERVER_URL in entry.options
+            else (entry.data.get(CONF_CUSTOM_SERVER_URL, "") if entry else "")
+        )
 
-        if user_input is not None and self._reauth_entry:
+        if user_input is not None and entry:
             new_password = user_input[CONF_PASSWORD]
-            try:
-                session = create_felicity_client_session(self.hass)
-                api = FelicitySolarAPI(email, new_password, session)
-                await api.initialize()
+            server = user_input.get(CONF_SERVER, current_server)
+            custom_url = (user_input.get(CONF_CUSTOM_SERVER_URL) or "").strip()
 
-                self.hass.config_entries.async_update_entry(
-                    self._reauth_entry,
-                    data={
-                        **self._reauth_entry.data,
+            try:
+                base_url = resolve_server_url(server, custom_url)
+            except ValueError:
+                errors["base"] = "invalid_server_url"
+            else:
+                error_key = await _validate_credentials(self.hass, email, new_password, base_url)
+                if error_key is None:
+                    updated_data = {
+                        **entry.data,
                         CONF_PASSWORD: new_password,
-                    },
-                )
-                await self.hass.config_entries.async_reload(self._reauth_entry.entry_id)
-                return self.async_abort(reason="reauth_successful")
-            except Exception as err:
-                _LOGGER.error("Re-authentication failed for %s: %s", email, err)
-                errors["base"] = "invalid_auth"
+                        CONF_SERVER: server,
+                        CONF_CUSTOM_SERVER_URL: custom_url,
+                    }
+                    updated_options = dict(entry.options)
+                    if CONF_SERVER in updated_options or CONF_CUSTOM_SERVER_URL in updated_options:
+                        updated_options[CONF_SERVER] = server
+                        updated_options[CONF_CUSTOM_SERVER_URL] = custom_url
+                    coordinator = self.hass.data.get(DOMAIN, {}).get(entry.entry_id)
+                    if coordinator is not None:
+                        # Prevent async_update_options listener from triggering a duplicate reload
+                        coordinator._reauth_reloading = True
+                    self.hass.config_entries.async_update_entry(
+                        entry,
+                        data=updated_data,
+                        options=updated_options,
+                    )
+                    await self.hass.config_entries.async_reload(entry.entry_id)
+                    return self.async_abort(reason="reauth_successful")
+                errors["base"] = error_key
 
         return self.async_show_form(
             step_id="reauth_confirm",
@@ -102,11 +185,12 @@ class FelicitySolarConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 vol.Required(CONF_PASSWORD): selector.TextSelector(
                     selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)
                 ),
+                vol.Required(CONF_SERVER, default=current_server): SERVER_SELECTOR,
+                vol.Optional(CONF_CUSTOM_SERVER_URL, default=current_custom_url): CUSTOM_URL_SELECTOR,
             }),
             description_placeholders={"email": email},
             errors=errors,
         )
-
 
 
 class FelicitySolarOptionsFlowHandler(config_entries.OptionsFlow):
@@ -117,13 +201,51 @@ class FelicitySolarOptionsFlowHandler(config_entries.OptionsFlow):
 
     async def async_step_init(self, user_input=None):
         """Manage the options."""
-        if user_input is not None:
-            return self.async_create_entry(title="", data=user_input)
+        errors = {}
+        entry = self.config_entry
 
-        current_interval = self.config_entry.options.get(
+        current_interval = entry.options.get(
             CONF_UPDATE_INTERVAL,
-            self.config_entry.data.get(CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL)
+            entry.data.get(CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL),
         )
+        current_server = (
+            entry.options[CONF_SERVER]
+            if CONF_SERVER in entry.options
+            else entry.data.get(CONF_SERVER, DEFAULT_SERVER)
+        )
+        current_custom_url = (
+            entry.options[CONF_CUSTOM_SERVER_URL]
+            if CONF_CUSTOM_SERVER_URL in entry.options
+            else entry.data.get(CONF_CUSTOM_SERVER_URL, "")
+        )
+
+        if user_input is not None:
+            server = user_input.get(CONF_SERVER, current_server)
+            custom_url = (user_input.get(CONF_CUSTOM_SERVER_URL) or "").strip()
+            new_interval = user_input.get(CONF_UPDATE_INTERVAL, current_interval)
+
+            try:
+                new_base_url = resolve_server_url(server, custom_url)
+            except ValueError:
+                errors["base"] = "invalid_server_url"
+            else:
+                old_base_url = resolve_entry_server_url(entry.data, entry.options)
+                error_key = None
+                if new_base_url != old_base_url:
+                    error_key = await _validate_credentials(
+                        self.hass,
+                        entry.data[CONF_EMAIL],
+                        entry.data[CONF_PASSWORD],
+                        new_base_url,
+                    )
+                if error_key is None:
+                    normalized_options = {
+                        CONF_UPDATE_INTERVAL: new_interval,
+                        CONF_SERVER: server,
+                        CONF_CUSTOM_SERVER_URL: custom_url,
+                    }
+                    return self.async_create_entry(title="", data=normalized_options)
+                errors["base"] = error_key
 
         return self.async_show_form(
             step_id="init",
@@ -137,5 +259,8 @@ class FelicitySolarOptionsFlowHandler(config_entries.OptionsFlow):
                         mode=selector.NumberSelectorMode.BOX,
                     )
                 ),
+                vol.Required(CONF_SERVER, default=current_server): SERVER_SELECTOR,
+                vol.Optional(CONF_CUSTOM_SERVER_URL, default=current_custom_url): CUSTOM_URL_SELECTOR,
             }),
+            errors=errors,
         )

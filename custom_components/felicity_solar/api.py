@@ -12,11 +12,25 @@ from Crypto.PublicKey import RSA
 from Crypto.Cipher import PKCS1_v1_5
 import aiohttp
 
+from .const import DEFAULT_SERVER, SERVER_URLS
+
 _LOGGER = logging.getLogger(__name__)
 
 
 class FelicityAuthError(ValueError):
     """Raised when Felicity Cloud rejects credentials or reports an inactive account."""
+
+
+class FelicityServerRegionError(FelicityAuthError):
+    """Raised when the Felicity Cloud server rejects login due to regional migration (code 1006062)."""
+
+
+DEFAULT_RSA_PUBLIC_KEY = (
+    "-----BEGIN PUBLIC KEY-----\n"
+    "MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBAK0GDivaRzIKeTmQnAxAYh2LChuHWDp0"
+    "yHZ0zIvm+Eoi7J+rx7phqR7EtkBDO3HWqAXVkNDeeQaU32P5w1Q4FVUCAwEAAQ==\n"
+    "-----END PUBLIC KEY-----"
+)
 
 
 def create_felicity_client_session(hass=None) -> aiohttp.ClientSession:
@@ -56,10 +70,29 @@ class FelicitySolarAPI:
     API_URL_DEVICE_ENERGY = "https://shine-api.felicitysolar.com/openApi/data/deviceDataEnergy"
     API_URL_DEVICE_HISTORY = "https://shine-api.felicitysolar.com/openApi/data/deviceDataHistory/"
 
-    def __init__(self, email: str, password: str, session: aiohttp.ClientSession):
+    def __init__(
+        self,
+        email: str,
+        password: str,
+        session: aiohttp.ClientSession,
+        base_url: str | None = None,
+    ):
         self.email = email
         self.password = password
         self.session = session
+
+        resolved_base = (base_url or SERVER_URLS[DEFAULT_SERVER]).strip().rstrip("/")
+        self.base_url: str = resolved_base
+        self.API_URL_DEVICE_LIST = f"{resolved_base}/device/list_device_all_type"
+        self.API_URL_DEVICE_SNAPSHOT = f"{resolved_base}/device/get_device_snapshot"
+        self.API_URL_USER_LOGIN = f"{resolved_base}/userlogin"
+        self.API_URL_REFRESH_TOKEN = f"{resolved_base}/openApi/sec/refreshToken"
+        self.API_URL_DEVICE_BASIC = f"{resolved_base}/openApi/data/deviceDataBasic/"
+        self.API_URL_DEVICE_WARN = f"{resolved_base}/openApi/data/deviceDataWarn/"
+        self.API_URL_DEVICE_SETTING = f"{resolved_base}/openApi/cmd/deviceSetting"
+        self.API_URL_DEVICE_SETTING_QUERY = f"{resolved_base}/openApi/cmd/deviceSetting/"
+        self.API_URL_DEVICE_ENERGY = f"{resolved_base}/openApi/data/deviceDataEnergy"
+        self.API_URL_DEVICE_HISTORY = f"{resolved_base}/openApi/data/deviceDataHistory/"
 
         self.bearer_token: str | None = None
         self.token_expiration: datetime | None = None
@@ -488,6 +521,14 @@ class FelicitySolarAPI:
         with open(self.JSON_FILE_PATH, "w", encoding="utf-8") as f:
             json.dump(data, f)
 
+    def _token_entry_matches(self, item: dict) -> bool:
+        if item.get("email") != self.email:
+            return False
+        stored_base = item.get("baseUrl")
+        if stored_base is None:
+            return self.base_url == SERVER_URLS[DEFAULT_SERVER]
+        return stored_base.rstrip("/") == self.base_url
+
     async def _load_from_file(self) -> None:
         data = await asyncio.to_thread(self._read_token_file_sync)
         if not data:
@@ -495,9 +536,9 @@ class FelicitySolarAPI:
             return
 
         found = next(
-            (item for item in data if item["email"] == self.email), None)
+            (item for item in data if self._token_entry_matches(item)), None)
         if not found:
-            _LOGGER.info("No saved token found for %s in token file", self.email)
+            _LOGGER.info("No saved token found for %s (%s) in token file", self.email, self.base_url)
             return
 
         self.bearer_token = found.get("bearer")
@@ -505,7 +546,7 @@ class FelicitySolarAPI:
         exp_val = found.get("exp")
         if exp_val:
             self.token_expiration = datetime.fromtimestamp(exp_val / 1000.0)
-        _LOGGER.info("Loaded bearer token from file for %s", self.email)
+        _LOGGER.info("Loaded bearer token from file for %s (%s)", self.email, self.base_url)
 
     async def _save_to_file(self) -> None:
         if not self.bearer_token or not self.token_expiration:
@@ -514,11 +555,12 @@ class FelicitySolarAPI:
         data = await asyncio.to_thread(self._read_token_file_sync) or []
 
         found = next(
-            (item for item in data if item["email"] == self.email), None)
+            (item for item in data if self._token_entry_matches(item)), None)
         exp_timestamp = int(self.token_expiration.timestamp() * 1000)
 
         token_entry = {
             "email": self.email,
+            "baseUrl": self.base_url,
             "bearer": self.bearer_token,
             "refreshToken": self.refresh_token,
             "exp": exp_timestamp
@@ -617,6 +659,16 @@ class FelicitySolarAPI:
             elif code == 1002001:
                 _LOGGER.error("Login failed — Account not activated for %s", self.email)
                 raise FelicityAuthError("Account not activated (code 1002001).")
+            elif code == 1006062:
+                _LOGGER.error(
+                    "Login failed — Wrong server region for %s on %s (code 1006062): %s",
+                    self.email,
+                    self.base_url,
+                    data.get("message"),
+                )
+                raise FelicityServerRegionError(
+                    f"Server region mismatch on {self.base_url} (code 1006062): {data.get('message', '')}"
+                )
 
             res_data = data.get("data", {})
             bearer = res_data.get("token") if isinstance(res_data, dict) else None
@@ -648,7 +700,15 @@ class FelicitySolarAPI:
             await self._save_to_file()
 
     async def _generate_password_hash(self, password: str) -> str:
-        public_key_str = await self._extract_public_key()
+        try:
+            public_key_str = await self._extract_public_key()
+        except Exception as err:
+            _LOGGER.warning(
+                "Failed to extract RSA public key from %s (%s); falling back to documented public key",
+                self.LOGIN_URL,
+                err,
+            )
+            public_key_str = DEFAULT_RSA_PUBLIC_KEY
         key = RSA.import_key(public_key_str)
         cipher = PKCS1_v1_5.new(key)
         encrypted = cipher.encrypt(password.encode("utf-8"))

@@ -213,7 +213,14 @@ WORK_MODE_MAP = {
 class FelicitySolarCoordinator(DataUpdateCoordinator):
     """Coordinator to fetch data from Felicity Solar."""
 
-    def __init__(self, hass: HomeAssistant, email: str, password: str, update_interval: int):
+    def __init__(
+        self,
+        hass: HomeAssistant,
+        email: str,
+        password: str,
+        update_interval: int,
+        base_url: str | None = None,
+    ):
         super().__init__(
             hass,
             _LOGGER,
@@ -224,7 +231,8 @@ class FelicitySolarCoordinator(DataUpdateCoordinator):
         self.api = FelicitySolarAPI(
             email=email,
             password=password,
-            session=self._session
+            session=self._session,
+            base_url=base_url,
         )
         self._unsupported_cells_logged: set[str] = set()
 
