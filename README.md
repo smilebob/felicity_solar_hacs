@@ -196,7 +196,7 @@ This integration was originally conceived, designed, and created by **Matheus Ta
 ---
 
 ## System Overview
-Home Assistant custom component repository (`hacs.json` name: `Felicity Solar Integration (Smilebob)`) with no root source modules. All runtime integration code resides under `custom_components/felicity_solar/` (`cloud_polling`, v1.1.5), exposing telemetry sensors, writable inverter controls, and 4 Home Assistant services backed by the Felicity Solar Shine cloud API and OpenAPI.
+Home Assistant custom component repository (`hacs.json` name: `Felicity Solar Integration (Smilebob)`) with no root source modules. All runtime integration code resides under `custom_components/felicity_solar/` (`cloud_polling`, v1.1.6), exposing telemetry sensors, writable inverter controls, and 4 Home Assistant services backed by the Felicity Solar Shine cloud API and OpenAPI.
 
 ## Subdirectories & System Boundaries
 - custom_components: [./custom_components/README.md](./custom_components/README.md) - Container for the Home Assistant custom integration (`felicity_solar`).

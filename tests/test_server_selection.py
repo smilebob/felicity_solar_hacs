@@ -153,6 +153,10 @@ def _ensure_ha_mocks() -> None:
                 return {"type": "abort", **kwargs}
 
         class OptionsFlow:
+            @property
+            def config_entry(self):
+                return self._mock_config_entry
+
             def async_show_form(self, **kwargs):
                 return {"type": "form", **kwargs}
 
@@ -544,7 +548,8 @@ class TestServerSelection(unittest.IsolatedAsyncioTestCase):
         }
         entry.options = {CONF_UPDATE_INTERVAL: 120}
 
-        handler = FelicitySolarOptionsFlowHandler(entry)
+        handler = FelicitySolarConfigFlow.async_get_options_flow(entry)
+        handler._mock_config_entry = entry
         handler.hass = MagicMock()
 
         # Interval-only change must NOT call _validate_credentials

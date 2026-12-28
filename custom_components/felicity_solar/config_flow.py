@@ -83,7 +83,7 @@ class FelicitySolarConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     @callback
     def async_get_options_flow(config_entry: config_entries.ConfigEntry):
         """Get the options flow for this handler."""
-        return FelicitySolarOptionsFlowHandler(config_entry)
+        return FelicitySolarOptionsFlowHandler()
 
     async def async_step_user(self, user_input=None):
         """Handle the initial setup step."""
@@ -196,9 +196,6 @@ class FelicitySolarConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 class FelicitySolarOptionsFlowHandler(config_entries.OptionsFlow):
     """Handle options flow for Felicity Solar."""
 
-    def __init__(self, config_entry: config_entries.ConfigEntry) -> None:
-        self.config_entry = config_entry
-
     async def async_step_init(self, user_input=None):
         """Manage the options."""
         errors = {}
@@ -214,9 +211,9 @@ class FelicitySolarOptionsFlowHandler(config_entries.OptionsFlow):
             else entry.data.get(CONF_SERVER, DEFAULT_SERVER)
         )
         current_custom_url = (
-            entry.options[CONF_CUSTOM_SERVER_URL]
+            (entry.options[CONF_CUSTOM_SERVER_URL] or "")
             if CONF_CUSTOM_SERVER_URL in entry.options
-            else entry.data.get(CONF_CUSTOM_SERVER_URL, "")
+            else (entry.data.get(CONF_CUSTOM_SERVER_URL) or "")
         )
 
         if user_input is not None:
