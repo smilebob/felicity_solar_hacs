@@ -2,19 +2,19 @@
 
 **Global Header Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | No parameters |
 
 **Global Query Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | No parameters |
 
 **Global Body Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | No parameters |
 
@@ -28,56 +28,118 @@
 | --- | ---- |
 | No parameters |
 
-# Public Infomation
+# Public Information
 
 > Created by: Timesup
 
 > Updated by: Timesup
 
-> Created at: 2024-06-27 05:13:01
+> Created at: 2025-10-20 02:40:29
 
-> Updated at: 2024-08-20 05:32:48
+> Updated at: 2026-12-22 01:48:51
 
-## Server URL：
+## Base URL / Choose Your Node
 
-**All APIs need to be prefixed with server URL： https://shine-api.felicitysolar.com,For example：
-    API Refresh Token，URI is '/openApi/sec/refreshToken' , When calling this API, the complete URL is 'https://shine-api.felicitysolar.com/openApi/sec/refreshToken'**
+**Open APIs are available through two nodes. Please select the node based on your country and use its Base URL as the prefix for all API requests.**
+
+### Available Nodes
+
+| Node | Base URL | Description |
+| ---- | -------- | ----------- |
+| International Node | https://open-api.felicitysolar.com | Use this node unless your country is listed under the Europe Node |
+| Europe Node (EU) | https://open-api-eu.felicitysolar.com | Use this node only if your country is listed below |
+
+
+#### Copy Base URL
+
+**International Node:**
+
+```text
+https://open-api.felicitysolar.com
+```
+
+**Europe Node (EU):**
+
+```text
+https://open-api-eu.felicitysolar.com
+```
+
+### Europe Node Supported Countries
+
+**The Europe Node currently supports the following countries:**
+
+
+ - Netherlands
+ - Spain
+ - Portugal
+ - United Kingdom
+
+**More countries may be added to the Europe Node in the future. If your country is not listed above, please use the International Node.,All API paths are relative to the selected Base URL.**
+
+### Example
+
+**API path:**
+
+```text
+/openApi/sec/refreshToken
+```
+
+**International Node:**
+
+```text
+https://open-api.felicitysolar.com/openApi/sec/refreshToken
+```
+
+**Europe Node (EU):**
+
+```text
+https://open-api-eu.felicitysolar.com/openApi/sec/refreshToken
+```
+
+### Important Notes
+
+
+ 1. Use the same node for login, token refresh and all business APIs.
+ 2. If you switch to another node, please obtain a new token from that node and update your API configuration.
+ 3. Do not mix different Base URLs within the same integration.
+ 4. If your country is not listed under Europe Node Supported Countries, use the International Node.
+ 5. If you are not sure which node to use, please contact support.
 
 **Query**
 
 # User-related
 
-> Created by: chh
+> Created by: Timesup
 
-> Updated by: typhoon
+> Updated by: Timesup
 
-> Created at: 2024-06-20 04:26:41
+> Created at: 2025-10-20 02:40:29
 
-> Updated at: 2024-06-27 03:43:43
+> Updated at: 2025-10-20 02:40:29
 
 ```text
 No description
 ```
 
-**Directory Header Parameters**
+**Folder Header Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | No parameters |
 
-**Directory Query Parameters**
+**Folder Query Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | No parameters |
 
-**Directory Body Parameters**
+**Folder Body Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | No parameters |
 
-**Directory Authentication Info**
+**Folder Authentication**
 
 > Inherit from parent
 
@@ -85,26 +147,26 @@ No description
 
 ## Refresh Token
 
-> Created by: chh
+> Created by: Timesup
 
-> Updated by: chh
+> Updated by: Timesup
 
-> Created at: 2024-06-20 04:26:45
+> Created at: 2025-10-20 02:40:29
 
-> Updated at: 2024-08-20 08:54:43
+> Updated at: 2025-10-20 02:40:29
 
 **This endpoint allows you to refresh the authentication token by passing the refresh token obtained from the login endpoint as a parameter.,If the refresh token expires, you need to log in again.,error code**
 
-| code | [object Object] |
+| code | Description |
 | ---- | -- |
 | 999 | You need to log in again. |
 | 1002001 | Account not activated; please contact the administrator. |
 
-**Interface Status**
+**Endpoint Status**
 
 > Completed
 
-**Interface URL**
+**Endpoint URL**
 
 > /openApi/sec/refreshToken
 
@@ -124,7 +186,7 @@ No description
 }
 ```
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | refreshToken | - | string | Yes | Refresh Token |
 
@@ -149,7 +211,7 @@ No description
 }
 ```
 
-| Parameter Name | Example Value | Parameter Type | Description |
+| Parameter Name | Example Value | Type | Description |
 | --- | --- | ---- | ---- |
 | code | 200 | number | Response code |
 | message | Success | string | Response message body |
@@ -169,25 +231,25 @@ No description
 }
 ```
 
-| Parameter Name | Example Value | Parameter Type | Description |
+| Parameter Name | Example Value | Type | Description |
 | --- | --- | ---- | ---- |
-| code | 998 | number | Response Code |
-| message | The token has expired, please log in again | string | Response Message Body |
-| data | The token has expired, please log in again | string | Returned Data |
+| code | 998 | number | Response code |
+| message | The token has expired, please log in again | string | Response message |
+| data | The token has expired, please log in again | string | Response data |
 
 **Query**
 
 ## login
 
-> Created by: chh
+> Created by: Timesup
 
 > Updated by: Timesup
 
-> Created at: 2024-06-20 04:08:40
+> Created at: 2025-10-20 02:40:29
 
-> Updated at: 2025-03-03 13:07:45
+> Updated at: 2026-07-30 05:49:18
 
-**1.First, We need to encrypt the password for transmission using the RSA algorithm.The steps are as follows：,1.1 Use the plaintext password (account password) and the public Key provided by fSolar to compute the encrypted password using the RSA algorithm.
+**1.First, We need to encrypt the password for transmission using the RSA algorithm.The steps are as follows: ,1.1 Use the plaintext password (account password) and the public Key provided by fSolar to compute the encrypted password using the RSA algorithm.
 1.2 Use the encrypted password to fill the password field in the login interface, and provide the correct username. Request the login interface to obtain the token.
 1.3 When accessing other interfaces, fill in the parameters according to the interface documentation and include the required token. This will allow you to access the interfaces.,Public key
 MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBAK0GDivaRzIKeTmQnAxAYh2LChuHWDp0yHZ0zIvm+Eoi7J+rx7phqR7EtkBDO3HWqAXVkNDeeQaU32P5w1Q4FVUCAwEAAQ==**
@@ -199,7 +261,13 @@ MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBAK0GDivaRzIKeTmQnAxAYh2LChuHWDp0yHZ0zIvm+Eoi7J+r
 **Java encryption example**
 
 ```java
-public static void main(String[] args) throws Exception {
+import javax.crypto.Cipher;
+import java.security.KeyFactory;
+import java.security.PublicKey;
+import java.security.spec.X509EncodedKeySpec;
+import java.util.Base64;
+
+    public static void main(String[] args) throws Exception {
         String password = "8888888";
         //public key
         String publicKeyStr = "MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBAK0GDivaRzIKeTmQnAxAYh2LChuHWDp0yHZ0zIvm+Eoi7J+rx7phqR7EtkBDO3HWqAXVkNDeeQaU32P5w1Q4FVUCAwEAAQ==";
@@ -217,15 +285,15 @@ public static void main(String[] args) throws Exception {
 
 **error code**
 
-| code | [object Object] |
+| code | Description |
 | ---- | -- |
 | 1002006 | Wrong password |
 
-**Interface Status**
+**Endpoint Status**
 
 > Completed
 
-**Interface URL**
+**Endpoint URL**
 
 > /openApi/sec/login
 
@@ -246,7 +314,7 @@ public static void main(String[] args) throws Exception {
 }
 ```
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | password | - | string | Yes | password |
 | userName | - | string | Yes | username:ps:The account is provided by our company |
@@ -272,7 +340,7 @@ public static void main(String[] args) throws Exception {
 }
 ```
 
-| Parameter Name | Example Value | Parameter Type | Description |
+| Parameter Name | Example Value | Type | Description |
 | --- | --- | ---- | ---- |
 | code | 200 | number | code |
 | message | Success | string | message |
@@ -292,7 +360,7 @@ public static void main(String[] args) throws Exception {
 }
 ```
 
-| Parameter Name | Example Value | Parameter Type | Description |
+| Parameter Name | Example Value | Type | Description |
 | --- | --- | ---- | ---- |
 | code | 1002006 | number | code |
 | message | Wrong password | string | message |
@@ -300,61 +368,139 @@ public static void main(String[] args) throws Exception {
 
 **Query**
 
-# Device Data
+## Get Current User Info
 
-> Created by: chh
+> Created by: Ye Dahong
 
-> Updated by: Timesup
+> Updated by: Ye Dahong
 
-> Created at: 2024-06-20 08:31:59
+> Created at: 2026-09-09 13:26:24
 
-> Updated at: 2024-06-26 15:38:24
+> Updated at: 2026-09-11 03:49:24
 
 ```text
 No description
 ```
 
-**Directory Header Parameters**
+**Endpoint Status**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+> In Development
+
+**Endpoint URL**
+
+> /openApi/sec/userInfo
+
+**Request Method**
+
+> GET
+
+**Content-Type**
+
+> none
+
+**Request Header Parameters**
+
+| Parameter Name | Example Value | Type | Required | Description |
+| --- | --- | ---- | ---- | ---- |
+| Content-Type | application/x-www-form-urlencoded | string | Yes | - |
+| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | - |
+| Lang | en_US | string | Yes | - |
+
+**Authentication Method**
+
+> Inherit from parent
+
+**Response Example**
+
+* Success(200)
+
+```javascript
+{
+	"code": 200,
+	"message": "Success",
+	"data": {
+		"userId": 93,
+		"username": "cupidatat ex labore",
+		"orgId": "Ut",
+		"orgName": "laboris anim",
+		"orgCode": "culpa Excepteur enim",
+		"countryId": 4,
+		"countryName": "ullamco deserunt"
+	}
+}
+```
+
+* Unauthorized(401)
+
+```javascript
+No data
+```
+
+**Request Header Parameters**
+
+| Parameter Name | Example Value | Type | Required | Description |
+| --- | --- | ---- | ---- | ---- |
+| Content-Type | application/x-www-form-urlencoded | string | Yes | - |
+| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | - |
+| Lang | en_US | string | Yes | - |
+
+**Query**
+
+# Device Data
+
+> Created by: Timesup
+
+> Updated by: Timesup
+
+> Created at: 2025-10-20 02:40:29
+
+> Updated at: 2025-10-20 02:40:29
+
+```text
+No description
+```
+
+**Folder Header Parameters**
+
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | No parameters |
 
-**Directory Query Parameters**
+**Folder Query Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | No parameters |
 
-**Directory Body Parameters**
+**Folder Body Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | No parameters |
 
-**Directory Authentication Info**
+**Folder Authentication**
 
 > Inherit from parent
 
 **Query**
 
-## Energy data query for year, month, day
+## Device Energy data query for year, month, day
 
-> Created by: chh
+> Created by: Timesup
 
-> Updated by: Timesup
+> Updated by: Ye Dahong
 
-> Created at: 2024-06-20 08:32:45
+> Created at: 2025-10-20 02:40:29
 
-> Updated at: 2024-06-27 05:07:38
+> Updated at: 2026-09-21 07:37:48
 
-**This endpoint adjusts the response data based on the timeDimension parameter. Depending on whether it's set to day, month, year, or total, the data values in the response vary accordingly.**
+**This endpoint adjusts the response data based on the timeDimension parameter. Depending on whether it's set to day, month, year, or total, the data values in the response vary accordingly.Energy response unit kWh precision to two decimal places**
 
-**Interface Status**
+**Endpoint Status**
 
 > Completed
 
-**Interface URL**
+**Endpoint URL**
 
 > /openApi/data/deviceDataEnergy
 
@@ -368,19 +514,19 @@ No description
 
 **Request Header Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6Iui-o-akkiIsImF1ZCI6Ik9UQXlNVEUxTkRBME5EazRPRGc1Tmc9PSIsIm5iZiI6MTcxODg2NDIxOSwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo5MDIxMTU0MDQ0OTg4ODk2LCJleHAiOjE3MjE0NTYyMTksImlhdCI6MTcxODg2NDIxOX0.T_uFdGuJJm2bssgTiHTRuzpRv17q7_sgYkOraAFdXBk | string | Yes | authentication token |
 
 **Request Body Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | deviceSn | 020505004822242582 | string | Yes | device Sn |
-| timeDimension | day | string | Yes | Query dimension :day month year total |
+| timeDimension | day | string | Yes | Query dimension :day month year total , when dimension  is total response all , dateStr can be empty |
 | dateStr | - | string | No | Query time: (yyyy-MM-dd HH:mm:ss) |
 | pageNum | 1 | number | Yes | Page number (default 1) |
-| pageSize | 10 | number | Yes | PageSize，The maximum value is 300 |
+| pageSize | 10 | number | Yes | PageSize, The maximum value is 300 |
 
 **Authentication Method**
 
@@ -629,7 +775,7 @@ No description
 }
 ```
 
-| Parameter Name | Example Value | Parameter Type | Description |
+| Parameter Name | Example Value | Type | Description |
 | --- | --- | ---- | ---- |
 | code | 200 | number | Code |
 | message | Success | string | Message |
@@ -671,31 +817,31 @@ No data
 
 **Request Header Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6Iui-o-akkiIsImF1ZCI6Ik9UQXlNVEUxTkRBME5EazRPRGc1Tmc9PSIsIm5iZiI6MTcxODg2NDIxOSwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo5MDIxMTU0MDQ0OTg4ODk2LCJleHAiOjE3MjE0NTYyMTksImlhdCI6MTcxODg2NDIxOX0.T_uFdGuJJm2bssgTiHTRuzpRv17q7_sgYkOraAFdXBk | string | Yes | authentication token |
 
 **Query**
 
-## Device Basic Data Query
+## Plant Energy data query for year, month, day
 
-> Created by: Timesup
+> Created by: Ye Dahong
 
-> Updated by: Timesup
+> Updated by: Ye Dahong
 
-> Created at: 2024-06-22 04:19:50
+> Created at: 2026-09-21 05:14:45
 
-> Updated at: 2024-06-27 03:10:36
+> Updated at: 2026-10-10 04:35:39
 
-**The application server can call this interface to query device basic information through the Fsolar platform.**
+**This endpoint adjusts the response data based on the timeDimension parameter. Depending on whether it's set to day, month, year, or total, the data values in the response vary accordingly.Energy response unit kWh precision to two decimal places**
 
-**Interface Status**
+**Endpoint Status**
 
 > Completed
 
-**Interface URL**
+**Endpoint URL**
 
-> /openApi/data/deviceDataBasic/{deviceSn}
+> /openApi/data/plantDataEnergy
 
 **Request Method**
 
@@ -707,21 +853,158 @@ No data
 
 **Request Header Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
-| Content-Type | application/x-www-form-urlencoded | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Path Variables**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| deviceSn | 1 | string | Yes | Device serial number |
+| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6Iui-o-akkiIsImF1ZCI6Ik9UQXlNVEUxTkRBME5EazRPRGc1Tmc9PSIsIm5iZiI6MTcxODg2NDIxOSwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo5MDIxMTU0MDQ0OTg4ODk2LCJleHAiOjE3MjE0NTYyMTksImlhdCI6MTcxODg2NDIxOX0.T_uFdGuJJm2bssgTiHTRuzpRv17q7_sgYkOraAFdXBk | string | Yes | authentication token |
 
 **Request Body Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
+| --- | --- | ---- | ---- | ---- |
+| plantId | 020505004822242582 | string | Yes | Plant ID |
+| timeDimension | day | string | Yes | Query dimension :day month year total , when dimension  is total response all , dateStr can be empty |
+| dateStr | - | string | No | Query time: (yyyy-MM-dd HH:mm:ss) The dateStr, startTime, and endTime parameters are mutually exclusive |
+| pageNum | 1 | number | Yes | Page number (default 1) |
+| pageSize | 10 | number | Yes | PageSize, The maximum value is 300 |
+| startTime | - | string | Yes | Query time: (yyyy-MM-dd HH:mm:ss) The start time and end time cannot be transmitted separately |
+| endTime | - | string | Yes | Query time: (yyyy-MM-dd HH:mm:ss) The start time and end time cannot be transmitted separately |
+
+**Authentication Method**
+
+> Inherit from parent
+
+**Response Example**
+
+* Success(200)
+
+```javascript
+{
+	"code": 200,
+	"message": "Success",
+	"data": {
+		"records": [
+			{
+				"deviceSn": "",
+				"dataTime": "2023-04-03",
+				"timeStamp": 1680451200000,
+				"gridInput": null,
+				"feedOutput": null,
+				"generateEnergy": null,
+				"inversionEnergy": null,
+				"batCharEnergy": null,
+				"bat2ChartEnergy": null,
+				"batDisEnergy": null,
+				"batDis2Energy": null,
+				"pv1Energy": null,
+				"pv2Energy": null,
+				"pv3Energy": null,
+				"pv4Energy": null,
+				"genEnergy": null,
+				"smartLoadEnergy": null,
+				"offGridEnergy": null,
+				"gridTiedEnergy": null,
+				"offGridTiedEnergy": null
+			}
+		],
+		"total": 110,
+		"size": 10,
+		"current": 1,
+		"orders": [],
+		"optimizeCountSql": true,
+		"hitCount": false,
+		"searchCount": true,
+		"pages": 11
+	}
+}
+```
+
+| Parameter Name | Example Value | Type | Description |
+| --- | --- | ---- | ---- |
+| code | 200 | number | Code |
+| message | Success | string | Message |
+| data | - | object | Return Data |
+| data.records | - | object | records |
+| data.records.deviceSn | 020505004822242582 | string | Device serial number |
+| data.records.dataTime | 2023-04-03 | string | Data time |
+| data.records.timeStamp | 1680451200000 | number | Device time (timestamp) converted based on UTC+8 time zone |
+| data.records.gridInput | - | Double | Grid input Energy (kWh) |
+| data.records.feedOutput | - | Double | Grid feed Energy (kWh) |
+| data.records.generateEnergy | - | Double | Power generation |
+| data.records.inversionEnergy | - | Double | Inversion Energy |
+| data.records.batCharEnergy | - | Double | Battery charge energy(kWh) |
+| data.records.bat2ChartEnergy | - | Double | Battery2 charge energy(kWh) |
+| data.records.batDisEnergy | - | Double | Battery discharge energy(kWh) |
+| data.records.batDis2Energy | - | Double | Battery2 discharge energy(kWh) |
+| data.records.pv1Energy | - | Double | pv1 Energy |
+| data.records.pv2Energy | - | Double | pv2 Energy |
+| data.records.pv3Energy | - | Double | pv3 Energy |
+| data.records.pv4Energy | - | Double | pv4 Energy |
+| data.records.genEnergy | - | Double | generator Energy |
+| data.records.smartLoadEnergy | - | Double | Smart Load Energy |
+| data.records.offGridEnergy | - | Double | Back up load Energy |
+| data.records.gridTiedEnergy | - | Double | Home load Energy |
+| data.total | 110 | number | Total page |
+| data.size | 10 | number | Page size |
+| data.current | 1 | number | Current page |
+| data.orders | {} | object | - |
+| data.optimizeCountSql | true | string | - |
+| data.hitCount | false | string | - |
+| data.searchCount | true | string | - |
+| data.pages | 11 | number | - |
+
+* Fail(201)
+
+```javascript
+No data
+```
+
+**Request Header Parameters**
+
+| Parameter Name | Example Value | Type | Required | Description |
+| --- | --- | ---- | ---- | ---- |
+| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6Iui-o-akkiIsImF1ZCI6Ik9UQXlNVEUxTkRBME5EazRPRGc1Tmc9PSIsIm5iZiI6MTcxODg2NDIxOSwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo5MDIxMTU0MDQ0OTg4ODk2LCJleHAiOjE3MjE0NTYyMTksImlhdCI6MTcxODg2NDIxOX0.T_uFdGuJJm2bssgTiHTRuzpRv17q7_sgYkOraAFdXBk | string | Yes | authentication token |
+
+**Query**
+
+## Device Basic Data Query
+
+> Created by: Ye Dahong
+
+> Updated by: Ye Dahong
+
+> Created at: 2026-10-20 03:35:37
+
+> Updated at: 2026-10-20 03:56:19
+
+**The application server can call this interface to query device basic information through the Fsolar platform.**
+
+**Endpoint Status**
+
+> In Development
+
+**Endpoint URL**
+
+> /openApi/data/deviceDataBasic/{deviceSn}
+
+**Request Method**
+
+> GET
+
+**Content-Type**
+
+> none
+
+**Request Header Parameters**
+
+| Parameter Name | Example Value | Type | Required | Description |
+| --- | --- | ---- | ---- | ---- |
+| Content-Type | application/x-www-form-urlencoded | string | Yes | - |
+| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | - |
+| Lang | en_US | string | Yes | - |
+
+**Path Variables**
+
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | deviceSn | - | string | Yes | Device serial number |
 
@@ -731,64 +1014,33 @@ No data
 
 **Response Example**
 
-* OK(200)
+* Success(200)
 
 ```javascript
 {
-	"code": 0,
-	"message": "",
+	"code": 89,
+	"message": "nulla ea incididunt aliquip",
 	"data": {
-		"collectorSn": "",
-		"controlVersion": "",
-		"controlVersion2": "",
-		"deviceModel": "",
-		"deviceSn": "",
-		"deviceType": "",
-		"displayVersion": "",
-		"firmwareVersion": "",
-		"iapVersion": "",
-		"moduleVersion": "",
-		"ratedPower": "",
-		"status": "",
-		"subType": "",
-		"type": ""
+		"collectorSn": "laborum ad incididunt ex",
+		"controlVersion": "tempor mollit nulla Duis",
+		"controlVersion2": "minim qui",
+		"deviceModel": "sit dolore ipsum do",
+		"deviceSn": "anim",
+		"deviceType": "officia aute reprehenderit nulla",
+		"displayVersion": "do ad laboris enim",
+		"alias": "non",
+		"firmwareVersion": "occaecat dolore qui exercitation ad",
+		"iapVersion": "dolore est laboris Lorem occaecat",
+		"moduleVersion": "fugiat nulla",
+		"ratedPower": "laboris ut consequat adipisicing cillum",
+		"status": "dolore",
+		"subType": "ipsum officia culpa fugiat",
+		"type": "occaecat nulla labore"
 	}
 }
 ```
 
-| Parameter Name | Example Value | Parameter Type | Description |
-| --- | --- | ---- | ---- |
-| code | - | integer | Code |
-| message | - | string | Message |
-| data.collectorSn | - | string | Collector serial number |
-| data.controlVersion | - | string | Control version number |
-| data.controlVersion2 | - | string | Slave control version number |
-| data.deviceModel | - | string | Device Model |
-| data.deviceSn | - | string | Device serial number |
-| data.deviceType | - | string | Device type: inverter: INV, battery pack: BP, others: Other |
-| data.displayVersion | - | string | Display Version number |
-| data.firmwareVersion | - | string | Firmware Version number |
-| data.iapVersion | - | string | IAP Version number |
-| data.moduleVersion | - | string | Collector Version number |
-| data.ratedPower | - | number | Rated power |
-| data.status | - | string | Device status: normal, alarm, offline, inventory |
-| data.subType | - | string | Device Sub Type |
-| data.type | - | string | Device Type |
-| data | - | object | - |
-
-* Unauthorized(401)
-
-```javascript
-No data
-```
-
-* Forbidden(403)
-
-```javascript
-No data
-```
-
-* Not Found(404)
+* Failed(404)
 
 ```javascript
 No data
@@ -796,11 +1048,11 @@ No data
 
 **Request Header Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | Content-Type | application/x-www-form-urlencoded | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
+| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | - |
+| Lang | en_US | string | Yes | - |
 
 **Query**
 
@@ -808,20 +1060,20 @@ No data
 
 > Created by: Timesup
 
-> Updated by: chh
+> Updated by: Ye Dahong
 
-> Created at: 2024-06-22 04:19:50
+> Created at: 2025-10-20 02:40:29
 
-> Updated at: 2024-08-14 11:48:16
+> Updated at: 2026-08-03 07:58:58
 
 **The application server can call this interface to query historical real-time data of a single device on the Fsolar platform.,For detailed explanation of response parameters, please refer to the following link
 https://doc.apipost.net/docs/detail/2c65f6449c64000?target_id=81e8862bde00f**
 
-**Interface Status**
+**Endpoint Status**
 
 > Completed
 
-**Interface URL**
+**Endpoint URL**
 
 > /openApi/data/deviceDataHistory/{deviceSn}?dateStr=&pageNum=&pageSize=
 
@@ -835,32 +1087,31 @@ https://doc.apipost.net/docs/detail/2c65f6449c64000?target_id=81e8862bde00f**
 
 **Request Header Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | Authorization | - | string | Yes | Authorization token |
 
 **Request Query Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | dateStr | - | string | Yes | Date string, format: yyyy MM dd HH: mm: ss |
 | pageNum | - | string | Yes | Page number (default 1) |
-| pageSize | - | string | Yes | PageSize，The maximum value is 300 |
+| pageSize | - | string | Yes | PageSize, The maximum value is 300 |
 
 **Path Variables**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
-| deviceSn | - | string | Yes | DeviceSN |
+| deviceSn | - | string | Yes | Device SN |
 
 **Request Body Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
-| dateStr | - | string | Yes | Date string, format: yyyy MM dd HH: mm: ss |
-| deviceSn | - | string | Yes | Device serial number |
+| dateStr | - | string | Yes | Date string, format: yyyy MM dd HH: mm: ss Response all the data the day |
 | pageNum | - | string | Yes | Page number (default 1) |
-| pageSize | - | string | Yes | PageSize，The maximum value is 300 |
+| pageSize | - | string | Yes | PageSize, The maximum value is 300 |
 
 **Authentication Method**
 
@@ -871,10 +1122,10 @@ https://doc.apipost.net/docs/detail/2c65f6449c64000?target_id=81e8862bde00f**
 * OK(200)
 
 ```javascript
-Could you provide the link or specify what you're referring to：https://doc.apipost.net/docs/detail/2c65f6449c64000?target_id=81e8862bde00f
+Could you provide the link or specify what you're referring to: https://doc.apipost.net/docs/detail/2c65f6449c64000?target_id=81e8862bde00f
 ```
 
-| Parameter Name | Example Value | Parameter Type | Description |
+| Parameter Name | Example Value | Type | Description |
 | --- | --- | ---- | ---- |
 | data | - | object | Data |
 | total | - | integer | Total number of records |
@@ -930,12 +1181,12 @@ Could you provide the link or specify what you're referring to：https://doc.api
 | dataList.pv3Volt | - | number | PV3 voltage |
 | dataList.pvInCurr | - | number | PV1 Current |
 | dataList.pvPower | - | number | PV1 Power |
-| dataList.pvTotalPower | - | number | Total PV Power（pv1+pv2+pv3+pv4） |
+| dataList.pvTotalPower | - | number | Total PV Power(pv1+pv2+pv3+pv4) |
 | dataList.pvVolt | - | number | PV1 Voltage |
 | dataList.tempMax | - | number | Maximum temperature of battery pack |
 | dataList.tempMin | - | number | Minimum temperature of battery pack |
 | dataList.timeZone | - | string | time zone |
-| dataList.totalConsumPower | - | number | Total electricity consumption（backup load + home load） |
+| dataList.totalConsumPower | - | number | Total electricity consumption(backup load + home load) |
 | dataList.totalEnergy | - | number | Total power generation |
 | dataList.totalEnergyUnit | - | string | Total power generation unit |
 | dataList.workMode | - | string | Work Model |
@@ -960,7 +1211,7 @@ No data
 
 **Request Header Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | Authorization | - | string | Yes | Authorization token |
 
@@ -970,20 +1221,20 @@ No data
 
 > Created by: Timesup
 
-> Updated by: chh
+> Updated by: Ye Dahong
 
-> Created at: 2024-06-22 04:19:50
+> Created at: 2025-10-20 02:40:29
 
-> Updated at: 2024-08-14 11:48:25
+> Updated at: 2026-08-03 07:31:02
 
 **The application server can call this interface to query (batch devices) historical real-time data on the Fsolar platform.,For detailed explanation of response parameters, please refer to the following link.
 https://doc.apipost.net/docs/detail/2c65f6449c64000?target_id=81e8862bde00f**
 
-**Interface Status**
+**Endpoint Status**
 
 > Completed
 
-**Interface URL**
+**Endpoint URL**
 
 > /openApi/data/devicesDataHistory?deviceSnList=100202000624170143,123123&endTime=&pageNum=&pageSize=&queryType=&startTime=
 
@@ -997,13 +1248,13 @@ https://doc.apipost.net/docs/detail/2c65f6449c64000?target_id=81e8862bde00f**
 
 **Request Header Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | Authorization | - | string | Yes | Authorization token |
 
 **Request Query Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | deviceSnList | 100202000624170143,123123 | string | Yes | Device serial number list, up to 50 |
 | endTime | - | string | No | End time string, format: yyyy-MM-dd HH:mm:ss, required when queryType=1 |
@@ -1021,10 +1272,10 @@ https://doc.apipost.net/docs/detail/2c65f6449c64000?target_id=81e8862bde00f**
 * OK(200)
 
 ```javascript
-Could you provide the link or specify what you're referring to：https://doc.apipost.net/docs/detail/2c65f6449c64000?target_id=81e8862bde00f
+Could you provide the link or specify what you're referring to: https://doc.apipost.net/docs/detail/2c65f6449c64000?target_id=81e8862bde00f
 ```
 
-| Parameter Name | Example Value | Parameter Type | Description |
+| Parameter Name | Example Value | Type | Description |
 | --- | --- | ---- | ---- |
 | data | - | object | Data |
 | total | - | integer | Total number of records |
@@ -1080,12 +1331,12 @@ Could you provide the link or specify what you're referring to：https://doc.api
 | dataList.pv3Volt | - | number | PV3 voltage |
 | dataList.pvInCurr | - | number | PV1 Current |
 | dataList.pvPower | - | number | PV1 Power |
-| dataList.pvTotalPower | - | number | Total PV Power（pv1+pv2+pv3+pv4） |
+| dataList.pvTotalPower | - | number | Total PV Power(pv1+pv2+pv3+pv4) |
 | dataList.pvVolt | - | number | PV1 Voltage |
 | dataList.tempMax | - | number | Maximum temperature of battery pack |
 | dataList.tempMin | - | number | Minimum temperature of battery pack |
 | dataList.timeZone | - | string | time zone |
-| dataList.totalConsumPower | - | number | Total electricity consumption（backup load + home load） |
+| dataList.totalConsumPower | - | number | Total electricity consumption(backup load + home load) |
 | dataList.totalEnergy | - | number | Total power generation |
 | dataList.totalEnergyUnit | - | string | Total power generation unit |
 | dataList.workMode | - | string | Work Model |
@@ -1110,7 +1361,7 @@ No data
 
 **Request Header Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | Authorization | - | string | Yes | Authorization token |
 
@@ -1120,19 +1371,19 @@ No data
 
 > Created by: Timesup
 
-> Updated by: chh
+> Updated by: Ye Dahong
 
-> Created at: 2024-06-22 04:19:50
+> Created at: 2025-10-20 02:40:29
 
-> Updated at: 2024-08-20 11:57:29
+> Updated at: 2026-08-03 05:35:59
 
 **The application server can call this interface to Query Events (alarms and faults) on the Fsolar platform.,If startTime and endTime are not provided, the default is to query alarm data from the past seven days.**
 
-**Interface Status**
+**Endpoint Status**
 
 > Completed
 
-**Interface URL**
+**Endpoint URL**
 
 > /openApi/data/deviceDataWarn/{deviceSn}
 
@@ -1146,27 +1397,23 @@ No data
 
 **Request Header Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | Authorization | - | string | Yes | Authorization token |
 
 **Path Variables**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | deviceSn | - | string | Yes | Device serial number |
 
 **Request Body Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
-| startTime | - | string | No | with the specified format is "Start Time" or "Beginning Time," formatted as "yyyy-MM-dd HH:mm:ss |
-| endTime | - | string | No | with the specified format is "End Time," formatted as "yyyy-MM-dd HH:mm:ss |
-| state | - | string | No | with the specified statuses is
- 0: Unprocessed
-1: Processed
-2: Expired
-3: In Progress |
+| startTime | - | string | No | with the specified format is "Start Time" or "Beginning Time," formatted as "yyyy-MM-dd HH:mm:ss, The start time and end time cannot be transmitted separately only support 7 days |
+| endTime | - | string | No | with the specified format is "End Time," formatted as "yyyy-MM-dd HH:mm:ss The start time and end time cannot be transmitted separately  only support 7 days |
+| state | - | string | No | with the specified statuses is<br>0: Unprocessed<br>1: Processed<br>2: Expired<br>3: In Progress |
 
 **Authentication Method**
 
@@ -1265,7 +1512,7 @@ No data
 }
 ```
 
-| Parameter Name | Example Value | Parameter Type | Description |
+| Parameter Name | Example Value | Type | Description |
 | --- | --- | ---- | ---- |
 | code | - | integer | Code |
 | message | - | string | Return Message |
@@ -1296,7 +1543,7 @@ No data
 
 **Request Header Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | Authorization | - | string | Yes | Authorization token |
 
@@ -1304,35 +1551,35 @@ No data
 
 ## The document provides an explanation of the differences in historical data for devices.
 
-> Created by: chh
+> Created by: Timesup
 
-> Updated by: chh
+> Updated by: Timesup
 
-> Created at: 2024-08-14 09:53:43
+> Created at: 2025-10-20 02:40:29
 
-> Updated at: 2024-08-14 11:48:59
+> Updated at: 2025-10-20 02:40:29
 
 **The document provides an explanation of the differences in device response parameters for the following interfaces.,/openApi/data/deviceDataHistory/  (Historical real-time data query (single device)),/openApi/data/devicesDataHistory/ (Historical real-time data query (batch device))**
 
-**Directory Header Parameters**
+**Folder Header Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | No parameters |
 
-**Directory Query Parameters**
+**Folder Query Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | No parameters |
 
-**Directory Body Parameters**
+**Folder Body Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | No parameters |
 
-**Directory Authentication Info**
+**Folder Authentication**
 
 > Inherit from parent
 
@@ -1340,13 +1587,13 @@ No data
 
 ### T-REX
 
-> Created by: chh
+> Created by: Timesup
 
-> Updated by: chh
+> Updated by: Timesup
 
-> Created at: 2024-08-14 09:55:19
+> Created at: 2025-10-20 02:40:29
 
-> Updated at: 2024-08-15 07:54:33
+> Updated at: 2025-10-20 02:40:29
 
 ****T-REX General parameters for all types
 ****
@@ -1501,13 +1748,13 @@ No data
 
 ### IVGM
 
-> Created by: chh
+> Created by: Timesup
 
-> Updated by: chh
+> Updated by: Timesup
 
-> Created at: 2024-08-14 09:54:44
+> Created at: 2025-10-20 02:40:29
 
-> Updated at: 2024-08-16 08:07:22
+> Updated at: 2025-10-20 02:40:29
 
 ****IVGM General parameters for all types
 ****
@@ -1586,39 +1833,299 @@ No data
 
 **Query**
 
-# Device Interface
+# Plant Interface
 
-> Created by: chh
+> Created by: Ye Dahong
 
-> Updated by: chh
+> Updated by: Ye Dahong
 
-> Created at: 2024-06-20 08:41:44
+> Created at: 2026-07-09 07:51:50
 
-> Updated at: 2024-06-25 13:31:30
+> Updated at: 2026-07-09 07:52:27
 
 ```text
 No description
 ```
 
-**Directory Header Parameters**
+**Folder Header Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | No parameters |
 
-**Directory Query Parameters**
+**Folder Query Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | No parameters |
 
-**Directory Body Parameters**
+**Folder Body Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | No parameters |
 
-**Directory Authentication Info**
+**Folder Authentication**
+
+> Inherit from parent
+
+**Query**
+
+## Plants list
+
+> Created by: Ye Dahong
+
+> Updated by: Ye Dahong
+
+> Created at: 2026-07-09 07:52:51
+
+> Updated at: 2026-10-16 09:16:42
+
+```text
+No description
+```
+
+**Endpoint Status**
+
+> Completed
+
+**Endpoint URL**
+
+> /openApi/plants/list
+
+**Request Method**
+
+> GET
+
+**Content-Type**
+
+> form-data
+
+**Request Header Parameters**
+
+| Parameter Name | Example Value | Type | Required | Description |
+| --- | --- | ---- | ---- | ---- |
+| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6Iui-o-akkiIsImF1ZCI6Ik9UQXlNVEUxTkRBME5EazRPRGc1Tmc9PSIsIm5iZiI6MTcxODg2NDIxOSwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo5MDIxMTU0MDQ0OTg4ODk2LCJleHAiOjE3MjE0NTYyMTksImlhdCI6MTcxODg2NDIxOX0.T_uFdGuJJm2bssgTiHTRuzpRv17q7_sgYkOraAFdXBk | Text | Yes | User token, which can be obtained from authentication and refreshing tokens. |
+
+**Request Body Parameters**
+
+| Parameter Name | Example Value | Type | Required | Description |
+| --- | --- | ---- | ---- | ---- |
+| plantId | - | number | No | Plant ID |
+| pageNum | 1 | number | Yes | Page number, starting from 1, mandatory. |
+| pageSize | 10 | number | Yes | Number of items per page, maximum value is 300, required. |
+| plantName | - | string | No | Plant Name |
+
+**Authentication Method**
+
+> Inherit from parent
+
+**Response Example**
+
+* Success(200)
+
+```javascript
+{
+    "code": 200,
+    "message": "Success",
+    "data": {
+        "dataList": [
+            {
+                "plantId": "11614669775",
+                "plantName": "Plant A",
+                "timeZone": "UTC+03:00",
+                "plantAddress": "11",
+                "plantAuthority": 1
+            },
+            {
+                "plantId": "1514942003",
+                "plantName": "Plant B",
+                "timeZone": "UTC+08:00",
+                "plantAddress": "Company",
+                "plantAuthority": 0
+            },
+            {
+                "plantId": "15135515",
+                "plantName": "Plant C",
+                "timeZone": "UTC+08:00",
+                "plantAddress": "Guangzhou",
+                "plantAuthority": 1
+            }
+        ],
+        "pageSize": "10",
+        "data": null
+    }
+}
+```
+
+| Parameter Name | Example Value | Type | Description |
+| --- | --- | ---- | ---- |
+| code | 200 | number | code, 200 successful response |
+| message | Success | string | message |
+| data | - | object | data |
+| data.dataList | - | object | - |
+| data.dataList.deviceSn | 020505004822240024 | string | Device serial number |
+| data.dataList.masterVersion | - | object | Inverter - Control version, ps: This field only has numerical values for inverters |
+| data.dataList.slaveVersion | - | object | Inverter - From Control Version |
+| data.dataList.commVersion | - | object | Inverter - Communication version, ps: This field only has numerical values for inverters |
+| data.dataList.hardwareVersion | - | object | Inverter - Hardware version, ps: This field only has numerical values for inverters |
+| data.dataList.bpMasterVersion | - | object | Battery Pack - Control Version, ps: This field only has a numerical value for the battery pack |
+| data.dataList.bpIpaVersion | - | object | Battery pack IPA version, ps: This field only has a numerical value for the battery pack |
+| data.dataList.bpSubVersion | - | object | Battery Pack - Auxiliary Version, ps: This field only has a numerical value for the battery pack |
+| data.total | 6 | string | total page |
+| data.totalPage | 1 | string | - |
+| data.pageSize | 10 | string | The maximum number of entries per page is 300, which is required |
+| data.currentPage | 1 | string | - |
+| data.data | - | object | Additional data |
+
+* Fail(201)
+
+```javascript
+No data
+```
+
+**Request Header Parameters**
+
+| Parameter Name | Example Value | Type | Required | Description |
+| --- | --- | ---- | ---- | ---- |
+| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6Iui-o-akkiIsImF1ZCI6Ik9UQXlNVEUxTkRBME5EazRPRGc1Tmc9PSIsIm5iZiI6MTcxODg2NDIxOSwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo5MDIxMTU0MDQ0OTg4ODk2LCJleHAiOjE3MjE0NTYyMTksImlhdCI6MTcxODg2NDIxOX0.T_uFdGuJJm2bssgTiHTRuzpRv17q7_sgYkOraAFdXBk | Text | Yes | User token, which can be obtained from authentication and refreshing tokens. |
+
+**Query**
+
+## plant Power Data
+
+> Created by: Ye Dahong
+
+> Updated by: Ye Dahong
+
+> Created at: 2026-09-14 08:50:37
+
+> Updated at: 2026-10-10 09:15:25
+
+```text
+No description
+```
+
+**Endpoint Status**
+
+> In Development
+
+**Endpoint URL**
+
+> /openApi/data/plantPowerData/{plantId}
+
+**Request Method**
+
+> GET
+
+**Content-Type**
+
+> none
+
+**Request Header Parameters**
+
+| Parameter Name | Example Value | Type | Required | Description |
+| --- | --- | ---- | ---- | ---- |
+| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | - |
+
+**Path Variables**
+
+| Parameter Name | Example Value | Type | Required | Description |
+| --- | --- | ---- | ---- | ---- |
+| plantId | - | number | Yes | Plant ID |
+
+**Authentication Method**
+
+> Inherit from parent
+
+**Response Example**
+
+* Success(200)
+
+```javascript
+{
+    "code": 200,
+    "message": "Success",
+    "data": {
+        "plantId": "1514942003705499649",
+        "meterPower": "0",
+        "pvPower": "0",
+        "smartLoadPower": "0",
+        "genPower": "0",
+        "gridPower": "2578",
+        "emsPower": "2518",
+        "microInvPower": null,
+        "ctPower": "2676",
+        "backupLoadPower": "0",
+        "inverterPower": "-2572",
+        "emsSoc":"80"
+    }
+}
+```
+
+* Failed(404)
+
+```javascript
+{
+    "code": 200,
+    "message": "Success",
+    "data": {
+        "plantId": "1514942003705499649",
+        "meterPower": "0",
+        "pvPower": "0",
+        "smartLoadPower": "0",
+        "genPower": "0",
+        "acTtlInPower": "0",
+        "emsPower": "-189",
+        "microInvPower": null,
+        "ctPower": "0",
+        "backupLoadPower": "0",
+        "inverterPower": "0"
+    }
+}
+```
+
+**Request Header Parameters**
+
+| Parameter Name | Example Value | Type | Required | Description |
+| --- | --- | ---- | ---- | ---- |
+| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | - |
+
+**Query**
+
+# Device Interface
+
+> Created by: Timesup
+
+> Updated by: Timesup
+
+> Created at: 2025-10-20 02:40:29
+
+> Updated at: 2025-10-20 02:40:29
+
+```text
+No description
+```
+
+**Folder Header Parameters**
+
+| Parameter Name | Example Value | Type | Required | Description |
+| --- | --- | ---- | ---- | ---- |
+| No parameters |
+
+**Folder Query Parameters**
+
+| Parameter Name | Example Value | Type | Required | Description |
+| --- | --- | ---- | ---- | ---- |
+| No parameters |
+
+**Folder Body Parameters**
+
+| Parameter Name | Example Value | Type | Required | Description |
+| --- | --- | ---- | ---- | ---- |
+| No parameters |
+
+**Folder Authentication**
 
 > Inherit from parent
 
@@ -1626,23 +2133,23 @@ No description
 
 ## Deleting devices in bulk
 
-> Created by: chh
+> Created by: Timesup
 
 > Updated by: Timesup
 
-> Created at: 2024-06-20 08:48:41
+> Created at: 2025-10-20 02:40:29
 
-> Updated at: 2024-06-27 05:07:56
+> Updated at: 2025-10-20 02:40:29
 
 ```text
 No description
 ```
 
-**Interface Status**
+**Endpoint Status**
 
 > Completed
 
-**Interface URL**
+**Endpoint URL**
 
 > /openApi/devices/del
 
@@ -1656,7 +2163,7 @@ No description
 
 **Request Header Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6Iui-o-akkiIsImF1ZCI6Ik9UQXlNVEUxTkRBME5EazRPRGc1Tmc9PSIsIm5iZiI6MTcxODg2NDIxOSwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo5MDIxMTU0MDQ0OTg4ODk2LCJleHAiOjE3MjE0NTYyMTksImlhdCI6MTcxODg2NDIxOX0.T_uFdGuJJm2bssgTiHTRuzpRv17q7_sgYkOraAFdXBk | Text | Yes | User token, which can be obtained from authentication and refreshing tokens. |
 
@@ -1670,7 +2177,7 @@ No description
 }
 ```
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | deviceSns | 020505004823490001 | array | Yes | Device SN collection |
 
@@ -1702,7 +2209,7 @@ No description
 
 **Request Header Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6Iui-o-akkiIsImF1ZCI6Ik9UQXlNVEUxTkRBME5EazRPRGc1Tmc9PSIsIm5iZiI6MTcxODg2NDIxOSwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo5MDIxMTU0MDQ0OTg4ODk2LCJleHAiOjE3MjE0NTYyMTksImlhdCI6MTcxODg2NDIxOX0.T_uFdGuJJm2bssgTiHTRuzpRv17q7_sgYkOraAFdXBk | Text | Yes | User token, which can be obtained from authentication and refreshing tokens. |
 
@@ -1710,23 +2217,23 @@ No description
 
 ## Device list
 
-> Created by: chh
+> Created by: Timesup
 
-> Updated by: Timesup
+> Updated by: Ye Dahong
 
-> Created at: 2024-06-20 08:52:31
+> Created at: 2025-10-20 02:40:29
 
-> Updated at: 2024-06-27 05:08:03
+> Updated at: 2026-12-18 06:59:16
 
 ```text
 No description
 ```
 
-**Interface Status**
+**Endpoint Status**
 
 > Completed
 
-**Interface URL**
+**Endpoint URL**
 
 > /openApi/devices/list
 
@@ -1740,17 +2247,19 @@ No description
 
 **Request Header Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6Iui-o-akkiIsImF1ZCI6Ik9UQXlNVEUxTkRBME5EazRPRGc1Tmc9PSIsIm5iZiI6MTcxODg2NDIxOSwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo5MDIxMTU0MDQ0OTg4ODk2LCJleHAiOjE3MjE0NTYyMTksImlhdCI6MTcxODg2NDIxOX0.T_uFdGuJJm2bssgTiHTRuzpRv17q7_sgYkOraAFdXBk | Text | Yes | User token, which can be obtained from authentication and refreshing tokens. |
 
 **Request Body Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
-| deviceSn | - | string | Yes | Device Sn |
+| deviceSn | - | string | No | Device Sn |
 | pageNum | 1 | number | Yes | Page number, starting from 1, mandatory. |
 | pageSize | 10 | number | Yes | Number of items per page, maximum value is 300, required. |
+| plantId | - | number | No | Plant ID |
+| status | FT, NM, AL, OL , NR | string | No | Device Status FT: Fault, NM: Normal, AL: Alarm, OL: Offline, NR: Not Monitored ONLINE: Online (including NM and AL) |
 
 **Authentication Method**
 
@@ -1767,6 +2276,7 @@ No description
 	"data": {
 		"dataList": [
 			{
+				"plantId": "116146697769",
 				"deviceSn": "020505004822240024",
 				"masterVersion": null,
 				"slaveVersion": null,
@@ -1777,6 +2287,7 @@ No description
 				"bpSubVersion": null
 			},
 			{
+				"plantId": "116146697770",
 				"deviceSn": "020505004822240016",
 				"masterVersion": "424",
 				"slaveVersion": null,
@@ -1787,6 +2298,7 @@ No description
 				"bpSubVersion": null
 			},
 			{
+				"plantId": "116146697771",
 				"deviceSn": "020505004823490001",
 				"masterVersion": null,
 				"slaveVersion": null,
@@ -1797,6 +2309,7 @@ No description
 				"bpSubVersion": null
 			},
 			{
+				"plantId": "116146697772",
 				"deviceSn": "020505004822240010",
 				"masterVersion": null,
 				"slaveVersion": null,
@@ -1807,6 +2320,7 @@ No description
 				"bpSubVersion": null
 			},
 			{
+				"plantId": "116146697773",
 				"deviceSn": "020505004822242583",
 				"masterVersion": null,
 				"slaveVersion": null,
@@ -1817,6 +2331,7 @@ No description
 				"bpSubVersion": null
 			},
 			{
+				"plantId": "116146697774",
 				"deviceSn": "020505004822242582",
 				"masterVersion": null,
 				"slaveVersion": null,
@@ -1827,16 +2342,13 @@ No description
 				"bpSubVersion": null
 			}
 		],
-		"total": "6",
-		"totalPage": "1",
 		"pageSize": "10",
-		"currentPage": "1",
 		"data": null
 	}
 }
 ```
 
-| Parameter Name | Example Value | Parameter Type | Description |
+| Parameter Name | Example Value | Type | Description |
 | --- | --- | ---- | ---- |
 | code | 200 | number | code, 200 successful response |
 | message | Success | string | message |
@@ -1864,31 +2376,132 @@ No data
 
 **Request Header Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6Iui-o-akkiIsImF1ZCI6Ik9UQXlNVEUxTkRBME5EazRPRGc1Tmc9PSIsIm5iZiI6MTcxODg2NDIxOSwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo5MDIxMTU0MDQ0OTg4ODk2LCJleHAiOjE3MjE0NTYyMTksImlhdCI6MTcxODg2NDIxOX0.T_uFdGuJJm2bssgTiHTRuzpRv17q7_sgYkOraAFdXBk | Text | Yes | User token, which can be obtained from authentication and refreshing tokens. |
 
 **Query**
 
-## Bulk device addition
+## Device Power Data
 
-> Created by: chh
+> Created by: Ye Dahong
 
-> Updated by: Timesup
+> Updated by: Ye Dahong
 
-> Created at: 2024-06-20 08:42:52
+> Created at: 2026-11-05 03:09:34
 
-> Updated at: 2024-06-27 05:08:10
+> Updated at: 2026-11-09 03:48:40
 
 ```text
 No description
 ```
 
-**Interface Status**
+**Endpoint Status**
+
+> In Development
+
+**Endpoint URL**
+
+> /openApi/data/devicePowerData/{deviceSn}
+
+**Request Method**
+
+> GET
+
+**Content-Type**
+
+> none
+
+**Request Header Parameters**
+
+| Parameter Name | Example Value | Type | Required | Description |
+| --- | --- | ---- | ---- | ---- |
+| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | - |
+
+**Path Variables**
+
+| Parameter Name | Example Value | Type | Required | Description |
+| --- | --- | ---- | ---- | ---- |
+| deviceSn | - | string | Yes | - |
+
+**Authentication Method**
+
+> Inherit from parent
+
+**Response Example**
+
+* Success(200)
+
+```javascript
+{
+    "code": 200,
+    "message": "Success",
+    "data": {
+        "plantId": "1514942003705499649",
+        "meterPower": "0",
+        "pvPower": "0",
+        "smartLoadPower": "0",
+        "genPower": "0",
+        "gridPower": "2578",
+        "emsPower": "2518",
+        "microInvPower": null,
+        "ctPower": "2676",
+        "backupLoadPower": "0",
+        "inverterPower": "-2572",
+        "emsSoc":"80"
+    }
+}
+```
+
+* Failed(404)
+
+```javascript
+{
+    "code": 200,
+    "message": "Success",
+    "data": {
+        "plantId": "1514942003705499649",
+        "meterPower": "0",
+        "pvPower": "0",
+        "smartLoadPower": "0",
+        "genPower": "0",
+        "acTtlInPower": "0",
+        "emsPower": "-189",
+        "microInvPower": null,
+        "ctPower": "0",
+        "backupLoadPower": "0",
+        "inverterPower": "0"
+    }
+}
+```
+
+**Request Header Parameters**
+
+| Parameter Name | Example Value | Type | Required | Description |
+| --- | --- | ---- | ---- | ---- |
+| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | - |
+
+**Query**
+
+## Bulk device addition
+
+> Created by: Timesup
+
+> Updated by: Timesup
+
+> Created at: 2025-10-20 02:40:29
+
+> Updated at: 2025-10-20 02:40:29
+
+```text
+No description
+```
+
+**Endpoint Status**
 
 > Completed
 
-**Interface URL**
+**Endpoint URL**
 
 > /openApi/devices/reg
 
@@ -1902,7 +2515,7 @@ No description
 
 **Request Header Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6Iui-o-akkiIsImF1ZCI6Ik9UQXlNVEUxTkRBME5EazRPRGc1Tmc9PSIsIm5iZiI6MTcxODg2NDIxOSwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo5MDIxMTU0MDQ0OTg4ODk2LCJleHAiOjE3MjE0NTYyMTksImlhdCI6MTcxODg2NDIxOX0.T_uFdGuJJm2bssgTiHTRuzpRv17q7_sgYkOraAFdXBk | Text | Yes | User token, which can be obtained from authentication and refreshing tokens. |
 
@@ -1919,7 +2532,7 @@ No description
 }
 ```
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | deviceSaveInfoList | - | object | Yes | - |
 | deviceSaveInfoList.checkCode | 0000 | string | Yes | Verification code, located at the device's barcode. |
@@ -1953,45 +2566,130 @@ No description
 
 **Request Header Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6Iui-o-akkiIsImF1ZCI6Ik9UQXlNVEUxTkRBME5EazRPRGc1Tmc9PSIsIm5iZiI6MTcxODg2NDIxOSwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo5MDIxMTU0MDQ0OTg4ODk2LCJleHAiOjE3MjE0NTYyMTksImlhdCI6MTcxODg2NDIxOX0.T_uFdGuJJm2bssgTiHTRuzpRv17q7_sgYkOraAFdXBk | Text | Yes | User token, which can be obtained from authentication and refreshing tokens. |
 
 **Query**
 
-# Remote Control
+# Remote Control 
 
 > Created by: Timesup
 
-> Updated by: Timesup
+> Updated by: Ye Dahong
 
-> Created at: 2024-06-22 04:19:50
+> Created at: 2025-10-20 02:40:29
 
-> Updated at: 2024-06-26 13:46:41
+> Updated at: 2025-11-18 10:25:10
 
 **The application server can remotely control devices (inverters, etc.).**
 
-**Directory Header Parameters**
+**Folder Header Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | No parameters |
 
-**Directory Query Parameters**
+**Folder Query Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | No parameters |
 
-**Directory Body Parameters**
+**Folder Body Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | No parameters |
 
-**Directory Authentication Info**
+**Folder Authentication**
 
 > Inherit from parent
+
+**Query**
+
+## Query Remote Control Setting Params
+
+> Created by: Ye Dahong
+
+> Updated by: Ye Dahong
+
+> Created at: 2026-09-18 04:06:23
+
+> Updated at: 2026-11-09 04:04:31
+
+**Query Remote Control Setting Params**
+
+**Endpoint Status**
+
+> In Development
+
+**Endpoint URL**
+
+> /openApi/cmd/deviceSetting/params?typeCode=&subTypeCode=
+
+**Request Method**
+
+> GET
+
+**Content-Type**
+
+> none
+
+**Request Header Parameters**
+
+| Parameter Name | Example Value | Type | Required | Description |
+| --- | --- | ---- | ---- | ---- |
+| Content-Type | application/x-www-form-urlencoded | string | Yes | - |
+| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | - |
+| Lang | en_US | string | Yes | - |
+
+**Request Query Parameters**
+
+| Parameter Name | Example Value | Type | Required | Description |
+| --- | --- | ---- | ---- | ---- |
+| typeCode | - | string | Yes | Device Type Code |
+| subTypeCode | - | string | Yes | Device Sub Type Code |
+
+**Authentication Method**
+
+> Inherit from parent
+
+**Response Example**
+
+* Success(200)
+
+```javascript
+{
+    "code": 200,
+    "message": "Success",
+    "data": [
+        {
+            "fieldName": "fpOverFrequencyDeratingEnd",
+            "definition": "UF_transition frequency",
+            "rang": "40~70",
+            "unit": "HZ",
+            "required": false,
+            "fieldType": "Number",
+            "description": "F(P) Over Frequency Derating End"
+        }
+	]
+}
+```
+
+* Failed(404)
+
+```javascript
+No data
+```
+
+**Request Header Parameters**
+
+| Parameter Name | Example Value | Type | Required | Description |
+| --- | --- | ---- | ---- | ---- |
+| Content-Type | application/x-www-form-urlencoded | string | Yes | - |
+| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | - |
+| Lang | en_US | string | Yes | - |
 
 **Query**
 
@@ -2001,19 +2699,19 @@ No description
 
 > Updated by: Timesup
 
-> Created at: 2024-06-22 04:19:50
+> Created at: 2025-10-20 02:40:29
 
-> Updated at: 2025-03-13 14:18:17
+> Updated at: 2025-10-20 02:40:29
 
 **The application server can call this interface to set parameters for devices (inverters, etc.) through the Fsolar platform. Pay attention to the range of parameters, otherwise the parameters may not be set successfully.
-Default support T-REX-6KLP1G01、T-REX-10KHP3G01、T-REX-5KLP1G01、T-REX-10KLP3G01. 
+Default support T-REX-6KLP1G01, T-REX-10KHP3G01, T-REX-5KLP1G01, T-REX-10KLP3G01. 
 More device support see: Remote Control Setting Attachment**
 
-**Interface Status**
+**Endpoint Status**
 
 > Completed
 
-**Interface URL**
+**Endpoint URL**
 
 > /openApi/cmd/deviceSetting
 
@@ -2027,7 +2725,7 @@ More device support see: Remote Control Setting Attachment**
 
 **Request Header Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | Content-Type | application/json | string | Yes | - |
 | Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
@@ -2205,68 +2903,68 @@ More device support see: Remote Control Setting Attachment**
 }
 ```
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
-| content.acOutputRatedFrequency | 1 | integer | No | AC Output Rated Frequency，0：50Hz, 1：60Hz |
-| content.acOutputRatedVoltage | - | number | No | AC Output Rated Voltage，Cannot be set |
-| content.antiIslandingDetectionEnable | 1 | integer | No | Anti-Islanding Detection，0：Disable， 1：Enable |
-| content.batteryChargedVoltage | 51.3 | number | No | Battery Charged Voltage，It is related to the "Battery Model",Each Model The range of values is 48~60V |
-| content.batteryFloatingChargedVoltage | 52.5 | number | No | Battery Floating Charged Voltage，It is related to the "Battery Model",Each Model The range of values is 48~60V |
-| content.batteryMaxChargedCurrent | 160 | number | No | Battery Max Charged Current，The range of values is 1~200A |
-| content.batteryMaxDischargeCurrent | 110 | number | No | Battery Max Discharge Current，The range of values is 5~200A |
-| content.batteryModel | 1 | integer | No | Battery Model，0：User defined，1：Lithium battery(default)，2：FelicitySolar(LPBF series)，3：FelicitySolar(LPBA series) |
-| content.batteryModules | 1 | integer | No | Battery Modules，It is related to the "Battery Model", and can be set when the battery type is "User defined" |
-| content.batteryOffGridDischargeDepthSoc | 40 | integer | No | Battery Off Grid Discharge Depth Soc，The range of values is 0~100% |
-| content.batteryOffGridRecoveryDepthSoc | 60 | integer | No | Battery Off Grid Recovery Depth Soc，The range of values is 0~100% |
-| content.batteryOnGridDischargeDepthSoc | 50 | integer | No | Battery On Grid Discharge DepthSoc，The range of values is 10~100% |
-| content.buzzerEnable | 1 | integer | No | Buzzer Enable，0：Disable， 1：Enable |
-| content.commOffLineEnable | 0 | integer | No | Comm Off Line Enable，0：Disable， 1：Enable |
+| content.acOutputRatedFrequency | 1 | integer | No | AC Output Rated Frequency, 0: 50Hz, 1: 60Hz |
+| content.acOutputRatedVoltage | - | number | No | AC Output Rated Voltage, Cannot be set |
+| content.antiIslandingDetectionEnable | 1 | integer | No | Anti-Islanding Detection, 0: Disable,  1: Enable |
+| content.batteryChargedVoltage | 51.3 | number | No | Battery Charged Voltage, It is related to the "Battery Model",Each Model The range of values is 48~60V |
+| content.batteryFloatingChargedVoltage | 52.5 | number | No | Battery Floating Charged Voltage, It is related to the "Battery Model",Each Model The range of values is 48~60V |
+| content.batteryMaxChargedCurrent | 160 | number | No | Battery Max Charged Current, The range of values is 1~200A |
+| content.batteryMaxDischargeCurrent | 110 | number | No | Battery Max Discharge Current, The range of values is 5~200A |
+| content.batteryModel | 1 | integer | No | Battery Model, 0: User defined, 1: Lithium battery(default), 2: FelicitySolar(LPBF series), 3: FelicitySolar(LPBA series) |
+| content.batteryModules | 1 | integer | No | Battery Modules, It is related to the "Battery Model", and can be set when the battery type is "User defined" |
+| content.batteryOffGridDischargeDepthSoc | 40 | integer | No | Battery Off Grid Discharge Depth Soc, The range of values is 0~100% |
+| content.batteryOffGridRecoveryDepthSoc | 60 | integer | No | Battery Off Grid Recovery Depth Soc, The range of values is 0~100% |
+| content.batteryOnGridDischargeDepthSoc | 50 | integer | No | Battery On Grid Discharge DepthSoc, The range of values is 10~100% |
+| content.buzzerEnable | 1 | integer | No | Buzzer Enable, 0: Disable,  1: Enable |
+| content.commOffLineEnable | 0 | integer | No | Comm Off Line Enable, 0: Disable,  1: Enable |
 | content.deratingByVoltageEnable | 0 | integer | No | 110%u Derating By Voltage Enable |
-| content.ecoRule1.daysOfEffectiveWeek.0 | ["MONDAY", "TUESDAY"] | array | No | ECO Mode Rule 1，Days Of Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
-| content.ecoRule1.power | 100 | integer | No | ECO Mode Rule 1，Battery charging or discharging power,Unit：W，The range of values is 0~ inverter rated power |
-| content.ecoRule1.ruleMode | 1 | integer | No | ECO Mode Rule 1，0：disable, 1: enable charge 2: enable discharge |
-| content.ecoRule1.soc | 50 | integer | No | ECO Mode Rule 1，Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| content.ecoRule1.startDay | 01:01 | string | No | ECO Mode Rule 1，Starting date, Format: mm:dd |
-| content.ecoRule1.startTime | 14:20 | string | No | ECO Mode Rule 1，Starting time, Format: HH:ss |
-| content.ecoRule1.stopDay | 12:12 | string | No | ECO Mode Rule 1，Stop date, Format: mm:dd |
-| content.ecoRule1.stopTime | 23:59 | string | No | ECO Mode Rule 1，Stop time, Format: HH:ss |
-| content.ecoRule1.voltage | 50 | number | No | ECO Mode Rule 1，Battery charging or discharging voltage，Unit：V，It is related to the "Battery Model",Each Model The range of values is 48~60V |
+| content.ecoRule1.daysOfEffectiveWeek.0 | ["MONDAY", "TUESDAY"] | array | No | ECO Mode Rule 1, Days Of Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
+| content.ecoRule1.power | 100 | integer | No | ECO Mode Rule 1, Battery charging or discharging power,Unit: W, The range of values is 0~ inverter rated power |
+| content.ecoRule1.ruleMode | 1 | integer | No | ECO Mode Rule 1, 0: disable, 1: enable charge 2: enable discharge |
+| content.ecoRule1.soc | 50 | integer | No | ECO Mode Rule 1, Battery charging or discharging soc, Unit: %, The range of values is 0~100% |
+| content.ecoRule1.startDay | 01:01 | string | No | ECO Mode Rule 1, Starting date, Format: mm:dd |
+| content.ecoRule1.startTime | 14:20 | string | No | ECO Mode Rule 1, Starting time, Format: HH:ss |
+| content.ecoRule1.stopDay | 12:12 | string | No | ECO Mode Rule 1, Stop date, Format: mm:dd |
+| content.ecoRule1.stopTime | 23:59 | string | No | ECO Mode Rule 1, Stop time, Format: HH:ss |
+| content.ecoRule1.voltage | 50 | number | No | ECO Mode Rule 1, Battery charging or discharging voltage, Unit: V, It is related to the "Battery Model",Each Model The range of values is 48~60V |
 | content.ecoRule1 | - | object | No | Economic Model Rule 1 Object |
-| content.ecoRule2.daysOfEffectiveWeek.0 | ["MONDAY", "TUESDAY"] | array | No | ECO Mode Rule 2，Days Of Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
-| content.ecoRule2.power | 50 | integer | No | ECO Mode Rule 2，Battery charging or discharging power,Unit：W，The range of values is 0~ inverter rated power |
-| content.ecoRule2.ruleMode | 2 | integer | No | ECO Mode Rule 2，0：disable, 1: enable charge 2: enable discharge |
-| content.ecoRule2.soc | 60 | integer | No | ECO Mode Rule 2，Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| content.ecoRule2.startDay | 01:01 | string | No | ECO Mode Rule 2，Starting date, Format: mm:dd |
-| content.ecoRule2.startTime | 14:20 | string | No | ECO Mode Rule 2，Starting time, Format: HH:ss |
-| content.ecoRule2.stopDay | 12:12 | string | No | ECO Mode Rule 2，Stop date, Format: mm:dd |
-| content.ecoRule2.stopTime | 23:59 | string | No | ECO Mode Rule 2，Stop time, Format: HH:ss |
-| content.ecoRule2.voltage | 51 | number | No | ECO Mode Rule 2，Battery charging or discharging voltage，Unit：V，It is related to the "Battery Model",Each Model The range of values is 48~60V |
+| content.ecoRule2.daysOfEffectiveWeek.0 | ["MONDAY", "TUESDAY"] | array | No | ECO Mode Rule 2, Days Of Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
+| content.ecoRule2.power | 50 | integer | No | ECO Mode Rule 2, Battery charging or discharging power,Unit: W, The range of values is 0~ inverter rated power |
+| content.ecoRule2.ruleMode | 2 | integer | No | ECO Mode Rule 2, 0: disable, 1: enable charge 2: enable discharge |
+| content.ecoRule2.soc | 60 | integer | No | ECO Mode Rule 2, Battery charging or discharging soc, Unit: %, The range of values is 0~100% |
+| content.ecoRule2.startDay | 01:01 | string | No | ECO Mode Rule 2, Starting date, Format: mm:dd |
+| content.ecoRule2.startTime | 14:20 | string | No | ECO Mode Rule 2, Starting time, Format: HH:ss |
+| content.ecoRule2.stopDay | 12:12 | string | No | ECO Mode Rule 2, Stop date, Format: mm:dd |
+| content.ecoRule2.stopTime | 23:59 | string | No | ECO Mode Rule 2, Stop time, Format: HH:ss |
+| content.ecoRule2.voltage | 51 | number | No | ECO Mode Rule 2, Battery charging or discharging voltage, Unit: V, It is related to the "Battery Model",Each Model The range of values is 48~60V |
 | content.ecoRule2 | - | object | No | Economic Model Rule 2 Object |
-| content.ecoRule3.daysOfEffectiveWeek.0 | ["MONDAY", "TUESDAY"] | array | No | ECO Mode Rule 3，Days Of Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
-| content.ecoRule3.power | 40 | integer | No | ECO Mode Rule 3，Battery charging or discharging power,Unit：W，The range of values is 0~inverter rated power |
-| content.ecoRule3.ruleMode | 1 | integer | No | ECO Mode Rule 3，0：disable, 1: enable charge 2: enable discharge |
-| content.ecoRule3.soc | 50 | integer | No | ECO Mode Rule 3，Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| content.ecoRule3.startDay | 01:01 | string | No | ECO Mode Rule 3，Starting date, Format: mm:dd |
-| content.ecoRule3.startTime | 14:20 | string | No | ECO Mode Rule 3，Starting time, Format: HH:ss |
-| content.ecoRule3.stopDay | 12:12 | string | No | ECO Mode Rule 3，Stop date, Format: mm:dd |
-| content.ecoRule3.stopTime | 23:59 | string | No | ECO Mode Rule 3，Stop time, Format: HH:ss |
-| content.ecoRule3.voltage | 60 | number | No | ECO Mode Rule 3，Battery charging or discharging voltage，Unit：V，It is related to the "Battery Model",Each Model The range of values is 48~60V |
+| content.ecoRule3.daysOfEffectiveWeek.0 | ["MONDAY", "TUESDAY"] | array | No | ECO Mode Rule 3, Days Of Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
+| content.ecoRule3.power | 40 | integer | No | ECO Mode Rule 3, Battery charging or discharging power,Unit: W, The range of values is 0~inverter rated power |
+| content.ecoRule3.ruleMode | 1 | integer | No | ECO Mode Rule 3, 0: disable, 1: enable charge 2: enable discharge |
+| content.ecoRule3.soc | 50 | integer | No | ECO Mode Rule 3, Battery charging or discharging soc, Unit: %, The range of values is 0~100% |
+| content.ecoRule3.startDay | 01:01 | string | No | ECO Mode Rule 3, Starting date, Format: mm:dd |
+| content.ecoRule3.startTime | 14:20 | string | No | ECO Mode Rule 3, Starting time, Format: HH:ss |
+| content.ecoRule3.stopDay | 12:12 | string | No | ECO Mode Rule 3, Stop date, Format: mm:dd |
+| content.ecoRule3.stopTime | 23:59 | string | No | ECO Mode Rule 3, Stop time, Format: HH:ss |
+| content.ecoRule3.voltage | 60 | number | No | ECO Mode Rule 3, Battery charging or discharging voltage, Unit: V, It is related to the "Battery Model",Each Model The range of values is 48~60V |
 | content.ecoRule3 | - | object | No | Economic Model Rule 3 Object |
-| content.ecoRule4.daysOfEffectiveWeek.0 | ["MONDAY", "TUESDAY"] | array | No | ECO Mode Rule 4，Days Of Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
-| content.ecoRule4.power | 40 | integer | No | ECO Mode Rule 4，Battery charging or discharging power,Unit：W，The range of values is 0~inverter rated power |
-| content.ecoRule4.ruleMode | 2 | integer | No | ECO Mode Rule 4，0：disable, 1: enable charge 2: enable discharge |
-| content.ecoRule4.soc | 60 | integer | No | ECO Mode Rule 4，Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| content.ecoRule4.startDay | 01:01 | string | No | ECO Mode Rule 4，Starting date, Format: mm:dd |
-| content.ecoRule4.startTime | 14:20 | string | No | ECO Mode Rule 4，Starting time, Format: HH:ss |
-| content.ecoRule4.stopDay | 12:12 | string | No | ECO Mode Rule 4，Stop date, Format: mm:dd |
-| content.ecoRule4.stopTime | 23:59 | string | No | ECO Mode Rule 4，Stop time, Format: HH:ss |
-| content.ecoRule4.voltage | 35 | number | No | ECO Mode Rule 4，Battery charging or discharging voltage，Unit：V，It is related to the "Battery Model",Each Model The range of values is 48~60V |
+| content.ecoRule4.daysOfEffectiveWeek.0 | ["MONDAY", "TUESDAY"] | array | No | ECO Mode Rule 4, Days Of Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
+| content.ecoRule4.power | 40 | integer | No | ECO Mode Rule 4, Battery charging or discharging power,Unit: W, The range of values is 0~inverter rated power |
+| content.ecoRule4.ruleMode | 2 | integer | No | ECO Mode Rule 4, 0: disable, 1: enable charge 2: enable discharge |
+| content.ecoRule4.soc | 60 | integer | No | ECO Mode Rule 4, Battery charging or discharging soc, Unit: %, The range of values is 0~100% |
+| content.ecoRule4.startDay | 01:01 | string | No | ECO Mode Rule 4, Starting date, Format: mm:dd |
+| content.ecoRule4.startTime | 14:20 | string | No | ECO Mode Rule 4, Starting time, Format: HH:ss |
+| content.ecoRule4.stopDay | 12:12 | string | No | ECO Mode Rule 4, Stop date, Format: mm:dd |
+| content.ecoRule4.stopTime | 23:59 | string | No | ECO Mode Rule 4, Stop time, Format: HH:ss |
+| content.ecoRule4.voltage | 35 | number | No | ECO Mode Rule 4, Battery charging or discharging voltage, Unit: V, It is related to the "Battery Model",Each Model The range of values is 48~60V |
 | content.ecoRule4 | - | object | No | Economic Mode Rule 4 Object |
-| content.eventLogFunctionEnable | - | integer | No | Event Log Function，Cannot be set |
-| content.faultLogFunctionEnable | - | integer | No | Fault Log Function，Cannot be set |
-| content.fixQPencent | - | number | No | FixQ Pencent, unit：% |
-| content.fpChargeCurveFunctionEnable | - | integer | No | Frequency-PoweryCharge Curve Function，0：Disable， 1：Enable |
-| content.fpCurveFunctionEnable | - | integer | No | Frequency-Power Curve Function，0：Disable， 1：Enable |
+| content.eventLogFunctionEnable | - | integer | No | Event Log Function, Cannot be set |
+| content.faultLogFunctionEnable | - | integer | No | Fault Log Function, Cannot be set |
+| content.fixQPencent | - | number | No | FixQ Pencent, unit: % |
+| content.fpChargeCurveFunctionEnable | - | integer | No | Frequency-PoweryCharge Curve Function, 0: Disable,  1: Enable |
+| content.fpCurveFunctionEnable | - | integer | No | Frequency-Power Curve Function, 0: Disable,  1: Enable |
 | content.fpCurveOverFrequencyLowerLimit | - | number | No | Over Frequency Start Point |
 | content.fpOverFrequencyPowerSlope | - | number | No | Over Frequency Power Slope |
 | content.fpOverFrequencyUpperLimit | - | number | No | Over Frequency End Point |
@@ -2289,7 +2987,7 @@ More device support see: Remote Control Setting Attachment**
 | content.highVoltageStartPointTripTime | - | number | No | Start Point Of Protection Time |
 | content.highVoltageStartPointTripValue | - | number | No | Start Point Of Ride Through |
 | content.isoDetectionEnable | - | integer | No | ISO Detection |
-| content.lcdBacklightEnable | - | integer | No | LCD Backlight, 0：Disable， 1：Enable |
+| content.lcdBacklightEnable | - | integer | No | LCD Backlight, 0: Disable,  1: Enable |
 | content.lowVoltageCrossingTripThreshold | - | number | No | Low Voltage Limit Of Ride Through |
 | content.lowVoltageEndPointTripTime | - | number | No | End Point Of Protection Time |
 | content.lowVoltageEndPointTripValue | - | number | No | End Point Of Ride Through |
@@ -2307,7 +3005,7 @@ More device support see: Remote Control Setting Attachment**
 | content.overFrequencyStage1TripValue | - | number | No | OF Stage1 Trip Value |
 | content.overFrequencyStage2TripTime | - | number | No | OF Stage2 Trip Time |
 | content.overFrequencyStage2TripValue | - | number | No | OF Stage2 Trip Value |
-| content.overLoadProtectionResetEnable | - | integer | No | Over Load Protection Reset, 0：Disable， 1：Enable |
+| content.overLoadProtectionResetEnable | - | integer | No | Over Load Protection Reset, 0: Disable,  1: Enable |
 | content.overVoltage10mTriggerValue | - | number | No | OV 10Min Mean Value |
 | content.overVoltageStage1TripTime | - | number | No | OV Stage1 Trip Time |
 | content.overVoltageStage1TripValue | - | number | No | OV Stage1 Trip Value |
@@ -2345,8 +3043,8 @@ More device support see: Remote Control Setting Attachment**
 | content.quCurvePointCVoltage | - | number | No | Point C Voltage |
 | content.quCurvePointDReactivePower | - | number | No | Point D Reactive Power |
 | content.quCurvePointDVoltage | - | number | No | Point D Voltage |
-| content.remoteOnOffEnable | - | integer | No | Remote ON/OFF, 0：Disable， 1：Enable |
-| content.remoteOutputOnOffControl | - | integer | No | AC Output ON/OFF, 0：off, 1: on |
+| content.remoteOnOffEnable | - | integer | No | Remote ON/OFF, 0: Disable,  1: Enable |
+| content.remoteOutputOnOffControl | - | integer | No | AC Output ON/OFF, 0: off, 1: on |
 | content.underFrequencyStage1TripTime | - | number | No | UF Stage1 Trip Time |
 | content.underFrequencyStage1TripValue | - | number | No | UF Stage1 Trip Value |
 | content.underFrequencyStage2TripTime | - | number | No | UF Stage2 Trip Time |
@@ -2356,7 +3054,7 @@ More device support see: Remote Control Setting Attachment**
 | content.underVoltageStage2TripTime | - | number | No | UV Stage2 Trip Time |
 | content.underVoltageStage2TripValue | - | number | No | UV Stage2 Trip Value |
 | content.zeroExportAdjustmentPower | - | integer | No | Zero Export Power |
-| content.zeroExportFunction | - | integer | No | Zero Export Mode，1: To load, 2: To CT |
+| content.zeroExportFunction | - | integer | No | Zero Export Mode, 1: To load, 2: To CT |
 | content | - | object | Yes | setting content |
 | deviceSn | - | string | Yes | Device serial number |
 | content.ecoRule5 | - | object | Yes | Economic Mode Rule 5 Object, refer to content.ecoRule (Economic Mode Rule 1 Object) |
@@ -2385,7 +3083,7 @@ More device support see: Remote Control Setting Attachment**
 }
 ```
 
-| Parameter Name | Example Value | Parameter Type | Description |
+| Parameter Name | Example Value | Type | Description |
 | --- | --- | ---- | ---- |
 | code | - | integer | code |
 | message | - | string | message |
@@ -2403,7 +3101,7 @@ More device support see: Remote Control Setting Attachment**
 }
 ```
 
-| Parameter Name | Example Value | Parameter Type | Description |
+| Parameter Name | Example Value | Type | Description |
 | --- | --- | ---- | ---- |
 | code | 998 | string | - |
 | message | The token has expired, please log in again | string | - |
@@ -2431,7 +3129,7 @@ More device support see: Remote Control Setting Attachment**
 
 **Request Header Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | Content-Type | application/json | string | Yes | - |
 | Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
@@ -2439,19 +3137,19 @@ More device support see: Remote Control Setting Attachment**
 
 **Query**
 
-## Remote Control Setting Attachment
+## Remote Control Setting Attachment (T-REX, IVGM)
 
 > Created by: Timesup
 
 > Updated by: Timesup
 
-> Created at: 2024-08-16 08:12:28
+> Created at: 2025-10-20 02:40:29
 
-> Updated at: 2025-03-13 14:27:46
+> Updated at: 2026-08-18 12:06:38
 
 ### T-REX
 
-**for T-REX-15KLP1G01、T-REX-8KLP1G01、T-REX-50KHP3G01, the request parameters as follows：**
+**for T-REX-15KLP1G01, T-REX-8KLP1G01, T-REX-50KHP3G01, the request parameters as follows: **
 
 | Key | Name | Range | unit | Required | Type | Description |
 | --- | ---- | ----- | ---- | -------- | ---- | ----------- |
@@ -2494,45 +3192,45 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule1.genChangingEnable | Gen Changing | 0:Disable  1:Enable |  | No | Number | Gen Changing1: Time Of Use Rule 1, gen Changing Enable, 0: Disable, 1: Enable |
 | ecoRule1.startTime | Start Time | HH:023  mm:059 |  | No | String | Start Time1: Time Of Use Rule 1, Starting time, Format: HH:mm |
 | ecoRule1.stopTime | End Time | HH:023  mm:059 |  | No | String | End Time1: Time Of Use Rule 1, Stop time, Format: HH:mm |
-| ecoRule1.voltage | Target Voltage | 150~750 | V | No | Number | Target Voltage 1: Time Of Use Rule 1，Battery charging or discharging voltage，Unit：V，It is related to the "Battery Model",Each Model The range of values is 48~60V |
-| ecoRule1.soc | Target SOC | 0~100 | % | No | Number | Target SOC 1: Time Of Use Rule 1，Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| ecoRule1.power | INV Power | 0~50 | KW | No | Number | INV Power 1: Time Of Use Rule 1，Battery charging or discharging power,Unit：kW，The range of values is 0~ inverter rated power |
+| ecoRule1.voltage | Target Voltage | 150~750 | V | No | Number | Target Voltage 1: Time Of Use Rule 1, Battery charging or discharging voltage, Unit: V, It is related to the "Battery Model",Each Model The range of values is 48~60V |
+| ecoRule1.soc | Target SOC | 0~100 | % | No | Number | Target SOC 1: Time Of Use Rule 1, Battery charging or discharging soc, Unit: %, The range of values is 0~100% |
+| ecoRule1.power | INV Power | 0~50 | KW | No | Number | INV Power 1: Time Of Use Rule 1, Battery charging or discharging power,Unit: kW, The range of values is 0~ inverter rated power |
 | ecoRule2.gridChangingEnable | Grid Changing | 0:Disable  1:Enable |  | No | Number | Grid Changing2: Time Of Use Rule 2, grid Changing Enable, 0: Disable, 1: Enable |
 | ecoRule2.genChangingEnable | Gen Changing | 0:Disable   1:Enable |  | No | Number | Gen Changing2: Time Of Use Rule 2, gen Changing Enable, 0: Disable, 1: Enable |
 | ecoRule2.startTime | Start Time | HH:023  mm:059 |  | No | String | Start Time2: Time Of Use Rule 2, Starting time, Format: HH:mm |
 | ecoRule2.stopTime | End Time | HH:023  mm:059 |  | No | String | End Time2: Time Of Use Rule 2, Stop time, Format: HH:mm |
-| ecoRule2.voltage | Target Voltage | 150~750 | V | No | Number | Target Voltage 2: Time Of Use Rule 2，Battery charging or discharging voltage，Unit：V，It is related to the "Battery Model",Each Model The range of values is 48~60V |
-| ecoRule2.soc | Target SOC | 0~100 | % | No | Number | Target SOC 2: Time Of Use Rule 2，Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| ecoRule2.power | INV Power | 0~50 | KW | No | Number | INV Power 2: Time Of Use Rule 2，Battery charging or discharging power,Unit：kW，The range of values is 0~ inverter rated power |
+| ecoRule2.voltage | Target Voltage | 150~750 | V | No | Number | Target Voltage 2: Time Of Use Rule 2, Battery charging or discharging voltage, Unit: V, It is related to the "Battery Model",Each Model The range of values is 48~60V |
+| ecoRule2.soc | Target SOC | 0~100 | % | No | Number | Target SOC 2: Time Of Use Rule 2, Battery charging or discharging soc, Unit: %, The range of values is 0~100% |
+| ecoRule2.power | INV Power | 0~50 | KW | No | Number | INV Power 2: Time Of Use Rule 2, Battery charging or discharging power,Unit: kW, The range of values is 0~ inverter rated power |
 | ecoRule3.gridChangingEnable | Grid Changing | 0:Disable   1:Enable |  | No | Number | Grid Changing3: Time Of Use Rule 3, grid Changing Enable, 0: Disable, 1: Enable |
 | ecoRule3.genChangingEnable | Gen Changing | 0:Disable1:Enable |  | No | Number | Gen Changing3: Time Of Use Rule 3, gen Changing Enable, 0: Disable, 1: Enable |
 | ecoRule3.startTime | Start Time | HH:023mm:059 |  | No | String | Start Time3: Time Of Use Rule 3, Starting time, Format: HH:mm |
 | ecoRule3.stopTime | End Time | HH:023mm:059 |  | No | String | End Time3: Time Of Use Rule 3, Stop time, Format: HH:mm |
-| ecoRule3.voltage | Target Voltage | 150~750 | V | No | Number | Target Voltage 3: Time Of Use Rule 3，Battery charging or discharging voltage，Unit：V，It is related to the "Battery Model",Each Model The range of values is 48~60V |
-| ecoRule3.soc | Target SOC | 0~100 | % | No | Number | Target SOC 3: Time Of Use Rule 3，Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| ecoRule3.power | INV Power | 0~50 | KW | No | Number | INV Power 3: Time Of Use Rule 3，Battery charging or discharging power,Unit：kW，The range of values is 0~ inverter rated power |
+| ecoRule3.voltage | Target Voltage | 150~750 | V | No | Number | Target Voltage 3: Time Of Use Rule 3, Battery charging or discharging voltage, Unit: V, It is related to the "Battery Model",Each Model The range of values is 48~60V |
+| ecoRule3.soc | Target SOC | 0~100 | % | No | Number | Target SOC 3: Time Of Use Rule 3, Battery charging or discharging soc, Unit: %, The range of values is 0~100% |
+| ecoRule3.power | INV Power | 0~50 | KW | No | Number | INV Power 3: Time Of Use Rule 3, Battery charging or discharging power,Unit: kW, The range of values is 0~ inverter rated power |
 | ecoRule4.gridChangingEnable | Grid Changing | 0:Disable1:Enable |  | No | Number | Grid Changing4: Time Of Use Rule 4, grid Changing Enable, 0: Disable, 1: Enable |
 | ecoRule4.genChangingEnable | Gen Changing | 0:Disable1:Enable |  | No | Number | Gen Changing4: Time Of Use Rule 4, gen Changing Enable, 0: Disable, 1: Enable |
 | ecoRule4.startTime | Start Time | HH:023mm:059 |  | No | String | Start Time4: Time Of Use Rule 4, Starting time, Format: HH:mm |
 | ecoRule4.stopTime | End Time | HH:023mm:059 |  | No | String | End Time4: Time Of Use Rule 4, Stop time, Format: HH:mm |
-| ecoRule4.voltage | Target Voltage | 150~750 | V | No | Number | Target Voltage 4: Time Of Use Rule 4，Battery charging or discharging voltage，Unit：V，It is related to the "Battery Model",Each Model The range of values is 48~60V |
-| ecoRule4.soc | Target SOC | 0~100 | % | No | Number | Target SOC 4: Time Of Use Rule 4，Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| ecoRule4.power | INV Power | 0~50 | KW | No | Number | INV Power 4: Time Of Use Rule 4，Battery charging or discharging power,Unit：kW，The range of values is 0~ inverter rated power |
+| ecoRule4.voltage | Target Voltage | 150~750 | V | No | Number | Target Voltage 4: Time Of Use Rule 4, Battery charging or discharging voltage, Unit: V, It is related to the "Battery Model",Each Model The range of values is 48~60V |
+| ecoRule4.soc | Target SOC | 0~100 | % | No | Number | Target SOC 4: Time Of Use Rule 4, Battery charging or discharging soc, Unit: %, The range of values is 0~100% |
+| ecoRule4.power | INV Power | 0~50 | KW | No | Number | INV Power 4: Time Of Use Rule 4, Battery charging or discharging power,Unit: kW, The range of values is 0~ inverter rated power |
 | ecoRule5.gridChangingEnable | Grid Changing | 0:Disable1:Enable |  | No | Number | Grid Changing5: Time Of Use Rule 5, grid Changing Enable, 0: Disable, 1: Enable |
 | ecoRule5.genChangingEnable | Gen Changing | 0:Disable 1:Enable |  | No | Number | Gen Changing5: Time Of Use Rule 5, gen Changing Enable, 0: Disable, 1: Enable |
 | ecoRule5.startTime | Start Time | HH:023 mm:059 |  | No | String | Start Time5: Time Of Use Rule 5, Starting time, Format: HH:mm |
 | ecoRule5.stopTime | End Time | HH:023 mm:059 |  | No | String | End Time5: Time Of Use Rule 5, Stop time, Format: HH:mm |
-| ecoRule5.voltage | Target Voltage | 150~750 | V | No | Number | Target Voltage 5: Time Of Use Rule 5，Battery charging or discharging voltage，Unit：V，It is related to the "Battery Model",Each Model The range of values is 48~60V |
-| ecoRule5.soc | Target SOC | 0~100 | % | No | Number | Target SOC 5: Time Of Use Rule 5，Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| ecoRule5.power | INV Power | 0~50 | KW | No | Number | INV Power 5: Time Of Use Rule 5，Battery charging or discharging power,Unit：kW，The range of values is 0~ inverter rated power |
+| ecoRule5.voltage | Target Voltage | 150~750 | V | No | Number | Target Voltage 5: Time Of Use Rule 5, Battery charging or discharging voltage, Unit: V, It is related to the "Battery Model",Each Model The range of values is 48~60V |
+| ecoRule5.soc | Target SOC | 0~100 | % | No | Number | Target SOC 5: Time Of Use Rule 5, Battery charging or discharging soc, Unit: %, The range of values is 0~100% |
+| ecoRule5.power | INV Power | 0~50 | KW | No | Number | INV Power 5: Time Of Use Rule 5, Battery charging or discharging power,Unit: kW, The range of values is 0~ inverter rated power |
 | ecoRule6.gridChangingEnable | Grid Changing | 0:Disable1:Enable |  | No | Number | Grid Changing6: Time Of Use Rule 6, grid Changing Enable, 0: Disable, 1: Enable |
 | ecoRule6.genChangingEnable | Gen Changing | 0:Disable1:Enable |  | No | Number | Gen Changing6: Time Of Use Rule 6, gen Changing Enable, 0: Disable, 1: Enable |
 | ecoRule6.startTime | Start Time | HH:023mm:059 |  | No | String | Start Time6: Time Of Use Rule 6, Starting time, Format: HH:mm |
 | ecoRule6.stopTime | End Time | HH:023mm:059 |  | No | String | End Time6: Time Of Use Rule 6, Stop time, Format: HH:mm |
-| ecoRule6.voltage | Target Voltage | 150~750 | V | No | Number | Target Voltage 6: Time Of Use Rule 6，Battery charging or discharging voltage，Unit：V，It is related to the "Battery Model",Each Model The range of values is 48~60V |
-| ecoRule6.soc | Target SOC | 0~100 | % | No | Number | Target SOC 6: Time Of Use Rule 6，Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| ecoRule6.power | INV Power | 0~50 | KW | No | Number | INV Power 6: Time Of Use Rule 6，Battery charging or discharging power,Unit：kW，The range of values is 0~ inverter rated power |
-| touEffectiveWeek | Week Of Use | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | No | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule6.voltage | Target Voltage | 150~750 | V | No | Number | Target Voltage 6: Time Of Use Rule 6, Battery charging or discharging voltage, Unit: V, It is related to the "Battery Model",Each Model The range of values is 48~60V |
+| ecoRule6.soc | Target SOC | 0~100 | % | No | Number | Target SOC 6: Time Of Use Rule 6, Battery charging or discharging soc, Unit: %, The range of values is 0~100% |
+| ecoRule6.power | INV Power | 0~50 | KW | No | Number | INV Power 6: Time Of Use Rule 6, Battery charging or discharging power,Unit: kW, The range of values is 0~ inverter rated power |
+| touEffectiveWeek | Week Of Use | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | No | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | gridStandardCode | Standard | 0: Germany_VDE4105,2: General_Standard_50Hz,3: General_Standard_60Hz,4: Italy_CEI_021_2019,5: Britain_G99,6: Australia_A,7: NewZealand_AS4777,8: SouthAfrican_NRS097,9: Netherland_EN 50549-1,10: Brazil,11: EN50549,12: Poland_NC_RFG,13: Czech_CSN 50549-1,14: Austria_R25:2020-03,15: Austria_OVE-directive_R25,16: Spain_NTS_2021,17: Spain_UNE217001,18: cNetherland" |  | No | Number | State Grid regulations and standards, please set according to the power grid standards in your region |
 | acOutputRatedVoltage | AC Output Rated Voltage | 380:380V400:400V | V | No | Number |  |
 | acOutputRatedFrequency | AC Output Rated Frequency | 50:50Hz60:60Hz | HZ | No | Number |  |
@@ -2720,6 +3418,73 @@ More device support see: Remote Control Setting Attachment**
 | backUpDelay | BackUp Delay | 0~60000 | ms | No | Number |  |
 | signalIslandModeEnable | Signal Island Mode | 0:Disable1:Enable |  | No | Number |  |
 | faultClearanceAndRestart | Fault Clearance and Restart | 0:Disable1:Enable |  | No | Number |  |
+| autoTestEnable | AutoTestEnable | 0:Disable1:Enable |  | No | Number |  |
+| calibrateBATCurrent1Offset | Calibrate BAT current 1 offset | 0~65535 |  | No | Number |  |
+| calibrateBATCurrent2Offset | Calibrate BAT current 2 offset | 0~65535 |  | No | Number |  |
+| batAllInOne | Bat  All In One | 0:Disable1:Enable |  | No | Number |  |
+| phaseUExternalCTCalib | Phase U external CT calib. factor | 1548~2548 |  | No | Number |  |
+| phaseVExternalCTCalib | Phase V external CT calib. factor | 1548~2548 |  | No | Number |  |
+| phaseWExternalCTCalib | Phase W external CT calib. factor | 1548~2548 |  | No | Number |  |
+| ctSelfAdaptive | CT Self-Adaptive | 0:Disable1:Enable |  | No | Number |  |
+| ecopvoff1 | PVOFF | 0:Disable1:Enable |  | No | Number |  |
+| ecopvoff2 | PVOFF | 0:Disable1:Enable |  | No | Number |  |
+| ecopvoff3 | PVOFF | 0:Disable1:Enable |  | No | Number |  |
+| ecopvoff4 | PVOFF | 0:Disable1:Enable |  | No | Number |  |
+| ecopvoff5 | PVOFF | 0:Disable1:Enable |  | No | Number |  |
+| ecopvoff6 | PVOFF | 0:Disable1:Enable |  | No | Number |  |
+| firstBootTime | First boot time | 1~600 | S | No | Number |  |
+| stopFEnable | stop F enable | 0:Disable1:Enable |  | No | Number |  |
+| phaseRGenCurrentCalib | Phase R gen. current calib. factor | 1548~2548 |  | No | Number |  |
+| phaseSGenCurrentCalib | Phase S gen. current calib. factor | 1548~2548 |  | No | Number |  |
+| phaseTGenCurrentCalib | Phase T gen. current calib. factor | 1548~2548 |  | No | Number |  |
+| phaseUGridCurrentCalib | Phase U grid current calib. factor | 1548~2548 |  | No | Number |  |
+| phaseVGridCurrentCalib | Phase V grid current calib. factor | 1548~2548 |  | No | Number |  |
+| phaseWGridCurrentCalib | Phase W grid current calib. factor | 1548~2548 |  | No | Number |  |
+| gridCurrPeakShaving | Grid Curr Peak Shaving | 0:Disable1:Enable |  | No | Number |  |
+| peakInputCurrentPowerGrid | Curr | 10~50 | A | No | Number |  |
+| gridOverFrequencyLimitDelta | Grid Over Frequency Limit Delta | 0~5 |  | No | Number |  |
+| gridOverFrequencyLimitDeltaTime | Grid Over Frequency Limit Delta Time | 0~5000 | ms | No | Number |  |
+| gridMeter2 | Grid Meter2 | 0:Disable1:Enable |  | No | Number |  |
+| hvrtZeroCurrent | HVRT Zero current V | 100~150 | % | No | Number |  |
+| phaseAInverterCurrentCalib | Phase A inverter current calib. factor | 1548~2548 |  | No | Number |  |
+| phaseBInverterCurrentCalib | Phase B inverter current calib. factor | 1548~2548 |  | No | Number |  |
+| phaseCInverterCurrentCalib | Phase C inverter current calib. factor | 1548~2548 |  | No | Number |  |
+| invOffGrid | Inv Off-grid | 0:Disable1:Enable |  | No | Number |  |
+| forbitLimitBatCurr | Forbit Limit Bat Curr | 0:Disable1:Enable |  | No | Number |  |
+| lvrtZeroCurrent | LVRT Zero current V | 0~100 | % | No | Number |  |
+| enableMPPTScan | Enable MPPT Scan | 0:Disable1:Enable |  | No | Number |  |
+| mpptScanTime | MPPT Scan Time | 0~65535 | s | No | Number |  |
+| 10minOVProtectionTime | 10min OV protection time | 0~0 | s | No | Number |  |
+| ppfULockEn | PPF ULockEn | 0:Disable1:Enable |  | No | Number |  |
+| ppfULockln | PPF ULockln | 0~130 | % | No | Number |  |
+| ppfULockOut | PPF ULockOut | 0~130 | % | No | Number |  |
+| constantReactivePowerFilterTime | Constant Reactive Power Filter Time Parameter | 0~600 | S | No | Number |  |
+| remoteShutDown | Remote Shut Down | 0:Disable1:Enable |  | No | Number |  |
+| singlePhaseA | Single Phase A | 0:Disable1:Enable |  | No | Number | Single Phase A |
+| smartLoadEnergyEnable | Smart Load Energy Enable | 0:Disable1:Enable |  | No | Number |  |
+| smartLoadTimingStart | Smart Load Timing Start | 0~65535 |  | No | Number |  |
+| smartLoadTimingStop | Smart Load Timing Stop | 0~65535 |  | No | Number |  |
+| smartLoadTiming | Smart Load Timing | 0:Disable1:Enable |  | No | Number |  |
+| quMinCos | Q(U) min.cosφ(≤ 20%Pn) | 0~1 |  | No | Number |  |
+| zeroCurrentEnable | Zero current enable | 0:Disable1:Enable |  | No | Number |  |
+| atsEnable | ATS Enable | 0:Disable1:Enable |  | No | Number |  |
+| atsFunction | ATS Function | 0:Disable1:Enable |  | No | Number |  |
+| equalizationDays | Equalization Days | 0~90 | Days | No | Number |  |
+| equalizationHours | Equalization Hours | 0~10 | Hours | No | Number |  |
+| equalizationV | Equalization V | 40~60 | V | No | Number |  |
+| temperatureCoefficientOfBattery | TEMPCO(mV/C/Cell) | 0~20 |  | No | Number |  |
+| battResistance | Batt Resistance | 1~200 | mOhms | No | Number |  |
+| clearARCFault | Clear ARC_Fault | 0:Disable1:Enable |  | No | Number |  |
+| disableFloatCharge | Disable Float Charge | 0:Disable1:Enable |  | No | Number |  |
+| exitOverF | Exit Over F | 50~65 | HZ | No | Number | Exit Over F |
+| minCos | Q(U)Min cos φ | 0~1 |  | No | Number |  |
+| setMeterPhase | Set Meter Phase | 0:None1:L11:L23:L1/L24:L35:L1/L36:L2/L37:L1/L2/L3 |  | No | Number |  |
+| pqtFilter | P(Q) Tfilter | 0~500 | S | No | Number |  |
+| solarArcFaultON | Solar Arc Fault ON | 0:Disable1:Enable |  | No | Number |  |
+| rocof | ROCOF | 0~100 | HZ/S | No | Number |  |
+| smartloadOutputPower | SmartLoad Output Power | 0~12000 | W | No | Number |  |
+| gridImmediatelyOff | Off Grid Immediately Off | 0:Disable1:Enable |  | No | Number |  |
+| qtFilter | Q Tfilter | 0~500 | S | No | Number |  |
 
 ### IVGM100600
 
@@ -2760,7 +3525,7 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule1.stopTime | Stop Time1 | HH:023 mm:059 |  | NO | String | Stop time, Format: HH:mm |
 | ecoRule1.startDay | Start Day1 | MM:112 dd:131 |  | NO | String | Starting day, Format: MM:dd |
 | ecoRule1.stopDay | Stop Day1 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
-| ecoRule1.daysOfEffectiveWeek | Effective Week1 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule1.daysOfEffectiveWeek | Effective Week1 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule1.soc | SOC1 | 0~100 | % | NO | Number |  |
 | ecoRule1.voltage | Voltage1 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule1.power | Power1 | "Master Version <212 : 010000Master Version ≥212 : -1000010000" | W | NO | Number | "1) Charging: Battery charging power2) Discharge: Battery discharge power3)Dispatched power: Grid power supply or intake power" |
@@ -2771,14 +3536,14 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule2.stopDay | Stop Day2 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule2.voltage | Voltage2 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule2.power | Power2 | "Master Version <212 : 010000Master Version ≥212 : -1000010000" | W | NO | Number | "1) Charging: Battery charging power2) Discharge: Battery discharge power3)Dispatched power: Grid power supply or intake power" |
-| ecoRule2.daysOfEffectiveWeek | Effective Week2 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule2.daysOfEffectiveWeek | Effective Week2 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule2.soc | SOC2 | 0~100 | % | NO | Number |  |
 | ecoRule3.ruleMode | ECO Mode 3 | 0:Disable  1:Charge  2:Discharge   3:AC Couple |  | NO | Number | "Economic model rules:1) Disable: No charging and discharging2) Charge: Charge the battery from the grid3) Discharge: Selling power from battery to the grid4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule3.startTime | Start Time3 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
 | ecoRule3.stopTime | Stop Time3 | HH:023 mm:059 |  | NO | String | Stop time, Format: HH:mm |
 | ecoRule3.startDay | Start Day3 | MM:112 dd:131 |  | NO | String | Starting day, Format: MM:dd |
 | ecoRule3.stopDay | Stop Day3 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
-| ecoRule3.daysOfEffectiveWeek | Effective Week3 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule3.daysOfEffectiveWeek | Effective Week3 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule3.soc | SOC3 | 0~100 | % | NO | Number |  |
 | ecoRule3.voltage | Voltage3 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule3.power | Power3 | "Master Version <212 : 010000Master Version ≥212 : -1000010000" | W | NO | Number | "1) Charging: Battery charging power2) Discharge: Battery discharge power3)Dispatched power: Grid power supply or intake power" |
@@ -2789,7 +3554,7 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule4.stopDay | Stop Day4 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule4.voltage | Voltage4 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule4.power | Power4 | "Master Version <212 : 010000Master Version ≥212 : -1000010000" | W | NO | Number | "1) Charging: Battery charging power2) Discharge: Battery discharge power3)Dispatched power: Grid power supply or intake power" |
-| ecoRule4.daysOfEffectiveWeek | Effective Week4 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule4.daysOfEffectiveWeek | Effective Week4 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule4.soc | SOC4 | 0~100 | % | NO | Number |  |
 | batteryModules | Battery Modules | 4~10 |  | NO | Number |  |
 | batteryChargedVoltage | Battery Charged Voltage | 48~60 | V | NO | Number |  |
@@ -2880,6 +3645,19 @@ More device support see: Remote Control Setting Attachment**
 | commOffLineEnable | CommOffLine | 0:Disable  1:Enable |  | No | Number |  |
 | autoTestEnable | AutoTestEnable | 0:Disable  1:Enable |  | No | Number |  |
 | deratingByVoltageEnable | DeratingByVoltage | 0:Disable  1:Enable |  | No | Number |  |
+| bmsCommHeartbeatPacket | BMS Comm. Heartbeat Packet | 0:Disable1:Enable |  | No | Number | BMS Comm. Heartbeat Packet |
+| deviceTimeSetting | Device Time Setting |  |  | No | Number |  |
+| lowerFrequencyReconnectionLimit | Lower Frequency Reconnection Limit | 30~80 | Hz | No | Number |  |
+| upperFrequencyReconnectionLimit | Upper Frequency Reconnection Limit | 30~80 | Hz | No | Number |  |
+| ofMidpoint | OF Midpoint | 30~80 | Hz | No | Number |  |
+| ufMidpoint | UF Midpoint | 30~80 | Hz | No | Number |  |
+| lowerVoltage ReconnectionLimit | Lower Voltage Reconnection Limit | 0~300 | V | No | Number |  |
+| upperVoltageReconnectionLimit | Upper Voltage Reconnection Limit | 230~300 | V | No | Number |  |
+| forCTPhaseSequenceDetection | For CT Direction & Phase Sequence Detection | 0:Disable1:Enable |  | No | Number |  |
+| g100Enable | G100 Enable Bit | 0:Disable1:Enable |  | No | Number |  |
+| overLoadReset | Over Load Reset | 0:Disable1:Enable |  | No | Number |  |
+| hardSoftLimit | Hard/Soft Limit Bit | 0:Off1:Soft LimitEn2:Hard LimitEn3:Soft and Hard Limit |  | No | Number |  |
+| gridConnectedPowerSupplyLimit | Grid-Connected Power Supply Limit | 0~400 | % | No | Number |  |
 
 ### IVGM10048
 
@@ -2920,7 +3698,7 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule1.stopTime | Stop Time1 | HH:023 mm:059 |  | NO | String | Stop time, Format: HH:mm |
 | ecoRule1.startDay | Start Day1 | MM:112 dd:131 |  | NO | String | Starting day, Format: MM:dd |
 | ecoRule1.stopDay | Stop Day1 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
-| ecoRule1.daysOfEffectiveWeek | Effective Week1 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule1.daysOfEffectiveWeek | Effective Week1 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule1.soc | SOC1 | 0~100 | % | NO | Number |  |
 | ecoRule1.voltage | Voltage1 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule1.power | Power1 | "Slave Version <106 : 010000Slave Version ≥106 : -1000010000" | W | NO | Number | "1) Charging: Battery charging power2) Discharge: Battery discharge power3)Dispatched power: Grid power supply or intake power" |
@@ -2932,14 +3710,14 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule2.stopDay | Stop Day2 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule2.voltage | Voltage2 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule2.power | Power2 | "Slave Version <106 : 010000Slave Version ≥106 : -1000010000" | W | NO | Number | "1) Charging: Battery charging power2) Discharge: Battery discharge power3)Dispatched power: Grid power supply or intake power" |
-| ecoRule2.daysOfEffectiveWeek | Effective Week2 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule2.daysOfEffectiveWeek | Effective Week2 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule2.soc | SOC2 | 0~100 | % | NO | Number |  |
 | ecoRule3.ruleMode | ECO Mode 3 | 0:Disable  1:Charge  2:Discharge   3:AC Couple |  | NO | Number | "Economic model rules:1) Disable: No charging and discharging2) Charge: Charge the battery from the grid3) Discharge: Selling power from battery to the grid4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule3.startTime | Start Time3 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
 | ecoRule3.stopTime | Stop Time3 | HH:023 mm:059 |  | NO | String | Stop time, Format: HH:mm |
 | ecoRule3.startDay | Start Day3 | MM:112 dd:131 |  | NO | String | Starting day, Format: MM:dd |
 | ecoRule3.stopDay | Stop Day3 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
-| ecoRule3.daysOfEffectiveWeek | Effective Week3 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule3.daysOfEffectiveWeek | Effective Week3 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule3.soc | SOC3 | 0~100 | % | NO | Number |  |
 | ecoRule3.voltage | Voltage3 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule3.power | Power3 | "Slave Version <106 : 010000Slave Version ≥106 : -1000010000" | W | NO | Number | "1) Charging: Battery charging power2) Discharge: Battery discharge power3)Dispatched power: Grid power supply or intake power" |
@@ -2950,9 +3728,9 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule4.stopDay | Stop Day4 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule4.voltage | Voltage4 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule4.power | Power4 | "Slave Version <106 : 010000Slave Version ≥106 : -1000010000" | W | NO | Number | "1) Charging: Battery charging power2) Discharge: Battery discharge power3)Dispatched power: Grid power supply or intake power" |
-| ecoRule4.daysOfEffectiveWeek | Effective Week4 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule4.daysOfEffectiveWeek | Effective Week4 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule4.soc | SOC4 | 0~100 | % | NO | Number |  |
-| additionalEcoEnable | ECO 10 enable | 0:Disable  1:Enable |  | NO | Number | Only when Master Version ≥ 2204，parameter can be used, ecoRule5 ~ecoRule10 also.After enabling, there will be 10 economic rules that can be set.Only trial on some devices. If there is no value displayed or it cannot run, please use the old 4-segment mode. |
+| additionalEcoEnable | ECO 10 enable | 0:Disable  1:Enable |  | NO | Number | Only when Master Version ≥ 2204, parameter can be used, ecoRule5 ~ecoRule10 also.After enabling, there will be 10 economic rules that can be set.Only trial on some devices. If there is no value displayed or it cannot run, please use the old 4-segment mode. |
 | ecoRule5.ruleMode | ECO Mode 5 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:1) Disable: No charging and discharging2) Charge: Charge the battery from the grid3) Discharge: Selling power from battery to the grid4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule5.startTime | Start Time5 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
 | ecoRule5.stopTime | Stop Time5 | HH:023 mm:059 |  | NO | String | Stop time, Format: HH:mm |
@@ -2960,7 +3738,7 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule5.stopDay | Stop Day5 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule5.voltage | Voltage5 | 48~60 | V | NO | Number |  |
 | ecoRule5.power | Power5 | 0~10000 | W | NO | Number |  |
-| ecoRule5.daysOfEffectiveWeek | Effective Week5 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule5.daysOfEffectiveWeek | Effective Week5 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule5.soc | SOC5 | 0~100 | % | NO | Number |  |
 | ecoRule6.ruleMode | ECO Mode 6 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:1) Disable: No charging and discharging2) Charge: Charge the battery from the grid3) Discharge: Selling power from battery to the grid |
 | 4)AC Couple:Spontaneous self-use, waste electricity Internet access" |  |  |  |  |  |  |
@@ -2970,7 +3748,7 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule6.stopDay | Stop Day6 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule6.voltage | Voltage6 | 48~60 | V | NO | Number |  |
 | ecoRule6.power | Power6 | 0~10000 | W | NO | Number |  |
-| ecoRule6.daysOfEffectiveWeek | Effective Week6 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule6.daysOfEffectiveWeek | Effective Week6 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule6.soc | SOC6 | 0~100 | % | NO | Number |  |
 | ecoRule7.ruleMode | ECO Mode 7 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:1) Disable: No charging and discharging2) Charge: Charge the battery from the grid3) Discharge: Selling power from battery to the grid4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule7.startTime | Start Time7 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
@@ -2979,7 +3757,7 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule7.stopDay | Stop Day7 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule7.voltage | Voltage7 | 48~60 | V | NO | Number |  |
 | ecoRule7.power | Power7 | 0~10000 | W | NO | Number |  |
-| ecoRule7.daysOfEffectiveWeek | Effective Week7 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule7.daysOfEffectiveWeek | Effective Week7 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule7.soc | SOC7 | 0~100 | % | NO | Number |  |
 | ecoRule8.ruleMode | ECO Mode 8 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:1) Disable: No charging and discharging2) Charge: Charge the battery from the grid3) Discharge: Selling power from battery to the grid |
 | 4)AC Couple:Spontaneous self-use, waste electricity Internet access" |  |  |  |  |  |  |
@@ -2989,7 +3767,7 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule8.stopDay | Stop Day8 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule8.voltage | Voltage8 | 48~60 | V | NO | Number |  |
 | ecoRule8.power | Power8 | 0~10000 | W | NO | Number |  |
-| ecoRule8.daysOfEffectiveWeek | Effective Week8 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule8.daysOfEffectiveWeek | Effective Week8 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule8.soc | SOC8 | 0~100 | % | NO | Number |  |
 | ecoRule9.ruleMode | ECO Mode 9 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:1) Disable: No charging and discharging2) Charge: Charge the battery from the grid3) Discharge: Selling power from battery to the grid4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule9.startTime | Start Time9 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
@@ -2998,7 +3776,7 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule9.stopDay | Stop Day9 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule9.voltage | Voltage9 | 48~60 | V | NO | Number |  |
 | ecoRule9.power | Power9 | 0~10000 | W | NO | Number |  |
-| ecoRule9.daysOfEffectiveWeek | Effective Week9 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule9.daysOfEffectiveWeek | Effective Week9 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule9.soc | SOC9 | 0~100 | % | NO | Number |  |
 | ecoRule10.ruleMode | ECO Mode 10 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:1) Disable: No charging and discharging2) Charge: Charge the battery from the grid3) Discharge: Selling power from battery to the grid4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule10.startTime | Start Time10 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
@@ -3007,7 +3785,7 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule10.stopDay | Stop Day10 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule10.voltage | Voltage10 | 48~60 | V | NO | Number |  |
 | ecoRule10.power | Power10 | 0~10000 | W | NO | Number |  |
-| ecoRule10.daysOfEffectiveWeek | Effective Week10 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule10.daysOfEffectiveWeek | Effective Week10 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule10.soc | SOC10 | 0~100 | % | NO | Number |  |
 | batteryModules | Battery Modules | 1~1 |  | NO | Number |  |
 | batteryChargedVoltage | Battery Charged Voltage | 48~60 | V | NO | Number |  |
@@ -3098,6 +3876,20 @@ More device support see: Remote Control Setting Attachment**
 | commOffLineEnable | CommOffLine | 0:Disable  1:Enable |  | No | Number |  |
 | autoTestEnable | AutoTestEnable | 0:Disable  1:Enable |  | No | Number |  |
 | deratingByVoltageEnable | DeratingByVoltage | 0:Disable  1:Enable |  | No | Number |  |
+| bmsCommHeartbeatPacket | BMS Comm. Heartbeat Packet | 0:Disable1:Enable |  | No | Number | BMS Comm. Heartbeat Packet |
+| deviceTimeSetting | Device Time Setting |  |  | No | Number |  |
+| lowerFrequencyReconnectionLimit | Lower Frequency Reconnection Limit | 30~80 | Hz | No | Number |  |
+| upperFrequencyReconnectionLimit | Upper Frequency Reconnection Limit | 30~80 | Hz | No | Number |  |
+| ofMidpoint | OF Midpoint | 30~80 | Hz | No | Number |  |
+| ufMidpoint | UF Midpoint | 30~80 | Hz | No | Number |  |
+| lowerVoltage ReconnectionLimit | Lower Voltage Reconnection Limit | 0~300 | V | No | Number |  |
+| upperVoltageReconnectionLimit | Upper Voltage Reconnection Limit | 230~300 | V | No | Number |  |
+| forCTPhaseSequenceDetection | For CT Direction & Phase Sequence Detection | 0:Disable1:Enable |  | No | Number |  |
+| g100Enable | G100 Enable Bit | 0:Disable1:Enable |  | No | Number |  |
+| overLoadReset | Over Load Reset | 0:Disable1:Enable |  | No | Number |  |
+| hardSoftLimit | Hard/Soft Limit Bit | 0:Off1:Soft LimitEn2:Hard LimitEn3:Soft and Hard Limit |  | No | Number |  |
+| neutralGroundRelay | Neutral-Ground Relay | 0:Disable1:Enable |  | No | Number |  |
+| gridConnectedPowerSupplyLimit | Grid-Connected Power Supply Limit | 0~400 | % | No | Number |  |
 
 ### IVGM6048
 
@@ -3138,7 +3930,7 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule1.stopTime | Stop Time1 | HH:023 mm:059 |  | NO | String | Stop time, Format: HH:mm |
 | ecoRule1.startDay | Start Day1 | MM:112 dd:131 |  | NO | String | Starting day, Format: MM:dd |
 | ecoRule1.stopDay | Stop Day1 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
-| ecoRule1.daysOfEffectiveWeek | Effective Week1 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule1.daysOfEffectiveWeek | Effective Week1 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule1.soc | SOC1 | 0~100 | % | NO | Number |  |
 | ecoRule1.voltage | Voltage1 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).  2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule1.power | Power1 | "Slave Version <203 : 06000  Slave Version ≥203 : -60006000" | W | NO | Number | "1) Charging: Battery charging power  2) Discharge: Battery discharge power  3)Dispatched power: Grid power supply or intake power" |
@@ -3149,14 +3941,14 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule2.stopDay | Stop Day2 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule2.voltage | Voltage2 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).  2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule2.power | Power2 | "Slave Version <203 : 06000  Slave Version ≥203 : -60006000" | W | NO | Number | "1) Charging: Battery charging power  2) Discharge: Battery discharge power  3)Dispatched power: Grid power supply or intake power" |
-| ecoRule2.daysOfEffectiveWeek | Effective Week2 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule2.daysOfEffectiveWeek | Effective Week2 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule2.soc | SOC2 | 0~100 | % | NO | Number |  |
 | ecoRule3.ruleMode | ECO Mode 3 | 0:Disable  1:Charge  2:Discharge   3:AC Couple |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule3.startTime | Start Time3 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
 | ecoRule3.stopTime | Stop Time3 | HH:023 mm:059 |  | NO | String | Stop time, Format: HH:mm |
 | ecoRule3.startDay | Start Day3 | MM:112 dd:131 |  | NO | String | Starting day, Format: MM:dd |
 | ecoRule3.stopDay | Stop Day3 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
-| ecoRule3.daysOfEffectiveWeek | Effective Week3 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule3.daysOfEffectiveWeek | Effective Week3 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule3.soc | SOC3 | 0~100 | % | NO | Number |  |
 | ecoRule3.voltage | Voltage3 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).  2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule3.power | Power3 | "Slave Version <203 : 06000  Slave Version ≥203 : -60006000" | W | NO | Number | "1) Charging: Battery charging power  2) Discharge: Battery discharge power  3)Dispatched power: Grid power supply or intake power" |
@@ -3167,9 +3959,9 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule4.stopDay | Stop Day4 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule4.voltage | Voltage4 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).  2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule4.power | Power4 | "Slave Version <203 : 06000  Slave Version ≥203 : -60006000" | W | NO | Number | "1) Charging: Battery charging power  2) Discharge: Battery discharge power  3)Dispatched power: Grid power supply or intake power" |
-| ecoRule4.daysOfEffectiveWeek | Effective Week4 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule4.daysOfEffectiveWeek | Effective Week4 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule4.soc | SOC4 | 0~100 | % | NO | Number |  |
-| additionalEcoEnable | ECO 10 enable | 0:Disable  1:Enable |  | NO | Number | Only when Master Version ≥ 2204，parameter can be used, ecoRule5 ~ecoRule10 also.After enabling, there will be 10 economic rules that can be set.Only trial on some devices. If there is no value displayed or it cannot run, please use the old 4-segment mode. |
+| additionalEcoEnable | ECO 10 enable | 0:Disable  1:Enable |  | NO | Number | Only when Master Version ≥ 2204, parameter can be used, ecoRule5 ~ecoRule10 also.After enabling, there will be 10 economic rules that can be set.Only trial on some devices. If there is no value displayed or it cannot run, please use the old 4-segment mode. |
 | ecoRule5.ruleMode | ECO Mode 5 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule5.startTime | Start Time5 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
 | ecoRule5.stopTime | Stop Time5 | HH:023 mm:059 |  | NO | String | Stop time, Format: HH:mm |
@@ -3177,7 +3969,7 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule5.stopDay | Stop Day5 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule5.voltage | Voltage5 | 48~60 | V | NO | Number |  |
 | ecoRule5.power | Power5 | 0~5000 | W | NO | Number |  |
-| ecoRule5.daysOfEffectiveWeek | Effective Week5 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule5.daysOfEffectiveWeek | Effective Week5 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule5.soc | SOC5 | 0~100 | % | NO | Number |  |
 | ecoRule6.ruleMode | ECO Mode 6 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule6.startTime | Start Time6 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
@@ -3186,7 +3978,7 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule6.stopDay | Stop Day6 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule6.voltage | Voltage6 | 48~60 | V | NO | Number |  |
 | ecoRule6.power | Power6 | 0~5000 | W | NO | Number |  |
-| ecoRule6.daysOfEffectiveWeek | Effective Week6 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule6.daysOfEffectiveWeek | Effective Week6 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule6.soc | SOC6 | 0~100 | % | NO | Number |  |
 | ecoRule7.ruleMode | ECO Mode 7 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule7.startTime | Start Time7 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
@@ -3195,7 +3987,7 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule7.stopDay | Stop Day7 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule7.voltage | Voltage7 | 48~60 | V | NO | Number |  |
 | ecoRule7.power | Power7 | 0~5000 | W | NO | Number |  |
-| ecoRule7.daysOfEffectiveWeek | Effective Week7 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule7.daysOfEffectiveWeek | Effective Week7 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule7.soc | SOC7 | 0~100 | % | NO | Number |  |
 | ecoRule8.ruleMode | ECO Mode 8 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule8.startTime | Start Time8 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
@@ -3204,7 +3996,7 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule8.stopDay | Stop Day8 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule8.voltage | Voltage8 | 48~60 | V | NO | Number |  |
 | ecoRule8.power | Power8 | 0~5000 | W | NO | Number |  |
-| ecoRule8.daysOfEffectiveWeek | Effective Week8 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule8.daysOfEffectiveWeek | Effective Week8 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule8.soc | SOC8 | 0~100 | % | NO | Number |  |
 | ecoRule9.ruleMode | ECO Mode 9 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule9.startTime | Start Time9 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
@@ -3213,7 +4005,7 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule9.stopDay | Stop Day9 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule9.voltage | Voltage9 | 48~60 | V | NO | Number |  |
 | ecoRule9.power | Power9 | 0~5000 | W | NO | Number |  |
-| ecoRule9.daysOfEffectiveWeek | Effective Week9 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule9.daysOfEffectiveWeek | Effective Week9 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule9.soc | SOC9 | 0~100 | % | NO | Number |  |
 | ecoRule10.ruleMode | ECO Mode 10 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule10.startTime | Start Time10 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
@@ -3222,7 +4014,7 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule10.stopDay | Stop Day10 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule10.voltage | Voltage10 | 48~60 | V | NO | Number |  |
 | ecoRule10.power | Power10 | 0~5000 | W | NO | Number |  |
-| ecoRule10.daysOfEffectiveWeek | Effective Week10 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule10.daysOfEffectiveWeek | Effective Week10 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule10.soc | SOC10 | 0~100 | % | NO | Number |  |
 | batteryModules | Battery Modules | 1~1 |  | NO | Number |  |
 | batteryChargedVoltage | Battery Charged Voltage | 48~60 | V | NO | Number |  |
@@ -3314,6 +4106,20 @@ More device support see: Remote Control Setting Attachment**
 | commOffLineEnable | CommOffLine | 0:Disable  1:Enable |  | No | Number |  |
 | autoTestEnable | AutoTestEnable | 0:Disable  1:Enable |  | No | Number |  |
 | deratingByVoltageEnable | DeratingByVoltage | 0:Disable  1:Enable |  | No | Number |  |
+| bmsCommHeartbeatPacket | BMS Comm. Heartbeat Packet | 0:Disable1:Enable |  | No | Number | BMS Comm. Heartbeat Packet |
+| deviceTimeSetting | Device Time Setting |  |  | No | Number |  |
+| lowerFrequencyReconnectionLimit | Lower Frequency Reconnection Limit | 30~80 | Hz | No | Number |  |
+| upperFrequencyReconnectionLimit | Upper Frequency Reconnection Limit | 30~80 | Hz | No | Number |  |
+| ofMidpoint | OF Midpoint | 30~80 | Hz | No | Number |  |
+| ufMidpoint | UF Midpoint | 30~80 | Hz | No | Number |  |
+| lowerVoltage ReconnectionLimit | Lower Voltage Reconnection Limit | 0~300 | V | No | Number |  |
+| upperVoltageReconnectionLimit | Upper Voltage Reconnection Limit | 230~300 | V | No | Number |  |
+| forCTPhaseSequenceDetection | For CT Direction & Phase Sequence Detection | 0:Disable1:Enable |  | No | Number |  |
+| g100Enable | G100 Enable Bit | 0:Disable1:Enable |  | No | Number |  |
+| overLoadReset | Over Load Reset | 0:Disable1:Enable |  | No | Number |  |
+| hardSoftLimit | Hard/Soft Limit Bit | 0:Off1:Soft LimitEn2:Hard LimitEn3:Soft and Hard Limit |  | No | Number |  |
+| neutralGroundRelay | Neutral-Ground Relay | 0:Disable1:Enable |  | No | Number |  |
+| gridConnectedPowerSupplyLimit | Grid-Connected Power Supply Limit | 0~400 | % | No | Number |  |
 
 ### IVGM5048
 
@@ -3354,7 +4160,7 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule1.stopTime | Stop Time1 | HH:023 mm:059 |  | NO | String | Stop time, Format: HH:mm |
 | ecoRule1.startDay | Start Day1 | MM:112 dd:131 |  | NO | String | Starting day, Format: MM:dd |
 | ecoRule1.stopDay | Stop Day1 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
-| ecoRule1.daysOfEffectiveWeek | Effective Week1 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule1.daysOfEffectiveWeek | Effective Week1 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule1.soc | SOC1 | 0~100 | % | NO | Number |  |
 | ecoRule1.voltage | Voltage1 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).  2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule1.power | Power1 | "Slave Version <203 : 05000  Slave Version ≥203 : -50005000" | W | NO | Number | "1) Charging: Battery charging power  2) Discharge: Battery discharge power  3)Dispatched power: Grid power supply or intake power" |
@@ -3366,14 +4172,14 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule2.voltage | Voltage2 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).  2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule2.power | Power2 | "Slave Version <203 : 0~5000 |  |  |  |  |
 | Slave Version ≥203 : -5000~5000" | W | NO | Number | "1) Charging: Battery charging power  2) Discharge: Battery discharge power  3)Dispatched power: Grid power supply or intake power" |  |  |
-| ecoRule2.daysOfEffectiveWeek | Effective Week2 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule2.daysOfEffectiveWeek | Effective Week2 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule2.soc | SOC2 | 0~100 | % | NO | Number |  |
 | ecoRule3.ruleMode | ECO Mode 3 | 0:Disable  1:Charge  2:Discharge   3:AC Couple |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule3.startTime | Start Time3 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
 | ecoRule3.stopTime | Stop Time3 | HH:023 mm:059 |  | NO | String | Stop time, Format: HH:mm |
 | ecoRule3.startDay | Start Day3 | MM:112 dd:131 |  | NO | String | Starting day, Format: MM:dd |
 | ecoRule3.stopDay | Stop Day3 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
-| ecoRule3.daysOfEffectiveWeek | Effective Week3 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule3.daysOfEffectiveWeek | Effective Week3 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule3.soc | SOC3 | 0~100 | % | NO | Number |  |
 | ecoRule3.voltage | Voltage3 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).  2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule3.power | Power3 | "Slave Version <203 : 05000  Slave Version ≥203 : -50005000" | W | NO | Number | "1) Charging: Battery charging power  2) Discharge: Battery discharge power |
@@ -3385,9 +4191,9 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule4.stopDay | Stop Day4 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule4.voltage | Voltage4 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).  2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule4.power | Power4 | "Slave Version <203 : 05000  Slave Version ≥203 : -50005000" | W | NO | Number | "1) Charging: Battery charging power  2) Discharge: Battery discharge power  3)Dispatched power: Grid power supply or intake power" |
-| ecoRule4.daysOfEffectiveWeek | Effective Week4 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule4.daysOfEffectiveWeek | Effective Week4 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule4.soc | SOC4 | 0~100 | % | NO | Number |  |
-| additionalEcoEnable | ECO 10 enable | 0:Disable  1:Enable |  | NO | Number | Only when Master Version ≥ 2204，parameter can be used, ecoRule5 ~ecoRule10 also.After enabling, there will be 10 economic rules that can be set.Only trial on some devices. If there is no value displayed or it cannot run, please use the old 4-segment mode. |
+| additionalEcoEnable | ECO 10 enable | 0:Disable  1:Enable |  | NO | Number | Only when Master Version ≥ 2204, parameter can be used, ecoRule5 ~ecoRule10 also.After enabling, there will be 10 economic rules that can be set.Only trial on some devices. If there is no value displayed or it cannot run, please use the old 4-segment mode. |
 | ecoRule5.ruleMode | ECO Mode 5 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule5.startTime | Start Time5 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
 | ecoRule5.stopTime | Stop Time5 | HH:023 mm:059 |  | NO | String | Stop time, Format: HH:mm |
@@ -3395,7 +4201,7 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule5.stopDay | Stop Day5 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule5.voltage | Voltage5 | 48~60 | V | NO | Number |  |
 | ecoRule5.power | Power5 | 0~5000 | W | NO | Number |  |
-| ecoRule5.daysOfEffectiveWeek | Effective Week5 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule5.daysOfEffectiveWeek | Effective Week5 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule5.soc | SOC5 | 0~100 | % | NO | Number |  |
 | ecoRule6.ruleMode | ECO Mode 6 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule6.startTime | Start Time6 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
@@ -3404,7 +4210,7 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule6.stopDay | Stop Day6 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule6.voltage | Voltage6 | 48~60 | V | NO | Number |  |
 | ecoRule6.power | Power6 | 0~5000 | W | NO | Number |  |
-| ecoRule6.daysOfEffectiveWeek | Effective Week6 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule6.daysOfEffectiveWeek | Effective Week6 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule6.soc | SOC6 | 0~100 | % | NO | Number |  |
 | ecoRule7.ruleMode | ECO Mode 7 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule7.startTime | Start Time7 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
@@ -3413,7 +4219,7 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule7.stopDay | Stop Day7 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule7.voltage | Voltage7 | 48~60 | V | NO | Number |  |
 | ecoRule7.power | Power7 | 0~5000 | W | NO | Number |  |
-| ecoRule7.daysOfEffectiveWeek | Effective Week7 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule7.daysOfEffectiveWeek | Effective Week7 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule7.soc | SOC7 | 0~100 | % | NO | Number |  |
 | ecoRule8.ruleMode | ECO Mode 8 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule8.startTime | Start Time8 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
@@ -3422,7 +4228,7 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule8.stopDay | Stop Day8 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule8.voltage | Voltage8 | 48~60 | V | NO | Number |  |
 | ecoRule8.power | Power8 | 0~5000 | W | NO | Number |  |
-| ecoRule8.daysOfEffectiveWeek | Effective Week8 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule8.daysOfEffectiveWeek | Effective Week8 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule8.soc | SOC8 | 0~100 | % | NO | Number |  |
 | ecoRule9.ruleMode | ECO Mode 9 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule9.startTime | Start Time9 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
@@ -3431,7 +4237,7 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule9.stopDay | Stop Day9 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule9.voltage | Voltage9 | 48~60 | V | NO | Number |  |
 | ecoRule9.power | Power9 | 0~5000 | W | NO | Number |  |
-| ecoRule9.daysOfEffectiveWeek | Effective Week9 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule9.daysOfEffectiveWeek | Effective Week9 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule9.soc | SOC9 | 0~100 | % | NO | Number |  |
 | ecoRule10.ruleMode | ECO Mode 10 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule10.startTime | Start Time10 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
@@ -3440,7 +4246,7 @@ More device support see: Remote Control Setting Attachment**
 | ecoRule10.stopDay | Stop Day10 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule10.voltage | Voltage10 | 48~60 | V | NO | Number |  |
 | ecoRule10.power | Power10 | 0~5000 | W | NO | Number |  |
-| ecoRule10.daysOfEffectiveWeek | Effective Week10 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule10.daysOfEffectiveWeek | Effective Week10 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule10.soc | SOC10 | 0~100 | % | NO | Number |  |
 | batteryModules | Battery Modules | 1~1 |  | NO | Number |  |
 | batteryChargedVoltage | Battery Charged Voltage | 48~60 | V | NO | Number |  |
@@ -3532,6 +4338,16 @@ More device support see: Remote Control Setting Attachment**
 | commOffLineEnable | CommOffLine | 0:Disable  1:Enable |  | No | Number |  |
 | autoTestEnable | AutoTestEnable | 0:Disable  1:Enable |  | No | Number |  |
 | deratingByVoltageEnable | DeratingByVoltage | 0:Disable  1:Enable |  | No | Number |  |
+| bmsCommHeartbeatPacket | BMS Comm. Heartbeat Packet | 0:Disable1:Enable |  | No | Number | BMS Comm. Heartbeat Packet |
+| deviceTimeSetting | Device Time Setting |  |  | No | Number |  |
+| lowerFrequencyReconnectionLimit | Lower Frequency Reconnection Limit | 30~80 | Hz | No | Number |  |
+| upperFrequencyReconnectionLimit | Upper Frequency Reconnection Limit | 30~80 | Hz | No | Number |  |
+| ofMidpoint | OF Midpoint | 30~80 | Hz | No | Number |  |
+| ufMidpoint | UF Midpoint | 30~80 | Hz | No | Number |  |
+| lowerVoltage ReconnectionLimit | Lower Voltage Reconnection Limit | 0~300 | V | No | Number |  |
+| upperVoltageReconnectionLimit | Upper Voltage Reconnection Limit | 230~300 | V | No | Number |  |
+| neutralGroundRelay | Neutral-Ground Relay | 0:Disable1:Enable |  | No | Number |  |
+| gridConnectedPowerSupplyLimit | Grid-Connected Power Supply Limit | 0~400 | % | No | Number |  |
 
 **Request Body Example.**
 
@@ -3554,25 +4370,974 @@ More device support see: Remote Control Setting Attachment**
 
 **Query**
 
+## Remote Control Setting Attachment (IVEM, IVBM, IVPM, IVCM, IVAM, IVPS, IVPA)
+
+> Created by: Ye Dahong
+
+> Updated by: Ye Dahong
+
+> Created at: 2025-11-18 10:29:25
+
+> Updated at: 2025-11-19 08:27:41
+
+**IVEM-AI5048**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 1:Reset/Restart |  | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~100 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~100 | A | No | Number |  |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+
+**IVEM-AI8048**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| clearEventLog | Clear Event Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 1:Reset/Restart |  | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~150 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~150 | A | No | Number |  |
+| intelligentLoadTimingOutputEndTime | Intelligent Load Timing Output End Time | 0~23 |  | No | Number |  |
+| intelligentLoadMinimumOutputSOCThreshold | Intelligent Load Minimum Output SOC Threshold | 0~95 | % | No | Number | Intelligent Load Minimum Output SOC Threshold |
+| intelligentLoadMinimumOutputVoltageThreshold | Intelligent Load Minimum Output Voltage Threshold | 42~54 | V | No | Number |  |
+| intelligentLoadDuration | Intelligent Load Duration | 0~990 | Min | No | Number | Intelligent Load Duration |
+| intelligentLoadTimingOutputStartTime | Intelligent Load Timing Output Start Time | 0~23 |  | No | Number | Intelligent Load Timing Output Start Time |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+| remoteOnOffEnable | Remote Control | 0:Restore Output1:Switch to Standby, Stop Output2:Stop Output, Allow AC and PV Charging. |  | No | Number |  |
+
+**IVEM10048**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~52 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 1:Reset/Restart |  | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~150 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~150 | A | No | Number |  |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+| remoteOnOffEnable | Remote Control | 0:Restore Output1:Switch to Standby, Stop Output2:Stop Output, Allow AC and PV Charging. |  | No | Number |  |
+
+**IVEM12048**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~54 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| clearEventLog | Clear Event Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 1:Reset/Restart |  | No | Number |  |
+| generatorChargingEnable | Generator Charging Enable | 0:Disable1:Enable |  | No | Number |  |
+| maximumPowerOfGenerator | Maximum Power of Generator | 0~50 | kW | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~240 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~240 | A | No | Number |  |
+| intelligentLoadTimingOutputEndTime | Intelligent Load Timing Output End Time | 0~23 |  | No | Number |  |
+| intelligentLoadMinimumOutputSOCThreshold | Intelligent Load Minimum Output SOC Threshold | 0~95 | % | No | Number | Intelligent Load Minimum Output SOC Threshold |
+| intelligentLoadMinimumOutputVoltageThreshold | Intelligent Load Minimum Output Voltage Threshold | 42~54 | V | No | Number |  |
+| intelligentLoadDuration | Intelligent Load Duration | 0~990 | Min | No | Number | Intelligent Load Duration |
+| intelligentLoadTimingOutputStartTime | Intelligent Load Timing Output Start Time | 0~23 |  | No | Number | Intelligent Load Timing Output Start Time |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| intelligentLoadStartupPower | Intelligent Load Startup Power | 0~7 | kW | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+| remoteOnOffEnable | Remote Control | 0:Restore Output1:Switch to Standby, Stop Output2:Stop Output, Allow AC and PV Charging. |  | No | Number |  |
+| smartPort | Smart Port | 0:Generator1:Intelligent Load |  | No | Number | Smart Port |
+
+**IVEM3024**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 22~27 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 24~30 | V | No | Number | Discharging at High Bat Voltage |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| batCutOffVoltage | Bat Cut-Off Voltage | 21~26 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 24~30 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 24~30 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 1:Reset/Restart |  | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~100 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~100 | A | No | Number |  |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+
+**IVEM4024 Ⅱ**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 22~27 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 24~30 | V | No | Number | Discharging at High Bat Voltage |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| batCutOffVoltage | Bat Cut-Off Voltage | 21~27 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 24~30 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 24~30 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 1:Reset/Restart |  | No | Number |  |
+| generatorChargingEnable | Generator Charging Enable | 0:Disable1:Enable |  | No | Number |  |
+| maximumPowerOfGenerator | Maximum Power of Generator | 0~50 | kW | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~120 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~120 | A | No | Number |  |
+| intelligentLoadTimingOutputEndTime | Intelligent Load Timing Output End Time | 0~23 |  | No | Number |  |
+| intelligentLoadMinimumOutputSOCThreshold | Intelligent Load Minimum Output SOC Threshold | 0~95 | % | No | Number | Intelligent Load Minimum Output SOC Threshold |
+| intelligentLoadMinimumOutputVoltageThreshold | Intelligent Load Minimum Output Voltage Threshold | 21~27 | V | No | Number |  |
+| intelligentLoadDuration | Intelligent Load Duration | 0~990 | Min | No | Number | Intelligent Load Duration |
+| intelligentLoadTimingOutputStartTime | Intelligent Load Timing Output Start Time | 0~23 |  | No | Number | Intelligent Load Timing Output Start Time |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| intelligentLoadStartupPower | Intelligent Load Startup Power | 0~7 | kW | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+| smartPort | Smart Port | 0:Generator1:Intelligent Load |  | No | Number | Smart Port |
+
+**IVEM5048**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~52 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 1:Reset/Restart |  | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~100 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~100 | A | No | Number |  |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+
+**IVEM6048**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryEqualization | Battery Equalization | 0:Disable1:Enable |  | No | Number | Battery Equalization |
+| batteryEqualizedTime | Battery Equalized Time | 5~900 | min | No | Number |  |
+| equalizationV | Battery Equalization Voltage | 48~61 | V | No | Number |  |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~52 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| equalizationActivatedImmediately | Equalization Activated Immediately | 0:Disable1:Enable |  | No | Number | Equalization Activated Immediately |
+| equalizationInterval | Equalization Interval | 1~90 | day | No | Number |  |
+| batteryEqualizedTimeout | Battery Equalized Timeout | 5~900 | min | No | Number |  |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 1:Reset/Restart |  | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~120 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~120 | A | No | Number |  |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+| remoteOnOffEnable | Remote Control | 0:Restore Output1:Switch to Standby, Stop Output2:Stop Output, Allow AC and PV Charging. |  | No | Number |  |
+
+**IVEM8048**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~54 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| clearEventLog | Clear Event Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 1:Reset/Restart |  | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~150 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~150 | A | No | Number |  |
+| intelligentLoadTimingOutputEndTime | Intelligent Load Timing Output End Time | 0~23 |  | No | Number |  |
+| intelligentLoadMinimumOutputSOCThreshold | Intelligent Load Minimum Output SOC Threshold | 0~95 | % | No | Number | Intelligent Load Minimum Output SOC Threshold |
+| intelligentLoadMinimumOutputVoltageThreshold | Intelligent Load Minimum Output Voltage Threshold | 42~54 | V | No | Number |  |
+| intelligentLoadDuration | Intelligent Load Duration | 0~990 | Min | No | Number | Intelligent Load Duration |
+| intelligentLoadTimingOutputStartTime | Intelligent Load Timing Output Start Time | 0~23 |  | No | Number | Intelligent Load Timing Output Start Time |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+| remoteOnOffEnable | Remote Control | 0:Restore Output1:Switch to Standby, Stop Output2:Stop Output, Allow AC and PV Charging. |  | No | Number |  |
+
+**IVEM6048 Ⅱ**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryEqualization | Battery Equalization | 0:Disable1:Enable |  | No | Number | Battery Equalization |
+| batteryEqualizedTime | Battery Equalized Time | 5~900 | min | No | Number |  |
+| equalizationV | Battery Equalization Voltage | 48~61 | V | No | Number |  |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~52 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| equalizationActivatedImmediately | Equalization Activated Immediately | 0:Disable1:Enable |  | No | Number | Equalization Activated Immediately |
+| equalizationInterval | Equalization Interval | 1~90 | day | No | Number |  |
+| batteryEqualizedTimeout | Battery Equalized Timeout | 5~900 | min | No | Number |  |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 1:Reset/Restart |  | No | Number |  |
+| generatorChargingEnable | Generator Charging Enable | 0:Disable1:Enable |  | No | Number |  |
+| maximumPowerOfGenerator | Maximum Power of Generator | 0~50 | kW | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~100 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~120 | A | No | Number |  |
+| intelligentLoadTimingOutputEndTime | Intelligent Load Timing Output End Time | 0~23 |  | No | Number |  |
+| intelligentLoadMinimumOutputSOCThreshold | Intelligent Load Minimum Output SOC Threshold | 0~95 | % | No | Number | Intelligent Load Minimum Output SOC Threshold |
+| intelligentLoadMinimumOutputVoltageThreshold | Intelligent Load Minimum Output Voltage Threshold | 42~54 | V | No | Number |  |
+| intelligentLoadDuration | Intelligent Load Duration | 0~990 | Min | No | Number | Intelligent Load Duration |
+| intelligentLoadTimingOutputStartTime | Intelligent Load Timing Output Start Time | 0~23 |  | No | Number | Intelligent Load Timing Output Start Time |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| intelligentLoadStartupPower | Intelligent Load Startup Power | 0~7 | kW | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+| powerDisplayTypeSetting | null | 0:null1:null |  | No | Number |  |
+| remoteOnOffEnable | Remote Control | 0:Restore Output1:Switch to Standby, Stop Output2:Stop Output, Allow AC and PV Charging. |  | No | Number |  |
+| smartPort | Smart Port | 0:Generator1:Intelligent Load |  | No | Number | Smart Port |
+
+**IVEM8048 Ⅱ**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~54 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| clearEventLog | Clear Event Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 1:Reset/Restart |  | No | Number |  |
+| generatorChargingEnable | Generator Charging Enable | 0:Disable1:Enable |  | No | Number |  |
+| maximumPowerOfGenerator | Maximum Power of Generator | 0~50 | kW | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~150 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~150 | A | No | Number |  |
+| intelligentLoadTimingOutputEndTime | Intelligent Load Timing Output End Time | 0~23 |  | No | Number |  |
+| intelligentLoadMinimumOutputSOCThreshold | Intelligent Load Minimum Output SOC Threshold | 0~95 | % | No | Number | Intelligent Load Minimum Output SOC Threshold |
+| intelligentLoadMinimumOutputVoltageThreshold | Intelligent Load Minimum Output Voltage Threshold | 42~54 | V | No | Number |  |
+| intelligentLoadDuration | Intelligent Load Duration | 0~990 | Min | No | Number | Intelligent Load Duration |
+| intelligentLoadTimingOutputStartTime | Intelligent Load Timing Output Start Time | 0~23 |  | No | Number | Intelligent Load Timing Output Start Time |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| intelligentLoadStartupPower | Intelligent Load Startup Power | 0~7 | kW | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+| powerDisplayTypeSetting | null | 0:null1:null |  | No | Number |  |
+| remoteOnOffEnable | Remote Control | 0:Restore Output1:Switch to Standby, Stop Output2:Stop Output, Allow AC and PV Charging. |  | No | Number |  |
+| smartPort | Smart Port | 0:Generator1:Intelligent Load |  | No | Number | Smart Port |
+
+**IVEM3048-LV**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~52 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| clearEventLog | Clear Event Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~60 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~60 | A | No | Number |  |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 100:100110:110120:120 | V | No | Number |  |
+
+**IVEM5048-LV**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~52 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| clearEventLog | Clear Event Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~100 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~100 | A | No | Number |  |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 100:100110:110120:120 | V | No | Number |  |
+
+**IVEM5048-SALV**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| afciModule | null |  |  | No | Number |  |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~52 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| maxDischargeCurrentBattery | null | 10~300 | A | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearARCFault | null |  |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| clearEventLog | Clear Event Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~100 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~100 | A | No | Number |  |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| outputNPERelayClosure | null |  |  | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 100:100110:110120:120 | V | No | Number |  |
+| rsdModule | null |  |  | No | Number |  |
+
+**IVBM8048**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~54 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| clearEventLog | Clear Event Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Fault Clear | 1:Reset/Restart |  | No | Number |  |
+| generatorChargingEnable | Generator Charging Enable | 0:Disable1:Enable |  | No | Number |  |
+| maximumPowerOfGenerator | Maximum Power of Generator | 0~50 | kW | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~150 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~150 | A | No | Number |  |
+| intelligentLoadTimingOutputEndTime | Intelligent Load Timing Output End Time | 0~23 |  | No | Number |  |
+| intelligentLoadMinimumOutputSOCThreshold | Intelligent Load Minimum Output SOC Threshold | 0~95 | % | No | Number | Intelligent Load Minimum Output SOC Threshold |
+| intelligentLoadMinimumOutputVoltageThreshold | Intelligent Load Minimum Output Voltage Threshold | 42~54 | V | No | Number |  |
+| intelligentLoadDuration | Intelligent Load Duration | 0~990 | Min | No | Number | Intelligent Load Duration |
+| intelligentLoadTimingOutputStartTime | Intelligent Load Timing Output Start Time | 0~23 |  | No | Number | Intelligent Load Timing Output Start Time |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| intelligentLoadStartupPower | Intelligent Load Startup Power | 0~7 | kW | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+| remoteOnOffEnable | Remote Control | 0:Restore Output1:Switch to Standby, Stop Output2:Stop Output, Allow AC and PV Charging. |  | No | Number |  |
+| smartPort | AC Priority | 0:Generator1:Utility Power |  | No | Number | AC Priority |
+
+**IVBM10048**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~54 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| clearEventLog | Clear Event Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Fault Clear | 1:Reset/Restart |  | No | Number |  |
+| generatorChargingEnable | Generator Charging Enable | 0:Disable1:Enable |  | No | Number |  |
+| maximumPowerOfGenerator | Maximum Power of Generator | 0~60 | kW | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~200 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~200 | A | No | Number |  |
+| intelligentLoadTimingOutputEndTime | Intelligent Load Timing Output End Time | 0~23 |  | No | Number |  |
+| intelligentLoadMinimumOutputSOCThreshold | Intelligent Load Minimum Output SOC Threshold | 0~95 | % | No | Number | Intelligent Load Minimum Output SOC Threshold |
+| intelligentLoadMinimumOutputVoltageThreshold | Intelligent Load Minimum Output Voltage Threshold | 42~54 | V | No | Number |  |
+| intelligentLoadDuration | Intelligent Load Duration | 0~990 | Min | No | Number | Intelligent Load Duration |
+| intelligentLoadTimingOutputStartTime | Intelligent Load Timing Output Start Time | 0~23 |  | No | Number | Intelligent Load Timing Output Start Time |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| intelligentLoadStartupPower | Intelligent Load Startup Power | 0~7 | kW | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+| remoteOnOffEnable | Remote Control | 0:Restore Output1:Switch to Standby, Stop Output2:Stop Output, Allow AC and PV Charging. |  | No | Number |  |
+| smartPort | AC Priority | 0:Generator1:Utility Power |  | No | Number | AC Priority |
+
+**IVPM**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number | Bat Mode |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~52 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| chargingPriority | Charging Priority | 0:Utility First(USB)1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 0~80 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~200 | A | No | Number | Max Charged Current |
+| maxSolarChargeCurrent | Max.Solar Charge Current | 0~120 | A | No | Number |  |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number | Frequency |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Single Phase Parallel2:Three Phase Parallel R3:Three Phase Parallel S4:Three Phase Parallel T5:Two Phase Parallel A6:Two Phase Parallel B |  | No | Number |  |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+
+**IVPM II**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| acLimitEnable |  | 0:Disable1:Enable |  | No | Number |  |
+| maxAcLimit |  | 0~65 | A | No | Number |  |
+| acOutputRatedFrequency | Grid Frequence | 0:50Hz1:60Hz |  | No | Number |  |
+| acOutputRatedVoltage | Grid Voltage | 220:220V230:230V240:240V |  | No | Number |  |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryLowVoltageAlarmVoltage | Low Alarm Point | 44~54 | V | No | Number |  |
+| batteryRestartOutputSoc | Restart Point | 30~100 | % | No | Number |  |
+| batteryEqualization | Battery Equalization | 0:Disable1:Enable |  | No | Number | Battery Equalization |
+| batteryEqualizedTime | Battery Equalized Time | 5~900 | min | No | Number |  |
+| equalizationV | Battery Equalization Voltage | 48~60 | V | No | Number |  |
+| batteryMode | Bat Mode | 0:Lithium1:User Defined2:No Battery |  | No | Number |  |
+| enableBatteryTemperatureCompensation | Enable Battery Temperature Compensation | 0:Disable1:Enable |  | No | Number |  |
+| batCutOffVoltage | Shut Down | 40~52 | V | No | Number |  |
+| batChargedVoltage | Battery Charged Voltage | 48~57 | V | No | Number |  |
+| prohibitFloatChargingEnable |  | 0:Disable1:Enable |  | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| batteryLowVoltageAlarmSoc | Low Alarm SOC Point | 20~50 | % | No | Number |  |
+| batteryShutdownSoc | Shutdown SOC Point | 0~40 | % | No | Number |  |
+| batteryMaxChargedCurrent | Max A Charge | 0~350 | A | No | Number | Max A Charge |
+| batteryMaxDischargeCurrent | Max A Discharge | 0~350 | A | No | Number |  |
+| bmsCommunicationFailureShutdownEnable |  | 0:Disable1:Enable |  | No | Number |  |
+| bmsCommunicationProtocolSelection |  | 0~20 |  | No | Number |  |
+| batteryRestartAcOutput | Restart | 46~56 | V | No | Number |  |
+| batteryCapacity | Bat Capacity | 1~9999 | AH | No | Number |  |
+| equalizationInterval | Equalization Interval | 0~90 | day | No | Number |  |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| regularDustRemoval |  | 0:Disable1:Enable |  | No | Number |  |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 0:Disable1:Enable |  | No | Number |  |
+| fanMode | Fan Mode | 0:Performance Mode1:Silent Mode |  | No | Number |  |
+| genAutoStartChargeVoltage | GEN Auto Start Charge Voltage | 41~55 | V | No | Number |  |
+| genAutoExitChargeVoltage | GEN Exit Charge Voltage | 48~57 | V | No | Number |  |
+| gePortChargingNodeSignal |  | 0:Disable1:Enable |  | No | Number |  |
+| genChargeCurrent |  | 0:Disable1:Enable |  | No | Number |  |
+| genConnectGridEnable | Generator Connect to Grid Port | 0:Disable1:Enable |  | No | Number |  |
+| geEnableForcedCharging |  | 0:Disable1:Enable |  | No | Number |  |
+| geMaxPowerInput |  | 1500~60000 | W | No | Number |  |
+| geInputEnable |  | 0:Disable1:Enable |  | No | Number |  |
+| smartPortModeEnable | Mode | 0:Generator Input1:Smart Load Output2:Micro Inv Input |  | No | Number | Mode |
+| gridAutoStartChargeVoltage | Grid Auto Start Charge Voltage | 41~55 | V | No | Number |  |
+| gridAutoExitChargeVoltage | Grid Exit Charge Voltage | 48~57 | V | No | Number |  |
+| mainsPortChargingEnableSignal |  | 0:Disable1:Enable |  | No | Number |  |
+| gridChargeCurrent |  | 0:Disable1:Enable |  | No | Number |  |
+| maxChargingCurrent |  | 0~220 | A | No | Number |  |
+| highVoltageProtectionVoltage |  | 245~270 | V | No | Number |  |
+| gridPeakShavingPower | Grid Peak Shaving Power | 0~15000 | W | No | Number |  |
+| lowVoltageProtectionVoltage |  | 90~195 | V | No | Number |  |
+| maxGridChargedCurrent | Max Line Charged Current | 0~220 | A | No | Number |  |
+| mpptMultimodalScanningEnabled |  | 0:Disable1:Enable |  | No | Number |  |
+| genAutoStartChargeSoc | GEN  Auto Start Charge | 10~90 | % | No | Number |  |
+| genAutoExitChargeSoc | GEN Exit Charge | 50~100 | % | No | Number |  |
+| gridAutoStartChargeSoc | Grid Auto Start Charge | 10~90 | % | No | Number |  |
+| gridAutoExitChargeSoc | Grid Exit Charge | 50~100 | % | No | Number |  |
+| backupPowerSupplyDelay | Backup Power Supply Delay | 0~30000 | ms | No | Number |  |
+| abnormalActivationSmartLoadEnable |  | 0:Disable1:Enable |  | No | Number |  |
+| normalActivationSmartLoadEnable |  | 0:Disable1:Enable |  | No | Number |  |
+| outputPriority | Output Priority | 0:1:2: |  | No | Number | Output Priority |
+| outputMode | Output Mode | 0:Single1:Single Phase Parallel2:Three Phase Parallel A3:Three Phase Parallel B4:Three Phase Parallel C |  | No | Number |  |
+| energySavingMode | Energy Saving mode | 0:Disable1:Enable |  | No | Number |  |
+| remoteOnOffEnable | Remote ON/OFF | 0:OFF1:ON |  | No | Number | Remote ON/OFF |
+| smartLoadCloseBatteryVoltage | Smart Load ON Bat Voltage | 48~60 | V | No | Number |  |
+| smartLoadCloseBatterySoc | Smart Load ON Bat SOC | 5~100 | % | No | Number |  |
+| smartLoadOpenBatteryVoltage | Smart Load OFF Bat Voltage | 41~59 | V | No | Number |  |
+| intelligentLoadStartupPower | Intelligent Load Startup Power | 0~10000 | W | No | Number |  |
+| smartLoadOpenBatterySoc | Smart Load OFF Bat SOC | 0~95 | % | No | Number |  |
+
+**IVCM**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| batCutOffVoltage | Bat cut-off voltage | 10~13 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 12~15 | V | No | Number |  |
+| batFloatVoltage | Bat float voltage | 12~15 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar Frist2:SolarAndUtilityFrist3:SolarOnly |  | No | Number | Charging Priority |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~100 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~100 | A | No | Number | Max Charged Current |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:cFreq50hzConst1:cFreq50hzAuto2:cFreq60hzConst3:cFreq60hzAuto |  | No | Number | Frequency |
+| outputPriority | Output Priority | 0:Utility First1:Solar First2:Battery Frist |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+| turboMode | Turbo Mode | 0:Disable1:Enable |  | No | Number |  |
+
+**IVCM-II**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| acOutputRatedFrequency | Grid Frequence | 0:50Hz1:60Hz | HZ | No | Number |  |
+| acOutputRatedVoltage | Grid Voltage | 220:220V230:230V240:240V |  | No | Number |  |
+| mainsInputMode | Grid Input Range | 0:1: |  | No | Number |  |
+| batteryRestartOutputVoltage | Restart Point | 20~27 | V | No | Number |  |
+| batteryLowVoltageAlarmVoltage | Low Alarm Point | 20~27 | V | No | Number |  |
+| batteryShutdownVoltage | Shutdown Point | 20~27 | V | No | Number |  |
+| batteryRestartOutputSoc | Restart Point | 0~100 | % | No | Number |  |
+| batteryMode | Bat Mode | 0:Lithium1:Use Batt V2:No Bat |  | No | Number |  |
+| batteryModel | Battery Model | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| batChargedVoltage | Constant V Point | 24~30 | V | No | Number |  |
+| batFloatVoltage | null | 24~30 | V | No | Number |  |
+| batteryLowVoltageAlarmSoc | Low Alarm SOC Point | 0~100 | % | No | Number |  |
+| batteryShutdownSoc | Shutdown SOC Point | 0~100 | % | No | Number |  |
+| batteryMaxChargedCurrent | Max A Charge | 0~150 | A | No | Number |  |
+| bmsCommunicationFailureEnabled | BMS Error On | 0:Disable1:Enable |  | No | Number | BMS Error On |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| dspParallelEnable | Parallel | 0:Disable1:Enable |  | No | Number | Parallel |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 0:Disable1:Enable |  | No | Number |  |
+| fanMode | Fan Mode | 1:Performance Mode2:Silent Mode |  | No | Number |  |
+| gridAutoStartChargeVoltage | Grid Auto Start Charge Voltage | 21~27 | V | No | Number |  |
+| gridAutoExitChargeVoltage | Grid Exit Charge Voltage | 24~30 | V | No | Number |  |
+| gridChargeCurrent | Grid Charge Current | 0~120 | A | No | Number |  |
+| gridPeakShavingEnable | Grid Peak Shaving Enable | 0:Disable1:Enable |  | No | Number |  |
+| gridPeakShavingPower | Grid Peak Shaving Power | 0~3200 | W | No | Number |  |
+| masterSlaverSetting | Master&Slaver | 0:Master1:Slaver |  | No | Number |  |
+| gridAutoStartChargeSoc | Grid Auto Start Charge | 5~100 | % | No | Number |  |
+| gridAutoExitChargeSoc | Grid Exit Charge | 5~100 | % | No | Number |  |
+| enableOverloadBypass | Enable Overload Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| outputPriority | Output Priority | 0:Utility Frist--USB1:Solar Frist--SUB)2:SolarBatUtility--SBU |  | No | Number |  |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | System Output Mode | 0:Single1:Single Phase Parallel2:Three Phase Parallel R3:Three Phase Parallel S4:Three Phase Parallel T5:Two Phase Parallel A6:Two Phase Parallel B |  | No | Number |  |
+| machineId | CAN ID | 1~12 |  | No | Number |  |
+
+**IVAM**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| acOutputRatedFrequency | Inv Output Frequency | 0:50Hz1:60Hz |  | No | Number |  |
+| acOutputRatedVoltage | Inv Output Voltage | 0:230V1:220V2:240V |  | No | Number |  |
+| atsEnable | ATS Enable | 0:Disable1:Enable |  | No | Number |  |
+| batteryRestartOutputVoltage | Restart | 41~59 | V | No | Number |  |
+| batteryLowVoltageAlarmVoltage | Low Batt | 41~58 | V | No | Number |  |
+| batteryShutdownVoltage | Shut Down | 41~57 | V | No | Number |  |
+| batteryRestartOutputSoc | Restart | 35~100 | % | No | Number |  |
+| equalizationDays | Equalization Days | 0~90 | Days | No | Number |  |
+| equalizationHours | Equalization Hours | 0~10 | Hours | No | Number |  |
+| equalizationV | Equalization | 41~60 | V | No | Number |  |
+| batteryMode | Battery Mode | 0:Lithium1:Batt V2:No Bat |  | No | Number |  |
+| batteryChargedVoltage | Absorption | 41~60 | V | No | Number |  |
+| temperatureCoefficientOfBattery | TEMPCO(mV/C/Cell) | 0~20 |  | No | Number |  |
+| batteryFloatingChargedVoltage | Float | 41~60 | V | No | Number |  |
+| battResistance | Resistance(mOhms) | 1~200 | mOhms | No | Number |  |
+| lcdBacklightEnable | Auto Dim | 0:Disable1:Enable |  | No | Number |  |
+| backUpDelay | BackUp Delay | 0~30000 | ms | No | Number |  |
+| batteryLowVoltageAlarmSoc | Low Batt | 20~99 | % | No | Number |  |
+| batteryShutdownSoc | Shut Down | 0~98 | % | No | Number |  |
+| batteryMaxChargedCurrent | Max Charge | 0~135 | A | No | Number | Max Charge |
+| batteryMaxDischargeCurrent | Activate Setting | 0:Disable1:Enable |  | No | Number |  |
+| bmsCommunicationFailureEnabled | BMS_Err_Stop | 0:Disable1:Enable |  | No | Number | BMS_Err_Stop |
+| lithiumProtocol | Lithium Mode | 0:FLS2:Pylon3:Dyness |  | No | Number |  |
+| batteryCapacity | Capacity | 0~9999 | AH | No | Number |  |
+| buzzerEnable | Beep | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| ctRatio | CT Ratio | 0~10000 |  | No | Number | CT Ratio |
+| dspParallelEnable | Parallel | 0:Disable1:Enable |  | No | Number | Parallel |
+| parallelPhase | Parallel Phase | 0:L11:L22:L3 |  | No | Number |  |
+| ecoRule1.genChangingEnable | GenChg | 0:Disable1:Enable |  | No | Number |  |
+| ecoRule1.gridChangingEnable | GridChg | 0:Disable1:Enable |  | No | Number |  |
+| ecoRule1.power | Power | 0~6000 | W | No | Number |  |
+| ecoRule1.soc | Batt | 0~100 | % | No | Number |  |
+| ecoRule1.stopTime | Time2 | 0~23 |  | No | Number |  |
+| ecoRule1.startTime | Time1 | 0~23 |  | No | Number |  |
+| ecoRule1.voltage | Batt | 40~60 | V | No | Number |  |
+| ecoRule2.genChangingEnable | GenChg | 0:Disable1:Enable |  | No | Number |  |
+| ecoRule2.gridChangingEnable | GridChg | 0:Disable1:Enable |  | No | Number |  |
+| ecoRule2.power | Power | 0~6000 | W | No | Number |  |
+| ecoRule2.soc | Batt | 0~100 | % | No | Number |  |
+| ecoRule2.stopTime | Time2 | 0~23 |  | No | Number |  |
+| ecoRule2.startTime | Time1 | 0~23 |  | No | Number |  |
+| ecoRule2.voltage | Batt | 40~60 | V | No | Number |  |
+| ecoRule3.genChangingEnable | GenChg | 0:Disable1:Enable |  | No | Number |  |
+| ecoRule3.gridChangingEnable | GridChg | 0:Disable1:Enable |  | No | Number |  |
+| ecoRule3.power | Power | 0~6000 | W | No | Number |  |
+| ecoRule3.soc | Batt | 0~100 | % | No | Number |  |
+| ecoRule3.stopTime | Time2 | 0~23 |  | No | Number |  |
+| ecoRule3.startTime | Time1 | 0~23 |  | No | Number |  |
+| ecoRule3.voltage | Batt | 40~60 | V | No | Number |  |
+| ecoRule4.genChangingEnable | GenChg | 0:Disable1:Enable |  | No | Number |  |
+| ecoRule4.gridChangingEnable | GridChg | 0:Disable1:Enable |  | No | Number |  |
+| ecoRule4.power | Power | 0~6000 | W | No | Number |  |
+| ecoRule4.soc | Batt | 0~100 | % | No | Number |  |
+| ecoRule4.stopTime | Time2 | 0~23 |  | No | Number |  |
+| ecoRule4.startTime | Time1 | 0~23 |  | No | Number |  |
+| ecoRule4.voltage | Batt | 40~60 | V | No | Number |  |
+| ecoRule5.genChangingEnable | GenChg | 0:Disable1:Enable |  | No | Number |  |
+| ecoRule5.gridChangingEnable | GridChg | 0:Disable1:Enable |  | No | Number |  |
+| ecoRule5.power | Power | 0~6000 | W | No | Number |  |
+| ecoRule5.soc | Batt | 0~100 | % | No | Number |  |
+| ecoRule5.stopTime | Time2 | 0~23 |  | No | Number |  |
+| ecoRule5.startTime | Time1 | 0~23 |  | No | Number |  |
+| ecoRule5.voltage | Batt | 40~60 | V | No | Number |  |
+| ecoRule6.genChangingEnable | GenChg | 0:Disable1:Enable |  | No | Number |  |
+| ecoRule6.gridChangingEnable | GridChg | 0:Disable1:Enable |  | No | Number |  |
+| ecoRule6.power | Power | 0~8000 | W | No | Number |  |
+| ecoRule6.soc | Batt | 0~100 | % | No | Number |  |
+| ecoRule6.stopTime | Time2 | 0~23 |  | No | Number |  |
+| ecoRule6.startTime | Time1 | 0~23 |  | No | Number |  |
+| ecoRule6.voltage | Batt | 40~60 | V | No | Number |  |
+| touEffectiveWeek | Week Of Use | 1:Sunday2:Monday4:Tuesday8:Wednesday16:Thursday32:Friday64:Saturday-1:Every Day |  | No | Number |  |
+| timeOfUseEnable | Time Of Use | 0:Disable1:Enable |  | No | Number | Time Of Use |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 0:Disable1:Enable |  | No | Number |  |
+| gridOverVoltageVoltage2 | Grid Upper Limit | 220~264 | V | No | Number |  |
+| gridUnderVoltageVoltage2 | Grid Lower Limit | 90~200 | V | No | Number |  |
+| genAutoStartChargeVoltage | Gen Start Charge | 41~60 | V | No | Number |  |
+| genAutoExitChargeVoltage | Gen End Charge | 41~60 | V | No | Number |  |
+| genChargeCurrent | Gen Charge Current | 0~135 | A | No | Number |  |
+| gridChargeEnable | Gen Charge | 0:Disable1:Enable |  | No | Number | Gen Charge |
+| genConnectGridEnable | Gen Connect to Grid | 0:Disable1:Enable |  | No | Number |  |
+| genMaxRunTime | GEN Max Run Time | 0~24 | hours | No | Number |  |
+| genForceRunningEnable | Gen Force | 0:Disable1:Enable |  | No | Number |  |
+| genRatePower | Gen Rated Power | 500~30000 | W | No | Number | Gen Rated Power |
+| smartPortModeEnable | Port Type | 0:Generator Input1:Smart Load Output |  | No | Number | Port Type |
+| genStartSignalEnable | Gen Signal | 0:Disable1:Enable |  | No | Number |  |
+| gridAutoStartChargeVoltage | Grid Start Charge | 41~60 | V | No | Number |  |
+| gridAutoExitChargeVoltage | Grid End Charge | 41~60 | V | No | Number |  |
+| gridChargeCurrent | Grid Charge Current | 0~135 | A | No | Number |  |
+| genChargeEnable | Grid Charge | 0:Disable1:Enable |  | No | Number | Grid Charge |
+| peakInputCurrentPowerGrid | Input Current Limit | 100~500 | A | No | Number |  |
+| inputPowerLimit | Input Power Limit | 100~32000 | W | No | Number |  |
+| exportPowerLimit | Export Power Limit | 500~12000 | W | No | Number |  |
+| gridPeakShavingEnable | Grid Peak Shaving | 0:Disable1:Enable |  | No | Number | Grid Peak Shaving |
+| gridPeakShavingPower | Grid Peak Shaving Power | 1000~65000 | W | No | Number |  |
+| gridStartSignal | Grid Signal | 0:Disable1:Enable |  | No | Number |  |
+| invOffGrid | SBU | 0:Disable1:Enable |  | No | Number |  |
+| lowPowerMode | Low Power Mode | 0:Disable1:Enable |  | No | Number |  |
+| maxPvInputPower | Max Solar Power | 500~12000 | W | No | Number |  |
+| masterSlaverSetting | Master/Slave | 0:Master1:Slave |  | No | Number |  |
+| mpptMultiPoint | MPPT Multi Point | 0:Disable1:Enable |  | No | Number | MPPT Multi Point |
+| setMeterPhase | Set Meter Phase | 0:None1:A Phase1:B Phase3:A Phase/B Phase4:C Phase5:A Phase/C Phase6:B Phase/C Phase7:A Phase/B Phase/C Phase |  | No | Number |  |
+| meterSelection | Meter Select | 0:No Meter1:ACREL_1P2:ACREL_3P3:EASTRON_1P4:EASTRON_3P |  | No | Number |  |
+| genAutoStartChargeSoc | Gen Start Charge | 10~90 | % | No | Number |  |
+| genAutoExitChargeSoc | Gen End Charge | 10~100 | % | No | Number |  |
+| gridAutoStartChargeSoc | Grid Start Charge | 10~90 | % | No | Number |  |
+| gridAutoExitChargeSoc | Grid End Charge | 10~100 | % | No | Number |  |
+| operatedMode | Work Mode Setting | 1:Zero Export To Load2:Zero Export To CT |  | No | Number | Work Mode Setting |
+| remoteOnOffEnable | Remote Control | 0:Power ON1:Power OFF |  | No | Number |  |
+| applicationMode | Application Mode | 0:Worry-free Backup Power1:Energy-saving Backup Power2:Energy-saying mode-Insufficient sunlight3:Energy-Saving Mode -Sufficient Sunlight4:SBU |  | No | Number |  |
+| lowNoiseMode | Low Noise Mode | 0:Disable1:Enable |  | No | Number |  |
+| smartLoadCloseBatteryVoltage | Start Discharge | 41~60 | V | No | Number |  |
+| smartLoadNormalCloseEnable | On Grid Always On | 0:Disable1:Enable |  | No | Number | On Grid Always On |
+| smartLoadCloseBatterySoc | Start Discharge | 0~100 | % | No | Number |  |
+| smartloadOutputPower | Power | 0~5500 | W | No | Number |  |
+| gridImmediatelyOff | Off Grid Immediately Off | 0:Disable1:Enable |  | No | Number |  |
+| smartLoadOpenBatteryVoltage | End Discharge | 41~53 | V | No | Number |  |
+| smartLoadOpenBatterySoc | End Discharge | 0~100 | % | No | Number |  |
+| machineId | Parallel ID | 1~16 |  | No | Number |  |
+| gridStandardCode | Grid Mode | 1000:UPS1001:APL |  | No | Number | Grid Mode |
+| energyPriority | Output Priority | 0:Batt First1:Load First |  | No | Number | Output Priority |
+| exmeterForCT | ExMeter For CT | 0:Disable1:Enable |  | No | Number |  |
+| zeroExportHysteresisPower | Zero-Export Power | 0~500 | W | No | Number | Zero-Export Power |
+
+**IVPS IVPA**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number | Bat Mode |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~52 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| chargingPriority | Charging Priority | 0:Utility First(USB)1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 0~80 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~200 | A | No | Number | Max Charged Current |
+| maxSolarChargeCurrent | Max.Solar Charge Current | 0~120 | A | No | Number |  |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number | Frequency |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Single Phase Parallel2:Three Phase Parallel R3:Three Phase Parallel S4:Three Phase Parallel T5:Two Phase Parallel A6:Two Phase Parallel B |  | No | Number |  |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+
+**Request Body Example.**
+
+```json
+{
+    "content": {
+        "lcdBacklightEnable": "0",
+        "faultClearanceAndRestart": "0",
+        "intelligentLoadMinimumOutputSOCThreshold": "80",
+        "overloadToBypass": "0",
+        "lowSOCBatToChargeConversion": "55",
+        "outputPriority": "2",
+        "factoryReset": "62911",
+        "outputMode": "0",
+        "intelligentLoadMinimumOutputVoltageThreshold": "42",
+        "frequency": "0",
+        "intelligentLoadTimingOutputEndTime": "4372",
+        "batChargedVoltage": "57.6",
+        "dischargingHighBatVoltage": "56",
+        "batCutOffVoltage": "48",
+        "buzzerEnable": "0",
+        "chargingPriority": "1",
+        "maxGridChargedCurrent": "66",
+        "overTempRestart": "0",
+        "intelligentLoadDuration": "66",
+        "batHighSOCtoDischarge": "65",
+        "clearEventLog": "1",
+        "outputVoltage": "230",
+        "batteryModel": "3",
+        "remoteOnOffEnable": "0",
+        "overLoadProtectionResetEnable": "0",
+        "maxChargedCurrent": "66",
+        "chargingLowBatVoltage": "52",
+        "intelligentLoadTimingOutputStartTime": "0",
+        "clearEnergyStorageLog": "0",
+        "mainsInputMode": "0",
+        "energyGenerationStorage": "1",
+        "batFloatVoltage": "57.6",
+        "dischargeCutOffSOC": "55"
+    },
+    "deviceSn": "020308004824460006"
+}
+```
+
+**Query**
+
 ## Query Remote Control Setting value
 
 > Created by: Timesup
 
 > Updated by: Timesup
 
-> Created at: 2024-06-22 04:19:50
+> Created at: 2025-10-20 02:40:29
 
-> Updated at: 2024-08-21 03:02:53
+> Updated at: 2025-10-20 02:40:29
 
 **The application server can call this interface to remotely query parameters of devices (inverters, etc.) through the Fsolar platform.
-Default support T-REX-6KLP1G01、T-REX-10KHP3G01、T-REX-5KLP1G01、T-REX-10KLP3G01. 
+Default support T-REX-6KLP1G01, T-REX-10KHP3G01, T-REX-5KLP1G01, T-REX-10KLP3G01. 
 More device support see: Query Remote Control Setting Attachment**
 
-**Interface Status**
+**Endpoint Status**
 
 > Completed
 
-**Interface URL**
+**Endpoint URL**
 
 > /openApi/cmd/deviceSetting/{deviceSn}
 
@@ -3586,7 +5351,7 @@ More device support see: Query Remote Control Setting Attachment**
 
 **Request Header Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | Content-Type | application/x-www-form-urlencoded | string | Yes | - |
 | Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
@@ -3594,15 +5359,15 @@ More device support see: Query Remote Control Setting Attachment**
 
 **Path Variables**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | deviceSn | - | string | Yes | deviceSn |
 
 **Request Body Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
-| deviceSn | - | string | Yes | DeviceSN |
+| deviceSn | - | string | Yes | Device SN |
 
 **Authentication Method**
 
@@ -3784,71 +5549,71 @@ More device support see: Query Remote Control Setting Attachment**
 }
 ```
 
-| Parameter Name | Example Value | Parameter Type | Description |
+| Parameter Name | Example Value | Type | Description |
 | --- | --- | ---- | ---- |
 | code | - | integer | code |
 | message | - | string | message |
-| data.acOutputRatedFrequency | - | integer | AC Output Rated Frequency，0：50Hz, 1：60Hz |
-| data.acOutputRatedVoltage | - | number | AC Output Rated Voltage，Cannot be set |
-| data.antiIslandingDetectionEnable | - | integer | Anti-Islanding Detection，0：Disable， 1：Enable |
-| data.batteryChargedVoltage | - | number | Battery Charged Voltage，It is related to the "Battery Model",Each Model The range of values is 48~60V |
-| data.batteryFloatingChargedVoltage | - | number | Battery Floating Charged Voltage，It is related to the "Battery Model",Each Model The range of values is 48~60V |
-| data.batteryMaxChargedCurrent | - | number | Battery Max Charged Current，The range of values is 1~200A |
-| data.batteryMaxDischargeCurrent | - | number | Battery Max Discharge Current，The range of values is 5~200A |
-| data.batteryModel | - | integer | Battery Model，0：User defined，1：Lithium battery(default)，2：FelicitySolar(LPBF series)，3：FelicitySolar(LPBA series) |
-| data.batteryModules | - | integer | Battery Modules，It is related to the "Battery Model", and can be set when the battery type is "User defined" |
-| data.batteryOffGridDischargeDepthSoc | - | integer | Battery Off Grid Discharge Depth Soc，The range of values is 0~100% |
-| data.batteryOffGridRecoveryDepthSoc | - | integer | Battery Off Grid Recovery Depth Soc，The range of values is 0~100% |
-| data.batteryOnGridDischargeDepthSoc | - | integer | Battery On Grid Discharge DepthSoc，The range of values is 10~100% |
-| data.buzzerEnable | - | integer | Buzzer Enable，0：Disable， 1：Enable |
-| data.commOffLineEnable | - | integer | Comm Off Line Enable，0：Disable， 1：Enable |
+| data.acOutputRatedFrequency | - | integer | AC Output Rated Frequency, 0: 50Hz, 1: 60Hz |
+| data.acOutputRatedVoltage | - | number | AC Output Rated Voltage, Cannot be set |
+| data.antiIslandingDetectionEnable | - | integer | Anti-Islanding Detection, 0: Disable,  1: Enable |
+| data.batteryChargedVoltage | - | number | Battery Charged Voltage, It is related to the "Battery Model",Each Model The range of values is 48~60V |
+| data.batteryFloatingChargedVoltage | - | number | Battery Floating Charged Voltage, It is related to the "Battery Model",Each Model The range of values is 48~60V |
+| data.batteryMaxChargedCurrent | - | number | Battery Max Charged Current, The range of values is 1~200A |
+| data.batteryMaxDischargeCurrent | - | number | Battery Max Discharge Current, The range of values is 5~200A |
+| data.batteryModel | - | integer | Battery Model, 0: User defined, 1: Lithium battery(default), 2: FelicitySolar(LPBF series), 3: FelicitySolar(LPBA series) |
+| data.batteryModules | - | integer | Battery Modules, It is related to the "Battery Model", and can be set when the battery type is "User defined" |
+| data.batteryOffGridDischargeDepthSoc | - | integer | Battery Off Grid Discharge Depth Soc, The range of values is 0~100% |
+| data.batteryOffGridRecoveryDepthSoc | - | integer | Battery Off Grid Recovery Depth Soc, The range of values is 0~100% |
+| data.batteryOnGridDischargeDepthSoc | - | integer | Battery On Grid Discharge DepthSoc, The range of values is 10~100% |
+| data.buzzerEnable | - | integer | Buzzer Enable, 0: Disable,  1: Enable |
+| data.commOffLineEnable | - | integer | Comm Off Line Enable, 0: Disable,  1: Enable |
 | data.deratingByVoltageEnable | - | integer | 110%u Derating By Voltage Enable |
 | data.deviceSn | - | string | Device serial number |
-| data.ecoRule1.daysOfEffectiveWeek.0 | - | array | ECO Mode Rule 1，Days Of Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
-| data.ecoRule1.power | - | integer | ECO Mode Rule 1，Battery charging or discharging power,Unit：W，The range of values is 0~ inverter rated power |
-| data.ecoRule1.ruleMode | - | integer | ECO Mode Rule 1，0：disable, 1: enable charge 2: enable discharge |
-| data.ecoRule1.soc | - | integer | ECO Mode Rule 1，Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| data.ecoRule1.startDay | - | string | ECO Mode Rule 1，Starting date, Format: mm:dd |
-| data.ecoRule1.startTime | - | string | ECO Mode Rule 1，Starting time, Format: HH:ss |
-| data.ecoRule1.stopDay | - | string | ECO Mode Rule 1，Stop date, Format: mm:dd |
-| data.ecoRule1.stopTime | - | string | ECO Mode Rule 1，Stop time, Format: HH:ss |
-| data.ecoRule1.voltage | - | number | ECO Mode Rule 1，Battery charging or discharging voltage，Unit：V，It is related to the "Battery Model",Each Model The range of values is 48~60V |
+| data.ecoRule1.daysOfEffectiveWeek.0 | - | array | ECO Mode Rule 1, Days Of Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
+| data.ecoRule1.power | - | integer | ECO Mode Rule 1, Battery charging or discharging power,Unit: W, The range of values is 0~ inverter rated power |
+| data.ecoRule1.ruleMode | - | integer | ECO Mode Rule 1, 0: disable, 1: enable charge 2: enable discharge |
+| data.ecoRule1.soc | - | integer | ECO Mode Rule 1, Battery charging or discharging soc, Unit: %, The range of values is 0~100% |
+| data.ecoRule1.startDay | - | string | ECO Mode Rule 1, Starting date, Format: mm:dd |
+| data.ecoRule1.startTime | - | string | ECO Mode Rule 1, Starting time, Format: HH:ss |
+| data.ecoRule1.stopDay | - | string | ECO Mode Rule 1, Stop date, Format: mm:dd |
+| data.ecoRule1.stopTime | - | string | ECO Mode Rule 1, Stop time, Format: HH:ss |
+| data.ecoRule1.voltage | - | number | ECO Mode Rule 1, Battery charging or discharging voltage, Unit: V, It is related to the "Battery Model",Each Model The range of values is 48~60V |
 | data.ecoRule1 | - | object | Economic Model Rule 1 Object |
-| data.ecoRule2.daysOfEffectiveWeek.0 | - | array | ECO Mode Rule 2，Days Of Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
-| data.ecoRule2.power | - | integer | ECO Mode Rule 2，Battery charging or discharging power,Unit：W，The range of values is 0~ inverter rated power |
-| data.ecoRule2.ruleMode | - | integer | ECO Mode Rule 2，0：disable, 1: enable charge 2: enable discharge |
-| data.ecoRule2.soc | - | integer | ECO Mode Rule 2，Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| data.ecoRule2.startDay | - | string | ECO Mode Rule 2，Starting date, Format: mm:dd |
-| data.ecoRule2.startTime | - | string | ECO Mode Rule 2，Starting time, Format: HH:ss |
-| data.ecoRule2.stopDay | - | string | ECO Mode Rule 2，Stop date, Format: mm:dd |
-| data.ecoRule2.stopTime | - | string | ECO Mode Rule 2，Stop time, Format: HH:ss |
-| data.ecoRule2.voltage | - | number | ECO Mode Rule 2，Battery charging or discharging voltage，Unit：V，It is related to the "Battery Model",Each Model The range of values is 48~60V |
+| data.ecoRule2.daysOfEffectiveWeek.0 | - | array | ECO Mode Rule 2, Days Of Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
+| data.ecoRule2.power | - | integer | ECO Mode Rule 2, Battery charging or discharging power,Unit: W, The range of values is 0~ inverter rated power |
+| data.ecoRule2.ruleMode | - | integer | ECO Mode Rule 2, 0: disable, 1: enable charge 2: enable discharge |
+| data.ecoRule2.soc | - | integer | ECO Mode Rule 2, Battery charging or discharging soc, Unit: %, The range of values is 0~100% |
+| data.ecoRule2.startDay | - | string | ECO Mode Rule 2, Starting date, Format: mm:dd |
+| data.ecoRule2.startTime | - | string | ECO Mode Rule 2, Starting time, Format: HH:ss |
+| data.ecoRule2.stopDay | - | string | ECO Mode Rule 2, Stop date, Format: mm:dd |
+| data.ecoRule2.stopTime | - | string | ECO Mode Rule 2, Stop time, Format: HH:ss |
+| data.ecoRule2.voltage | - | number | ECO Mode Rule 2, Battery charging or discharging voltage, Unit: V, It is related to the "Battery Model",Each Model The range of values is 48~60V |
 | data.ecoRule2 | - | object | Economic Model Rule 2 Object |
-| data.ecoRule3.daysOfEffectiveWeek.0 | - | array | ECO Mode Rule 3，Days Of Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
-| data.ecoRule3.power | - | integer | ECO Mode Rule 3，Battery charging or discharging power,Unit：W，The range of values is 0~inverter rated power |
-| data.ecoRule3.ruleMode | - | integer | ECO Mode Rule 3，0：disable, 1: enable charge 2: enable discharge |
-| data.ecoRule3.soc | - | integer | ECO Mode Rule 3，Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| data.ecoRule3.startDay | - | string | ECO Mode Rule 3，Starting date, Format: mm:dd |
-| data.ecoRule3.startTime | - | string | ECO Mode Rule 3，Starting time, Format: HH:ss |
-| data.ecoRule3.stopDay | - | string | ECO Mode Rule 3，Stop date, Format: mm:dd |
-| data.ecoRule3.stopTime | - | string | ECO Mode Rule 3，Stop time, Format: HH:ss |
-| data.ecoRule3.voltage | - | number | ECO Mode Rule 3，Battery charging or discharging voltage，Unit：V，It is related to the "Battery Model",Each Model The range of values is 48~60V |
+| data.ecoRule3.daysOfEffectiveWeek.0 | - | array | ECO Mode Rule 3, Days Of Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
+| data.ecoRule3.power | - | integer | ECO Mode Rule 3, Battery charging or discharging power,Unit: W, The range of values is 0~inverter rated power |
+| data.ecoRule3.ruleMode | - | integer | ECO Mode Rule 3, 0: disable, 1: enable charge 2: enable discharge |
+| data.ecoRule3.soc | - | integer | ECO Mode Rule 3, Battery charging or discharging soc, Unit: %, The range of values is 0~100% |
+| data.ecoRule3.startDay | - | string | ECO Mode Rule 3, Starting date, Format: mm:dd |
+| data.ecoRule3.startTime | - | string | ECO Mode Rule 3, Starting time, Format: HH:ss |
+| data.ecoRule3.stopDay | - | string | ECO Mode Rule 3, Stop date, Format: mm:dd |
+| data.ecoRule3.stopTime | - | string | ECO Mode Rule 3, Stop time, Format: HH:ss |
+| data.ecoRule3.voltage | - | number | ECO Mode Rule 3, Battery charging or discharging voltage, Unit: V, It is related to the "Battery Model",Each Model The range of values is 48~60V |
 | data.ecoRule3 | - | object | Economic Model Rule 3 Object |
-| data.ecoRule4.daysOfEffectiveWeek.0 | - | array | ECO Mode Rule 4，Days Of Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
-| data.ecoRule4.power | - | integer | ECO Mode Rule 4，Battery charging or discharging power,Unit：W，The range of values is 0~inverter rated power |
-| data.ecoRule4.ruleMode | - | integer | ECO Mode Rule 4，0：disable, 1: enable charge 2: enable discharge |
-| data.ecoRule4.soc | - | integer | ECO Mode Rule 4，Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| data.ecoRule4.startDay | - | string | ECO Mode Rule 4，Starting date, Format: mm:dd |
-| data.ecoRule4.startTime | - | string | ECO Mode Rule 4，Starting time, Format: HH:ss |
-| data.ecoRule4.stopDay | - | string | ECO Mode Rule 4，Stop date, Format: mm:dd |
-| data.ecoRule4.stopTime | - | string | ECO Mode Rule 4，Stop time, Format: HH:ss |
-| data.ecoRule4.voltage | - | number | ECO Mode Rule 4，Battery charging or discharging voltage，Unit：V，It is related to the "Battery Model",Each Model The range of values is 48~60V |
+| data.ecoRule4.daysOfEffectiveWeek.0 | - | array | ECO Mode Rule 4, Days Of Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
+| data.ecoRule4.power | - | integer | ECO Mode Rule 4, Battery charging or discharging power,Unit: W, The range of values is 0~inverter rated power |
+| data.ecoRule4.ruleMode | - | integer | ECO Mode Rule 4, 0: disable, 1: enable charge 2: enable discharge |
+| data.ecoRule4.soc | - | integer | ECO Mode Rule 4, Battery charging or discharging soc, Unit: %, The range of values is 0~100% |
+| data.ecoRule4.startDay | - | string | ECO Mode Rule 4, Starting date, Format: mm:dd |
+| data.ecoRule4.startTime | - | string | ECO Mode Rule 4, Starting time, Format: HH:ss |
+| data.ecoRule4.stopDay | - | string | ECO Mode Rule 4, Stop date, Format: mm:dd |
+| data.ecoRule4.stopTime | - | string | ECO Mode Rule 4, Stop time, Format: HH:ss |
+| data.ecoRule4.voltage | - | number | ECO Mode Rule 4, Battery charging or discharging voltage, Unit: V, It is related to the "Battery Model",Each Model The range of values is 48~60V |
 | data.ecoRule4 | - | object | Economic Mode Rule 4 Object |
-| data.eventLogFunctionEnable | - | integer | Event Log Function，Cannot be set |
-| data.faultLogFunctionEnable | - | integer | Fault Log Function，Cannot be set |
-| data.fixQPencent | - | number | FixQ Pencent, unit：% |
-| data.fpChargeCurveFunctionEnable | - | integer | Frequency-PoweryCharge Curve Function，0：Disable， 1：Enable |
-| data.fpCurveFunctionEnable | - | integer | Frequency-Power Curve Function，0：Disable， 1：Enable |
+| data.eventLogFunctionEnable | - | integer | Event Log Function, Cannot be set |
+| data.faultLogFunctionEnable | - | integer | Fault Log Function, Cannot be set |
+| data.fixQPencent | - | number | FixQ Pencent, unit: % |
+| data.fpChargeCurveFunctionEnable | - | integer | Frequency-PoweryCharge Curve Function, 0: Disable,  1: Enable |
+| data.fpCurveFunctionEnable | - | integer | Frequency-Power Curve Function, 0: Disable,  1: Enable |
 | data.fpCurveOverFrequencyLowerLimit | - | number | Over Frequency Start Point |
 | data.fpOverFrequencyPowerSlope | - | number | Over Frequency Power Slope |
 | data.fpOverFrequencyUpperLimit | - | number | Over Frequency End Point |
@@ -3871,7 +5636,7 @@ More device support see: Query Remote Control Setting Attachment**
 | data.highVoltageStartPointTripTime | - | number | Start Point Of Protection Time |
 | data.highVoltageStartPointTripValue | - | number | Start Point Of Ride Through |
 | data.isoDetectionEnable | - | integer | ISO Detection |
-| data.lcdBacklightEnable | - | integer | LCD Backlight, 0：Disable， 1：Enable |
+| data.lcdBacklightEnable | - | integer | LCD Backlight, 0: Disable,  1: Enable |
 | data.lowVoltageCrossingTripThreshold | - | number | Low Voltage Limit Of Ride Through |
 | data.lowVoltageEndPointTripTime | - | number | End Point Of Protection Time |
 | data.lowVoltageEndPointTripValue | - | number | End Point Of Ride Through |
@@ -3889,7 +5654,7 @@ More device support see: Query Remote Control Setting Attachment**
 | data.overFrequencyStage1TripValue | - | number | OF Stage1 Trip Value |
 | data.overFrequencyStage2TripTime | - | number | OF Stage2 Trip Time |
 | data.overFrequencyStage2TripValue | - | number | OF Stage2 Trip Value |
-| data.overLoadProtectionResetEnable | - | integer | Over Load Protection Reset, 0：Disable， 1：Enable |
+| data.overLoadProtectionResetEnable | - | integer | Over Load Protection Reset, 0: Disable,  1: Enable |
 | data.overVoltage10mTriggerValue | - | number | OV 10Min Mean Value |
 | data.overVoltageStage1TripTime | - | number | OV Stage1 Trip Time |
 | data.overVoltageStage1TripValue | - | number | OV Stage1 Trip Value |
@@ -3927,8 +5692,8 @@ More device support see: Query Remote Control Setting Attachment**
 | data.quCurvePointCVoltage | - | number | Point C Voltage |
 | data.quCurvePointDReactivePower | - | number | Point D Reactive Power |
 | data.quCurvePointDVoltage | - | number | Point D Voltage |
-| data.remoteOnOffEnable | - | integer | Remote ON/OFF, 0：Disable， 1：Enable |
-| data.remoteOutputOnOffControl | - | integer | AC Output ON/OFF, 0：off, 1: on |
+| data.remoteOnOffEnable | - | integer | Remote ON/OFF, 0: Disable,  1: Enable |
+| data.remoteOutputOnOffControl | - | integer | AC Output ON/OFF, 0: off, 1: on |
 | data.underFrequencyStage1TripTime | - | number | UF Stage1 Trip Time |
 | data.underFrequencyStage1TripValue | - | number | UF Stage1 Trip Value |
 | data.underFrequencyStage2TripTime | - | number | UF Stage2 Trip Time |
@@ -3938,7 +5703,7 @@ More device support see: Query Remote Control Setting Attachment**
 | data.underVoltageStage2TripTime | - | number | UV Stage2 Trip Time |
 | data.underVoltageStage2TripValue | - | number | UV Stage2 Trip Value |
 | data.zeroExportAdjustmentPower | - | integer | Zero Export Power |
-| data.zeroExportFunction | - | integer | Zero Export Mode，1: To load, 2: To CT |
+| data.zeroExportFunction | - | integer | Zero Export Mode, 1: To load, 2: To CT |
 | data | - | object | - |
 | content.ecoRule5 | - | object | Economic Mode Rule 5 Object, refer to content.ecoRule (Economic Mode Rule 1 Object) |
 | content.ecoRule6 | - | object | Economic Mode Rule 6 Object, refer to content.ecoRule (Economic Mode Rule 1 Object) |
@@ -3969,7 +5734,7 @@ More device support see: Query Remote Control Setting Attachment**
 
 **Request Header Parameters**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
+| Parameter Name | Example Value | Type | Required | Description |
 | --- | --- | ---- | ---- | ---- |
 | Content-Type | application/x-www-form-urlencoded | string | Yes | - |
 | Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
@@ -3981,15 +5746,15 @@ More device support see: Query Remote Control Setting Attachment**
 
 > Created by: Timesup
 
-> Updated by: Timesup
+> Updated by: Ye Dahong
 
-> Created at: 2024-08-16 09:52:31
+> Created at: 2025-10-20 02:40:29
 
-> Updated at: 2025-03-14 08:58:38
+> Updated at: 2025-11-18 08:58:44
 
 ### T-REX
 
-**for T-REX-15KLP1G01、T-REX-8KLP1G01、T-REX-50KHP3G01, the request parameters as follows：**
+**for T-REX-15KLP1G01, T-REX-8KLP1G01, T-REX-50KHP3G01, the request parameters as follows: **
 
 | Key | Name | Range | unit | Required | Type | Description |
 | --- | ---- | ----- | ---- | -------- | ---- | ----------- |
@@ -4032,45 +5797,45 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule1.genChangingEnable | Gen Changing | 0:Disable  1:Enable |  | No | Number | Gen Changing1: Time Of Use Rule 1, gen Changing Enable, 0: Disable, 1: Enable |
 | ecoRule1.startTime | Start Time | HH:023  mm:059 |  | No | String | Start Time1: Time Of Use Rule 1, Starting time, Format: HH:mm |
 | ecoRule1.stopTime | End Time | HH:023  mm:059 |  | No | String | End Time1: Time Of Use Rule 1, Stop time, Format: HH:mm |
-| ecoRule1.voltage | Target Voltage | 150~750 | V | No | Number | Target Voltage 1: Time Of Use Rule 1，Battery charging or discharging voltage，Unit：V，It is related to the "Battery Model",Each Model The range of values is 48~60V |
-| ecoRule1.soc | Target SOC | 0~100 | % | No | Number | Target SOC 1: Time Of Use Rule 1，Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| ecoRule1.power | INV Power | 0~50 | KW | No | Number | INV Power 1: Time Of Use Rule 1，Battery charging or discharging power,Unit：kW，The range of values is 0~ inverter rated power |
+| ecoRule1.voltage | Target Voltage | 150~750 | V | No | Number | Target Voltage 1: Time Of Use Rule 1, Battery charging or discharging voltage, Unit: V, It is related to the "Battery Model",Each Model The range of values is 48~60V |
+| ecoRule1.soc | Target SOC | 0~100 | % | No | Number | Target SOC 1: Time Of Use Rule 1, Battery charging or discharging soc, Unit: %, The range of values is 0~100% |
+| ecoRule1.power | INV Power | 0~50 | KW | No | Number | INV Power 1: Time Of Use Rule 1, Battery charging or discharging power,Unit: kW, The range of values is 0~ inverter rated power |
 | ecoRule2.gridChangingEnable | Grid Changing | 0:Disable  1:Enable |  | No | Number | Grid Changing2: Time Of Use Rule 2, grid Changing Enable, 0: Disable, 1: Enable |
 | ecoRule2.genChangingEnable | Gen Changing | 0:Disable   1:Enable |  | No | Number | Gen Changing2: Time Of Use Rule 2, gen Changing Enable, 0: Disable, 1: Enable |
 | ecoRule2.startTime | Start Time | HH:023  mm:059 |  | No | String | Start Time2: Time Of Use Rule 2, Starting time, Format: HH:mm |
 | ecoRule2.stopTime | End Time | HH:023  mm:059 |  | No | String | End Time2: Time Of Use Rule 2, Stop time, Format: HH:mm |
-| ecoRule2.voltage | Target Voltage | 150~750 | V | No | Number | Target Voltage 2: Time Of Use Rule 2，Battery charging or discharging voltage，Unit：V，It is related to the "Battery Model",Each Model The range of values is 48~60V |
-| ecoRule2.soc | Target SOC | 0~100 | % | No | Number | Target SOC 2: Time Of Use Rule 2，Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| ecoRule2.power | INV Power | 0~50 | KW | No | Number | INV Power 2: Time Of Use Rule 2，Battery charging or discharging power,Unit：kW，The range of values is 0~ inverter rated power |
+| ecoRule2.voltage | Target Voltage | 150~750 | V | No | Number | Target Voltage 2: Time Of Use Rule 2, Battery charging or discharging voltage, Unit: V, It is related to the "Battery Model",Each Model The range of values is 48~60V |
+| ecoRule2.soc | Target SOC | 0~100 | % | No | Number | Target SOC 2: Time Of Use Rule 2, Battery charging or discharging soc, Unit: %, The range of values is 0~100% |
+| ecoRule2.power | INV Power | 0~50 | KW | No | Number | INV Power 2: Time Of Use Rule 2, Battery charging or discharging power,Unit: kW, The range of values is 0~ inverter rated power |
 | ecoRule3.gridChangingEnable | Grid Changing | 0:Disable   1:Enable |  | No | Number | Grid Changing3: Time Of Use Rule 3, grid Changing Enable, 0: Disable, 1: Enable |
 | ecoRule3.genChangingEnable | Gen Changing | 0:Disable1:Enable |  | No | Number | Gen Changing3: Time Of Use Rule 3, gen Changing Enable, 0: Disable, 1: Enable |
 | ecoRule3.startTime | Start Time | HH:023mm:059 |  | No | String | Start Time3: Time Of Use Rule 3, Starting time, Format: HH:mm |
 | ecoRule3.stopTime | End Time | HH:023mm:059 |  | No | String | End Time3: Time Of Use Rule 3, Stop time, Format: HH:mm |
-| ecoRule3.voltage | Target Voltage | 150~750 | V | No | Number | Target Voltage 3: Time Of Use Rule 3，Battery charging or discharging voltage，Unit：V，It is related to the "Battery Model",Each Model The range of values is 48~60V |
-| ecoRule3.soc | Target SOC | 0~100 | % | No | Number | Target SOC 3: Time Of Use Rule 3，Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| ecoRule3.power | INV Power | 0~50 | KW | No | Number | INV Power 3: Time Of Use Rule 3，Battery charging or discharging power,Unit：kW，The range of values is 0~ inverter rated power |
+| ecoRule3.voltage | Target Voltage | 150~750 | V | No | Number | Target Voltage 3: Time Of Use Rule 3, Battery charging or discharging voltage, Unit: V, It is related to the "Battery Model",Each Model The range of values is 48~60V |
+| ecoRule3.soc | Target SOC | 0~100 | % | No | Number | Target SOC 3: Time Of Use Rule 3, Battery charging or discharging soc, Unit: %, The range of values is 0~100% |
+| ecoRule3.power | INV Power | 0~50 | KW | No | Number | INV Power 3: Time Of Use Rule 3, Battery charging or discharging power,Unit: kW, The range of values is 0~ inverter rated power |
 | ecoRule4.gridChangingEnable | Grid Changing | 0:Disable1:Enable |  | No | Number | Grid Changing4: Time Of Use Rule 4, grid Changing Enable, 0: Disable, 1: Enable |
 | ecoRule4.genChangingEnable | Gen Changing | 0:Disable1:Enable |  | No | Number | Gen Changing4: Time Of Use Rule 4, gen Changing Enable, 0: Disable, 1: Enable |
 | ecoRule4.startTime | Start Time | HH:023mm:059 |  | No | String | Start Time4: Time Of Use Rule 4, Starting time, Format: HH:mm |
 | ecoRule4.stopTime | End Time | HH:023mm:059 |  | No | String | End Time4: Time Of Use Rule 4, Stop time, Format: HH:mm |
-| ecoRule4.voltage | Target Voltage | 150~750 | V | No | Number | Target Voltage 4: Time Of Use Rule 4，Battery charging or discharging voltage，Unit：V，It is related to the "Battery Model",Each Model The range of values is 48~60V |
-| ecoRule4.soc | Target SOC | 0~100 | % | No | Number | Target SOC 4: Time Of Use Rule 4，Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| ecoRule4.power | INV Power | 0~50 | KW | No | Number | INV Power 4: Time Of Use Rule 4，Battery charging or discharging power,Unit：kW，The range of values is 0~ inverter rated power |
+| ecoRule4.voltage | Target Voltage | 150~750 | V | No | Number | Target Voltage 4: Time Of Use Rule 4, Battery charging or discharging voltage, Unit: V, It is related to the "Battery Model",Each Model The range of values is 48~60V |
+| ecoRule4.soc | Target SOC | 0~100 | % | No | Number | Target SOC 4: Time Of Use Rule 4, Battery charging or discharging soc, Unit: %, The range of values is 0~100% |
+| ecoRule4.power | INV Power | 0~50 | KW | No | Number | INV Power 4: Time Of Use Rule 4, Battery charging or discharging power,Unit: kW, The range of values is 0~ inverter rated power |
 | ecoRule5.gridChangingEnable | Grid Changing | 0:Disable1:Enable |  | No | Number | Grid Changing5: Time Of Use Rule 5, grid Changing Enable, 0: Disable, 1: Enable |
 | ecoRule5.genChangingEnable | Gen Changing | 0:Disable 1:Enable |  | No | Number | Gen Changing5: Time Of Use Rule 5, gen Changing Enable, 0: Disable, 1: Enable |
 | ecoRule5.startTime | Start Time | HH:023 mm:059 |  | No | String | Start Time5: Time Of Use Rule 5, Starting time, Format: HH:mm |
 | ecoRule5.stopTime | End Time | HH:023 mm:059 |  | No | String | End Time5: Time Of Use Rule 5, Stop time, Format: HH:mm |
-| ecoRule5.voltage | Target Voltage | 150~750 | V | No | Number | Target Voltage 5: Time Of Use Rule 5，Battery charging or discharging voltage，Unit：V，It is related to the "Battery Model",Each Model The range of values is 48~60V |
-| ecoRule5.soc | Target SOC | 0~100 | % | No | Number | Target SOC 5: Time Of Use Rule 5，Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| ecoRule5.power | INV Power | 0~50 | KW | No | Number | INV Power 5: Time Of Use Rule 5，Battery charging or discharging power,Unit：kW，The range of values is 0~ inverter rated power |
+| ecoRule5.voltage | Target Voltage | 150~750 | V | No | Number | Target Voltage 5: Time Of Use Rule 5, Battery charging or discharging voltage, Unit: V, It is related to the "Battery Model",Each Model The range of values is 48~60V |
+| ecoRule5.soc | Target SOC | 0~100 | % | No | Number | Target SOC 5: Time Of Use Rule 5, Battery charging or discharging soc, Unit: %, The range of values is 0~100% |
+| ecoRule5.power | INV Power | 0~50 | KW | No | Number | INV Power 5: Time Of Use Rule 5, Battery charging or discharging power,Unit: kW, The range of values is 0~ inverter rated power |
 | ecoRule6.gridChangingEnable | Grid Changing | 0:Disable1:Enable |  | No | Number | Grid Changing6: Time Of Use Rule 6, grid Changing Enable, 0: Disable, 1: Enable |
 | ecoRule6.genChangingEnable | Gen Changing | 0:Disable1:Enable |  | No | Number | Gen Changing6: Time Of Use Rule 6, gen Changing Enable, 0: Disable, 1: Enable |
 | ecoRule6.startTime | Start Time | HH:023mm:059 |  | No | String | Start Time6: Time Of Use Rule 6, Starting time, Format: HH:mm |
 | ecoRule6.stopTime | End Time | HH:023mm:059 |  | No | String | End Time6: Time Of Use Rule 6, Stop time, Format: HH:mm |
-| ecoRule6.voltage | Target Voltage | 150~750 | V | No | Number | Target Voltage 6: Time Of Use Rule 6，Battery charging or discharging voltage，Unit：V，It is related to the "Battery Model",Each Model The range of values is 48~60V |
-| ecoRule6.soc | Target SOC | 0~100 | % | No | Number | Target SOC 6: Time Of Use Rule 6，Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| ecoRule6.power | INV Power | 0~50 | KW | No | Number | INV Power 6: Time Of Use Rule 6，Battery charging or discharging power,Unit：kW，The range of values is 0~ inverter rated power |
-| touEffectiveWeek | Week Of Use | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | No | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule6.voltage | Target Voltage | 150~750 | V | No | Number | Target Voltage 6: Time Of Use Rule 6, Battery charging or discharging voltage, Unit: V, It is related to the "Battery Model",Each Model The range of values is 48~60V |
+| ecoRule6.soc | Target SOC | 0~100 | % | No | Number | Target SOC 6: Time Of Use Rule 6, Battery charging or discharging soc, Unit: %, The range of values is 0~100% |
+| ecoRule6.power | INV Power | 0~50 | KW | No | Number | INV Power 6: Time Of Use Rule 6, Battery charging or discharging power,Unit: kW, The range of values is 0~ inverter rated power |
+| touEffectiveWeek | Week Of Use | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | No | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | gridStandardCode | Standard | 0: Germany_VDE4105,2: General_Standard_50Hz,3: General_Standard_60Hz,4: Italy_CEI_021_2019,5: Britain_G99,6: Australia_A,7: NewZealand_AS4777,8: SouthAfrican_NRS097,9: Netherland_EN 50549-1,10: Brazil,11: EN50549,12: Poland_NC_RFG,13: Czech_CSN 50549-1,14: Austria_R25:2020-03,15: Austria_OVE-directive_R25,16: Spain_NTS_2021,17: Spain_UNE217001,18: cNetherland" |  | No | Number | State Grid regulations and standards, please set according to the power grid standards in your region |
 | acOutputRatedVoltage | AC Output Rated Voltage | 380:380V400:400V | V | No | Number |  |
 | acOutputRatedFrequency | AC Output Rated Frequency | 50:50Hz60:60Hz | HZ | No | Number |  |
@@ -4259,6 +6024,85 @@ More device support see: Query Remote Control Setting Attachment**
 | signalIslandModeEnable | Signal Island Mode | 0:Disable1:Enable |  | No | Number |  |
 | faultClearanceAndRestart | Fault Clearance and Restart | 0:Disable1:Enable |  | No | Number |  |
 | deviceSn | 013548202500010000 |  |  | Yes | String | Device serial number |
+| autoTestEnable | AutoTestEnable | 0:Disable1:Enable |  | No | Number |  |
+| calibrateBATCurrent1Offset | Calibrate BAT current 1 offset | 0~65535 |  | No | Number |  |
+| calibrateBATCurrent2Offset | Calibrate BAT current 2 offset | 0~65535 |  | No | Number |  |
+| batAllInOne | Bat  All In One | 0:Disable1:Enable |  | No | Number |  |
+| phaseUExternalCTCalib | Phase U external CT calib. factor | 1548~2548 |  | No | Number |  |
+| phaseVExternalCTCalib | Phase V external CT calib. factor | 1548~2548 |  | No | Number |  |
+| phaseWExternalCTCalib | Phase W external CT calib. factor | 1548~2548 |  | No | Number |  |
+| ctSelfAdaptive | CT Self-Adaptive | 0:Disable1:Enable |  | No | Number |  |
+| ecopvoff1 | PVOFF | 0:Disable1:Enable |  | No | Number |  |
+| ecopvoff2 | PVOFF | 0:Disable1:Enable |  | No | Number |  |
+| ecopvoff3 | PVOFF | 0:Disable1:Enable |  | No | Number |  |
+| ecopvoff4 | PVOFF | 0:Disable1:Enable |  | No | Number |  |
+| ecopvoff5 | PVOFF | 0:Disable1:Enable |  | No | Number |  |
+| ecopvoff6 | PVOFF | 0:Disable1:Enable |  | No | Number |  |
+| firstBootTime | First boot time | 1~600 | S | No | Number |  |
+| stopFEnable | stop F enable | 0:Disable1:Enable |  | No | Number |  |
+| phaseRGenCurrentCalib | Phase R gen. current calib. factor | 1548~2548 |  | No | Number |  |
+| phaseSGenCurrentCalib | Phase S gen. current calib. factor | 1548~2548 |  | No | Number |  |
+| phaseTGenCurrentCalib | Phase T gen. current calib. factor | 1548~2548 |  | No | Number |  |
+| phaseUGridCurrentCalib | Phase U grid current calib. factor | 1548~2548 |  | No | Number |  |
+| phaseVGridCurrentCalib | Phase V grid current calib. factor | 1548~2548 |  | No | Number |  |
+| phaseWGridCurrentCalib | Phase W grid current calib. factor | 1548~2548 |  | No | Number |  |
+| gridCurrPeakShaving | Grid Curr Peak Shaving | 0:Disable1:Enable |  | No | Number |  |
+| peakInputCurrentPowerGrid | Curr | 10~50 | A | No | Number |  |
+| gridOverFrequencyLimitDelta | Grid Over Frequency Limit Delta | 0~5 |  | No | Number |  |
+| gridOverFrequencyLimitDeltaTime | Grid Over Frequency Limit Delta Time | 0~5000 | ms | No | Number |  |
+| gridMeter2 | Grid Meter2 | 0:Disable1:Enable |  | No | Number |  |
+| hvrtZeroCurrent | HVRT Zero current V | 100~150 | % | No | Number |  |
+| phaseAInverterCurrentCalib | Phase A inverter current calib. factor | 1548~2548 |  | No | Number |  |
+| phaseBInverterCurrentCalib | Phase B inverter current calib. factor | 1548~2548 |  | No | Number |  |
+| phaseCInverterCurrentCalib | Phase C inverter current calib. factor | 1548~2548 |  | No | Number |  |
+| invOffGrid | Inv Off-grid | 0:Disable1:Enable |  | No | Number |  |
+| forbitLimitBatCurr | Forbit Limit Bat Curr | 0:Disable1:Enable |  | No | Number |  |
+| lvrtZeroCurrent | LVRT Zero current V | 0~100 | % | No | Number |  |
+| enableMPPTScan | Enable MPPT Scan | 0:Disable1:Enable |  | No | Number |  |
+| mpptScanTime | MPPT Scan Time | 0~65535 | s | No | Number |  |
+| 10minOVProtectionTime | 10min OV protection time | 0~0 | s | No | Number |  |
+| ppfULockEn | PPF ULockEn | 0:Disable1:Enable |  | No | Number |  |
+| ppfULockln | PPF ULockln | 0~130 | % | No | Number |  |
+| ppfULockOut | PPF ULockOut | 0~130 | % | No | Number |  |
+| constantReactivePowerFilterTime | Constant Reactive Power Filter Time Parameter | 0~600 | S | No | Number |  |
+| remoteShutDown | Remote Shut Down | 0:Disable1:Enable |  | No | Number |  |
+| singlePhaseA | Single Phase A | 0:Disable1:Enable |  | No | Number | Single Phase A |
+| smartLoadEnergyEnable | Smart Load Energy Enable | 0:Disable1:Enable |  | No | Number |  |
+| smartLoadTimingStart | Smart Load Timing Start | 0~65535 |  | No | Number |  |
+| smartLoadTimingStop | Smart Load Timing Stop | 0~65535 |  | No | Number |  |
+| smartLoadTiming | Smart Load Timing | 0:Disable1:Enable |  | No | Number |  |
+| quMinCos | Q(U) min.cosφ(≤ 20%Pn) | 0~1 |  | No | Number |  |
+| zeroCurrentEnable | Zero current enable | 0:Disable1:Enable |  | No | Number |  |
+| atsEnable | ATS Enable | 0:Disable1:Enable |  | No | Number |  |
+| atsFunction | ATS Function | 0:Disable1:Enable |  | No | Number |  |
+| equalizationDays | Equalization Days | 0~90 | Days | No | Number |  |
+| equalizationHours | Equalization Hours | 0~10 | Hours | No | Number |  |
+| equalizationV | Equalization V | 40~60 | V | No | Number |  |
+| temperatureCoefficientOfBattery | TEMPCO(mV/C/Cell) | 0~20 |  | No | Number |  |
+| battResistance | Batt Resistance | 1~200 | mOhms | No | Number |  |
+| clearARCFault | Clear ARC_Fault | 0:Disable1:Enable |  | No | Number |  |
+| disableFloatCharge | Disable Float Charge | 0:Disable1:Enable |  | No | Number |  |
+| exitOverF | Exit Over F | 50~65 | HZ | No | Number | Exit Over F |
+| minCos | Q(U)Min cos φ | 0~1 |  | No | Number |  |
+| setMeterPhase | Set Meter Phase | 0:None1:L11:L23:L1/L24:L35:L1/L36:L2/L37:L1/L2/L3 |  | No | Number |  |
+| pqtFilter | P(Q) Tfilter | 0~500 | S | No | Number |  |
+| solarArcFaultON | Solar Arc Fault ON | 0:Disable1:Enable |  | No | Number |  |
+| rocof | ROCOF | 0~100 | HZ/S | No | Number |  |
+| smartloadOutputPower | SmartLoad Output Power | 0~12000 | W | No | Number |  |
+| gridImmediatelyOff | Off Grid Immediately Off | 0:Disable1:Enable |  | No | Number |  |
+| qtFilter | Q Tfilter | 0~500 | S | No | Number |  |
+| bmsCommHeartbeatPacket | BMS Comm. Heartbeat Packet | 0:Disable1:Enable |  | No | Number | BMS Comm. Heartbeat Packet |
+| deviceTimeSetting | Device Time Setting |  |  | No | Number |  |
+| lowerFrequencyReconnectionLimit | Lower Frequency Reconnection Limit | 30~80 | Hz | No | Number |  |
+| upperFrequencyReconnectionLimit | Upper Frequency Reconnection Limit | 30~80 | Hz | No | Number |  |
+| ofMidpoint | OF Midpoint | 30~80 | Hz | No | Number |  |
+| ufMidpoint | UF Midpoint | 30~80 | Hz | No | Number |  |
+| lowerVoltage ReconnectionLimit | Lower Voltage Reconnection Limit | 0~300 | V | No | Number |  |
+| upperVoltageReconnectionLimit | Upper Voltage Reconnection Limit | 230~300 | V | No | Number |  |
+| forCTPhaseSequenceDetection | For CT Direction & Phase Sequence Detection | 0:Disable1:Enable |  | No | Number |  |
+| g100Enable | G100 Enable Bit | 0:Disable1:Enable |  | No | Number |  |
+| overLoadReset | Over Load Reset | 0:Disable1:Enable |  | No | Number |  |
+| hardSoftLimit | Hard/Soft Limit Bit | 0:Off1:Soft LimitEn2:Hard LimitEn3:Soft and Hard Limit |  | No | Number |  |
 
 ### IVGM100600
 
@@ -4299,7 +6143,7 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule1.stopTime | Stop Time1 | HH:023 mm:059 |  | NO | String | Stop time, Format: HH:mm |
 | ecoRule1.startDay | Start Day1 | MM:112 dd:131 |  | NO | String | Starting day, Format: MM:dd |
 | ecoRule1.stopDay | Stop Day1 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
-| ecoRule1.daysOfEffectiveWeek | Effective Week1 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule1.daysOfEffectiveWeek | Effective Week1 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule1.soc | SOC1 | 0~100 | % | NO | Number |  |
 | ecoRule1.voltage | Voltage1 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule1.power | Power1 | "Master Version <212 : 010000Master Version ≥212 : -1000010000" | W | NO | Number | "1) Charging: Battery charging power2) Discharge: Battery discharge power3)Dispatched power: Grid power supply or intake power" |
@@ -4310,14 +6154,14 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule2.stopDay | Stop Day2 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule2.voltage | Voltage2 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule2.power | Power2 | "Master Version <212 : 010000Master Version ≥212 : -1000010000" | W | NO | Number | "1) Charging: Battery charging power2) Discharge: Battery discharge power3)Dispatched power: Grid power supply or intake power" |
-| ecoRule2.daysOfEffectiveWeek | Effective Week2 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule2.daysOfEffectiveWeek | Effective Week2 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule2.soc | SOC2 | 0~100 | % | NO | Number |  |
 | ecoRule3.ruleMode | ECO Mode 3 | 0:Disable  1:Charge  2:Discharge   3:AC Couple |  | NO | Number | "Economic model rules:1) Disable: No charging and discharging2) Charge: Charge the battery from the grid3) Discharge: Selling power from battery to the grid4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule3.startTime | Start Time3 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
 | ecoRule3.stopTime | Stop Time3 | HH:023 mm:059 |  | NO | String | Stop time, Format: HH:mm |
 | ecoRule3.startDay | Start Day3 | MM:112 dd:131 |  | NO | String | Starting day, Format: MM:dd |
 | ecoRule3.stopDay | Stop Day3 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
-| ecoRule3.daysOfEffectiveWeek | Effective Week3 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule3.daysOfEffectiveWeek | Effective Week3 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule3.soc | SOC3 | 0~100 | % | NO | Number |  |
 | ecoRule3.voltage | Voltage3 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule3.power | Power3 | "Master Version <212 : 010000Master Version ≥212 : -1000010000" | W | NO | Number | "1) Charging: Battery charging power2) Discharge: Battery discharge power3)Dispatched power: Grid power supply or intake power" |
@@ -4328,7 +6172,7 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule4.stopDay | Stop Day4 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule4.voltage | Voltage4 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule4.power | Power4 | "Master Version <212 : 010000Master Version ≥212 : -1000010000" | W | NO | Number | "1) Charging: Battery charging power2) Discharge: Battery discharge power3)Dispatched power: Grid power supply or intake power" |
-| ecoRule4.daysOfEffectiveWeek | Effective Week4 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule4.daysOfEffectiveWeek | Effective Week4 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule4.soc | SOC4 | 0~100 | % | NO | Number |  |
 | batteryModules | Battery Modules | 4~10 |  | NO | Number |  |
 | batteryChargedVoltage | Battery Charged Voltage | 48~60 | V | NO | Number |  |
@@ -4420,6 +6264,11 @@ More device support see: Query Remote Control Setting Attachment**
 | autoTestEnable | AutoTestEnable | 0:Disable  1:Enable |  | No | Number |  |
 | deratingByVoltageEnable | DeratingByVoltage | 0:Disable  1:Enable |  | No | Number |  |
 | deviceSn | 013548202500010000 |  |  | Yes | String | Device serial number |
+| forCTPhaseSequenceDetection | For CT Direction & Phase Sequence Detection | 0:Disable1:Enable |  | No | Number |  |
+| g100Enable | G100 Enable Bit | 0:Disable1:Enable |  | No | Number |  |
+| overLoadReset | Over Load Reset | 0:Disable1:Enable |  | No | Number |  |
+| hardSoftLimit | Hard/Soft Limit Bit | 0:Off1:Soft LimitEn2:Hard LimitEn3:Soft and Hard Limit |  | No | Number |  |
+| neutralGroundRelay | Neutral-Ground Relay | 0:Disable1:Enable |  | No | Number |  |
 
 ### IVGM10048
 
@@ -4460,7 +6309,7 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule1.stopTime | Stop Time1 | HH:023 mm:059 |  | NO | String | Stop time, Format: HH:mm |
 | ecoRule1.startDay | Start Day1 | MM:112 dd:131 |  | NO | String | Starting day, Format: MM:dd |
 | ecoRule1.stopDay | Stop Day1 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
-| ecoRule1.daysOfEffectiveWeek | Effective Week1 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule1.daysOfEffectiveWeek | Effective Week1 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule1.soc | SOC1 | 0~100 | % | NO | Number |  |
 | ecoRule1.voltage | Voltage1 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule1.power | Power1 | "Slave Version <106 : 010000Slave Version ≥106 : -1000010000" | W | NO | Number | "1) Charging: Battery charging power2) Discharge: Battery discharge power3)Dispatched power: Grid power supply or intake power" |
@@ -4472,14 +6321,14 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule2.stopDay | Stop Day2 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule2.voltage | Voltage2 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule2.power | Power2 | "Slave Version <106 : 010000Slave Version ≥106 : -1000010000" | W | NO | Number | "1) Charging: Battery charging power2) Discharge: Battery discharge power3)Dispatched power: Grid power supply or intake power" |
-| ecoRule2.daysOfEffectiveWeek | Effective Week2 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule2.daysOfEffectiveWeek | Effective Week2 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule2.soc | SOC2 | 0~100 | % | NO | Number |  |
 | ecoRule3.ruleMode | ECO Mode 3 | 0:Disable  1:Charge  2:Discharge   3:AC Couple |  | NO | Number | "Economic model rules:1) Disable: No charging and discharging2) Charge: Charge the battery from the grid3) Discharge: Selling power from battery to the grid4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule3.startTime | Start Time3 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
 | ecoRule3.stopTime | Stop Time3 | HH:023 mm:059 |  | NO | String | Stop time, Format: HH:mm |
 | ecoRule3.startDay | Start Day3 | MM:112 dd:131 |  | NO | String | Starting day, Format: MM:dd |
 | ecoRule3.stopDay | Stop Day3 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
-| ecoRule3.daysOfEffectiveWeek | Effective Week3 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule3.daysOfEffectiveWeek | Effective Week3 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule3.soc | SOC3 | 0~100 | % | NO | Number |  |
 | ecoRule3.voltage | Voltage3 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule3.power | Power3 | "Slave Version <106 : 010000Slave Version ≥106 : -1000010000" | W | NO | Number | "1) Charging: Battery charging power2) Discharge: Battery discharge power3)Dispatched power: Grid power supply or intake power" |
@@ -4490,9 +6339,9 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule4.stopDay | Stop Day4 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule4.voltage | Voltage4 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule4.power | Power4 | "Slave Version <106 : 010000Slave Version ≥106 : -1000010000" | W | NO | Number | "1) Charging: Battery charging power2) Discharge: Battery discharge power3)Dispatched power: Grid power supply or intake power" |
-| ecoRule4.daysOfEffectiveWeek | Effective Week4 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule4.daysOfEffectiveWeek | Effective Week4 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule4.soc | SOC4 | 0~100 | % | NO | Number |  |
-| additionalEcoEnable | ECO 10 enable | 0:Disable  1:Enable |  | NO | Number | Only when Master Version ≥ 2204，parameter can be used, ecoRule5 ~ecoRule10 also.After enabling, there will be 10 economic rules that can be set.Only trial on some devices. If there is no value displayed or it cannot run, please use the old 4-segment mode. |
+| additionalEcoEnable | ECO 10 enable | 0:Disable  1:Enable |  | NO | Number | Only when Master Version ≥ 2204, parameter can be used, ecoRule5 ~ecoRule10 also.After enabling, there will be 10 economic rules that can be set.Only trial on some devices. If there is no value displayed or it cannot run, please use the old 4-segment mode. |
 | ecoRule5.ruleMode | ECO Mode 5 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:1) Disable: No charging and discharging2) Charge: Charge the battery from the grid3) Discharge: Selling power from battery to the grid4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule5.startTime | Start Time5 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
 | ecoRule5.stopTime | Stop Time5 | HH:023 mm:059 |  | NO | String | Stop time, Format: HH:mm |
@@ -4500,7 +6349,7 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule5.stopDay | Stop Day5 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule5.voltage | Voltage5 | 48~60 | V | NO | Number |  |
 | ecoRule5.power | Power5 | 0~10000 | W | NO | Number |  |
-| ecoRule5.daysOfEffectiveWeek | Effective Week5 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule5.daysOfEffectiveWeek | Effective Week5 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule5.soc | SOC5 | 0~100 | % | NO | Number |  |
 | ecoRule6.ruleMode | ECO Mode 6 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:1) Disable: No charging and discharging2) Charge: Charge the battery from the grid3) Discharge: Selling power from battery to the grid |
 | 4)AC Couple:Spontaneous self-use, waste electricity Internet access" |  |  |  |  |  |  |
@@ -4510,7 +6359,7 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule6.stopDay | Stop Day6 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule6.voltage | Voltage6 | 48~60 | V | NO | Number |  |
 | ecoRule6.power | Power6 | 0~10000 | W | NO | Number |  |
-| ecoRule6.daysOfEffectiveWeek | Effective Week6 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule6.daysOfEffectiveWeek | Effective Week6 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule6.soc | SOC6 | 0~100 | % | NO | Number |  |
 | ecoRule7.ruleMode | ECO Mode 7 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:1) Disable: No charging and discharging2) Charge: Charge the battery from the grid3) Discharge: Selling power from battery to the grid4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule7.startTime | Start Time7 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
@@ -4519,7 +6368,7 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule7.stopDay | Stop Day7 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule7.voltage | Voltage7 | 48~60 | V | NO | Number |  |
 | ecoRule7.power | Power7 | 0~10000 | W | NO | Number |  |
-| ecoRule7.daysOfEffectiveWeek | Effective Week7 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule7.daysOfEffectiveWeek | Effective Week7 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule7.soc | SOC7 | 0~100 | % | NO | Number |  |
 | ecoRule8.ruleMode | ECO Mode 8 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:1) Disable: No charging and discharging2) Charge: Charge the battery from the grid3) Discharge: Selling power from battery to the grid |
 | 4)AC Couple:Spontaneous self-use, waste electricity Internet access" |  |  |  |  |  |  |
@@ -4529,7 +6378,7 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule8.stopDay | Stop Day8 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule8.voltage | Voltage8 | 48~60 | V | NO | Number |  |
 | ecoRule8.power | Power8 | 0~10000 | W | NO | Number |  |
-| ecoRule8.daysOfEffectiveWeek | Effective Week8 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule8.daysOfEffectiveWeek | Effective Week8 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule8.soc | SOC8 | 0~100 | % | NO | Number |  |
 | ecoRule9.ruleMode | ECO Mode 9 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:1) Disable: No charging and discharging2) Charge: Charge the battery from the grid3) Discharge: Selling power from battery to the grid4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule9.startTime | Start Time9 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
@@ -4538,7 +6387,7 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule9.stopDay | Stop Day9 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule9.voltage | Voltage9 | 48~60 | V | NO | Number |  |
 | ecoRule9.power | Power9 | 0~10000 | W | NO | Number |  |
-| ecoRule9.daysOfEffectiveWeek | Effective Week9 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule9.daysOfEffectiveWeek | Effective Week9 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule9.soc | SOC9 | 0~100 | % | NO | Number |  |
 | ecoRule10.ruleMode | ECO Mode 10 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:1) Disable: No charging and discharging2) Charge: Charge the battery from the grid3) Discharge: Selling power from battery to the grid4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule10.startTime | Start Time10 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
@@ -4547,7 +6396,7 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule10.stopDay | Stop Day10 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule10.voltage | Voltage10 | 48~60 | V | NO | Number |  |
 | ecoRule10.power | Power10 | 0~10000 | W | NO | Number |  |
-| ecoRule10.daysOfEffectiveWeek | Effective Week10 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule10.daysOfEffectiveWeek | Effective Week10 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule10.soc | SOC10 | 0~100 | % | NO | Number |  |
 | batteryModules | Battery Modules | 1~1 |  | NO | Number |  |
 | batteryChargedVoltage | Battery Charged Voltage | 48~60 | V | NO | Number |  |
@@ -4639,6 +6488,7 @@ More device support see: Query Remote Control Setting Attachment**
 | autoTestEnable | AutoTestEnable | 0:Disable  1:Enable |  | No | Number |  |
 | deratingByVoltageEnable | DeratingByVoltage | 0:Disable  1:Enable |  | No | Number |  |
 | deviceSn | 013548202500010000 |  |  | Yes | String | Device serial number |
+| neutralGroundRelay | Neutral-Ground Relay | 0:Disable1:Enable |  | No | Number |  |
 
 ### IVGM6048
 
@@ -4679,7 +6529,7 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule1.stopTime | Stop Time1 | HH:023 mm:059 |  | NO | String | Stop time, Format: HH:mm |
 | ecoRule1.startDay | Start Day1 | MM:112 dd:131 |  | NO | String | Starting day, Format: MM:dd |
 | ecoRule1.stopDay | Stop Day1 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
-| ecoRule1.daysOfEffectiveWeek | Effective Week1 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule1.daysOfEffectiveWeek | Effective Week1 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule1.soc | SOC1 | 0~100 | % | NO | Number |  |
 | ecoRule1.voltage | Voltage1 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).  2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule1.power | Power1 | "Slave Version <203 : 06000  Slave Version ≥203 : -60006000" | W | NO | Number | "1) Charging: Battery charging power  2) Discharge: Battery discharge power  3)Dispatched power: Grid power supply or intake power" |
@@ -4690,14 +6540,14 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule2.stopDay | Stop Day2 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule2.voltage | Voltage2 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).  2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule2.power | Power2 | "Slave Version <203 : 06000  Slave Version ≥203 : -60006000" | W | NO | Number | "1) Charging: Battery charging power  2) Discharge: Battery discharge power  3)Dispatched power: Grid power supply or intake power" |
-| ecoRule2.daysOfEffectiveWeek | Effective Week2 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule2.daysOfEffectiveWeek | Effective Week2 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule2.soc | SOC2 | 0~100 | % | NO | Number |  |
 | ecoRule3.ruleMode | ECO Mode 3 | 0:Disable  1:Charge  2:Discharge   3:AC Couple |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule3.startTime | Start Time3 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
 | ecoRule3.stopTime | Stop Time3 | HH:023 mm:059 |  | NO | String | Stop time, Format: HH:mm |
 | ecoRule3.startDay | Start Day3 | MM:112 dd:131 |  | NO | String | Starting day, Format: MM:dd |
 | ecoRule3.stopDay | Stop Day3 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
-| ecoRule3.daysOfEffectiveWeek | Effective Week3 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule3.daysOfEffectiveWeek | Effective Week3 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule3.soc | SOC3 | 0~100 | % | NO | Number |  |
 | ecoRule3.voltage | Voltage3 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).  2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule3.power | Power3 | "Slave Version <203 : 06000  Slave Version ≥203 : -60006000" | W | NO | Number | "1) Charging: Battery charging power  2) Discharge: Battery discharge power  3)Dispatched power: Grid power supply or intake power" |
@@ -4708,9 +6558,9 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule4.stopDay | Stop Day4 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule4.voltage | Voltage4 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).  2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule4.power | Power4 | "Slave Version <203 : 06000  Slave Version ≥203 : -60006000" | W | NO | Number | "1) Charging: Battery charging power  2) Discharge: Battery discharge power  3)Dispatched power: Grid power supply or intake power" |
-| ecoRule4.daysOfEffectiveWeek | Effective Week4 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule4.daysOfEffectiveWeek | Effective Week4 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule4.soc | SOC4 | 0~100 | % | NO | Number |  |
-| additionalEcoEnable | ECO 10 enable | 0:Disable  1:Enable |  | NO | Number | Only when Master Version ≥ 2204，parameter can be used, ecoRule5 ~ecoRule10 also.After enabling, there will be 10 economic rules that can be set.Only trial on some devices. If there is no value displayed or it cannot run, please use the old 4-segment mode. |
+| additionalEcoEnable | ECO 10 enable | 0:Disable  1:Enable |  | NO | Number | Only when Master Version ≥ 2204, parameter can be used, ecoRule5 ~ecoRule10 also.After enabling, there will be 10 economic rules that can be set.Only trial on some devices. If there is no value displayed or it cannot run, please use the old 4-segment mode. |
 | ecoRule5.ruleMode | ECO Mode 5 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule5.startTime | Start Time5 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
 | ecoRule5.stopTime | Stop Time5 | HH:023 mm:059 |  | NO | String | Stop time, Format: HH:mm |
@@ -4718,7 +6568,7 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule5.stopDay | Stop Day5 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule5.voltage | Voltage5 | 48~60 | V | NO | Number |  |
 | ecoRule5.power | Power5 | 0~5000 | W | NO | Number |  |
-| ecoRule5.daysOfEffectiveWeek | Effective Week5 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule5.daysOfEffectiveWeek | Effective Week5 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule5.soc | SOC5 | 0~100 | % | NO | Number |  |
 | ecoRule6.ruleMode | ECO Mode 6 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule6.startTime | Start Time6 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
@@ -4727,7 +6577,7 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule6.stopDay | Stop Day6 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule6.voltage | Voltage6 | 48~60 | V | NO | Number |  |
 | ecoRule6.power | Power6 | 0~5000 | W | NO | Number |  |
-| ecoRule6.daysOfEffectiveWeek | Effective Week6 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule6.daysOfEffectiveWeek | Effective Week6 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule6.soc | SOC6 | 0~100 | % | NO | Number |  |
 | ecoRule7.ruleMode | ECO Mode 7 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule7.startTime | Start Time7 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
@@ -4736,7 +6586,7 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule7.stopDay | Stop Day7 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule7.voltage | Voltage7 | 48~60 | V | NO | Number |  |
 | ecoRule7.power | Power7 | 0~5000 | W | NO | Number |  |
-| ecoRule7.daysOfEffectiveWeek | Effective Week7 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule7.daysOfEffectiveWeek | Effective Week7 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule7.soc | SOC7 | 0~100 | % | NO | Number |  |
 | ecoRule8.ruleMode | ECO Mode 8 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule8.startTime | Start Time8 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
@@ -4745,7 +6595,7 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule8.stopDay | Stop Day8 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule8.voltage | Voltage8 | 48~60 | V | NO | Number |  |
 | ecoRule8.power | Power8 | 0~5000 | W | NO | Number |  |
-| ecoRule8.daysOfEffectiveWeek | Effective Week8 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule8.daysOfEffectiveWeek | Effective Week8 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule8.soc | SOC8 | 0~100 | % | NO | Number |  |
 | ecoRule9.ruleMode | ECO Mode 9 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule9.startTime | Start Time9 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
@@ -4754,7 +6604,7 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule9.stopDay | Stop Day9 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule9.voltage | Voltage9 | 48~60 | V | NO | Number |  |
 | ecoRule9.power | Power9 | 0~5000 | W | NO | Number |  |
-| ecoRule9.daysOfEffectiveWeek | Effective Week9 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule9.daysOfEffectiveWeek | Effective Week9 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule9.soc | SOC9 | 0~100 | % | NO | Number |  |
 | ecoRule10.ruleMode | ECO Mode 10 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule10.startTime | Start Time10 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
@@ -4763,7 +6613,7 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule10.stopDay | Stop Day10 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule10.voltage | Voltage10 | 48~60 | V | NO | Number |  |
 | ecoRule10.power | Power10 | 0~5000 | W | NO | Number |  |
-| ecoRule10.daysOfEffectiveWeek | Effective Week10 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule10.daysOfEffectiveWeek | Effective Week10 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule10.soc | SOC10 | 0~100 | % | NO | Number |  |
 | batteryModules | Battery Modules | 1~1 |  | NO | Number |  |
 | batteryChargedVoltage | Battery Charged Voltage | 48~60 | V | NO | Number |  |
@@ -4856,6 +6706,7 @@ More device support see: Query Remote Control Setting Attachment**
 | autoTestEnable | AutoTestEnable | 0:Disable  1:Enable |  | No | Number |  |
 | deratingByVoltageEnable | DeratingByVoltage | 0:Disable  1:Enable |  | No | Number |  |
 | deviceSn | 013548202500010000 |  |  | Yes | String | Device serial number |
+| neutralGroundRelay | Neutral-Ground Relay | 0:Disable1:Enable |  | No | Number |  |
 
 ### IVGM5048
 
@@ -4896,7 +6747,7 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule1.stopTime | Stop Time1 | HH:023 mm:059 |  | NO | String | Stop time, Format: HH:mm |
 | ecoRule1.startDay | Start Day1 | MM:112 dd:131 |  | NO | String | Starting day, Format: MM:dd |
 | ecoRule1.stopDay | Stop Day1 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
-| ecoRule1.daysOfEffectiveWeek | Effective Week1 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule1.daysOfEffectiveWeek | Effective Week1 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule1.soc | SOC1 | 0~100 | % | NO | Number |  |
 | ecoRule1.voltage | Voltage1 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).  2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule1.power | Power1 | "Slave Version <203 : 05000  Slave Version ≥203 : -50005000" | W | NO | Number | "1) Charging: Battery charging power  2) Discharge: Battery discharge power  3)Dispatched power: Grid power supply or intake power" |
@@ -4908,14 +6759,14 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule2.voltage | Voltage2 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).  2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule2.power | Power2 | "Slave Version <203 : 0~5000 |  |  |  |  |
 | Slave Version ≥203 : -5000~5000" | W | NO | Number | "1) Charging: Battery charging power  2) Discharge: Battery discharge power  3)Dispatched power: Grid power supply or intake power" |  |  |
-| ecoRule2.daysOfEffectiveWeek | Effective Week2 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule2.daysOfEffectiveWeek | Effective Week2 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule2.soc | SOC2 | 0~100 | % | NO | Number |  |
 | ecoRule3.ruleMode | ECO Mode 3 | 0:Disable  1:Charge  2:Discharge   3:AC Couple |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule3.startTime | Start Time3 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
 | ecoRule3.stopTime | Stop Time3 | HH:023 mm:059 |  | NO | String | Stop time, Format: HH:mm |
 | ecoRule3.startDay | Start Day3 | MM:112 dd:131 |  | NO | String | Starting day, Format: MM:dd |
 | ecoRule3.stopDay | Stop Day3 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
-| ecoRule3.daysOfEffectiveWeek | Effective Week3 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule3.daysOfEffectiveWeek | Effective Week3 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule3.soc | SOC3 | 0~100 | % | NO | Number |  |
 | ecoRule3.voltage | Voltage3 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).  2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule3.power | Power3 | "Slave Version <203 : 05000  Slave Version ≥203 : -50005000" | W | NO | Number | "1) Charging: Battery charging power  2) Discharge: Battery discharge power |
@@ -4927,9 +6778,9 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule4.stopDay | Stop Day4 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule4.voltage | Voltage4 | 48~60 | V | NO | Number | "1) Charging: Stop charging voltage. Battery voltage above this value stops charging (usually set to 57.6v for a single battery).  2) Discharge: Stop discharge voltage. If the battery voltage is lower than this value, it will stop discharging." |
 | ecoRule4.power | Power4 | "Slave Version <203 : 05000  Slave Version ≥203 : -50005000" | W | NO | Number | "1) Charging: Battery charging power  2) Discharge: Battery discharge power  3)Dispatched power: Grid power supply or intake power" |
-| ecoRule4.daysOfEffectiveWeek | Effective Week4 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule4.daysOfEffectiveWeek | Effective Week4 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule4.soc | SOC4 | 0~100 | % | NO | Number |  |
-| additionalEcoEnable | ECO 10 enable | 0:Disable  1:Enable |  | NO | Number | Only when Master Version ≥ 2204，parameter can be used, ecoRule5 ~ecoRule10 also.After enabling, there will be 10 economic rules that can be set.Only trial on some devices. If there is no value displayed or it cannot run, please use the old 4-segment mode. |
+| additionalEcoEnable | ECO 10 enable | 0:Disable  1:Enable |  | NO | Number | Only when Master Version ≥ 2204, parameter can be used, ecoRule5 ~ecoRule10 also.After enabling, there will be 10 economic rules that can be set.Only trial on some devices. If there is no value displayed or it cannot run, please use the old 4-segment mode. |
 | ecoRule5.ruleMode | ECO Mode 5 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule5.startTime | Start Time5 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
 | ecoRule5.stopTime | Stop Time5 | HH:023 mm:059 |  | NO | String | Stop time, Format: HH:mm |
@@ -4937,7 +6788,7 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule5.stopDay | Stop Day5 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule5.voltage | Voltage5 | 48~60 | V | NO | Number |  |
 | ecoRule5.power | Power5 | 0~5000 | W | NO | Number |  |
-| ecoRule5.daysOfEffectiveWeek | Effective Week5 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule5.daysOfEffectiveWeek | Effective Week5 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule5.soc | SOC5 | 0~100 | % | NO | Number |  |
 | ecoRule6.ruleMode | ECO Mode 6 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule6.startTime | Start Time6 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
@@ -4946,7 +6797,7 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule6.stopDay | Stop Day6 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule6.voltage | Voltage6 | 48~60 | V | NO | Number |  |
 | ecoRule6.power | Power6 | 0~5000 | W | NO | Number |  |
-| ecoRule6.daysOfEffectiveWeek | Effective Week6 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule6.daysOfEffectiveWeek | Effective Week6 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule6.soc | SOC6 | 0~100 | % | NO | Number |  |
 | ecoRule7.ruleMode | ECO Mode 7 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule7.startTime | Start Time7 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
@@ -4955,7 +6806,7 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule7.stopDay | Stop Day7 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule7.voltage | Voltage7 | 48~60 | V | NO | Number |  |
 | ecoRule7.power | Power7 | 0~5000 | W | NO | Number |  |
-| ecoRule7.daysOfEffectiveWeek | Effective Week7 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule7.daysOfEffectiveWeek | Effective Week7 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule7.soc | SOC7 | 0~100 | % | NO | Number |  |
 | ecoRule8.ruleMode | ECO Mode 8 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule8.startTime | Start Time8 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
@@ -4964,7 +6815,7 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule8.stopDay | Stop Day8 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule8.voltage | Voltage8 | 48~60 | V | NO | Number |  |
 | ecoRule8.power | Power8 | 0~5000 | W | NO | Number |  |
-| ecoRule8.daysOfEffectiveWeek | Effective Week8 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule8.daysOfEffectiveWeek | Effective Week8 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule8.soc | SOC8 | 0~100 | % | NO | Number |  |
 | ecoRule9.ruleMode | ECO Mode 9 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule9.startTime | Start Time9 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
@@ -4973,7 +6824,7 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule9.stopDay | Stop Day9 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule9.voltage | Voltage9 | 48~60 | V | NO | Number |  |
 | ecoRule9.power | Power9 | 0~5000 | W | NO | Number |  |
-| ecoRule9.daysOfEffectiveWeek | Effective Week9 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule9.daysOfEffectiveWeek | Effective Week9 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule9.soc | SOC9 | 0~100 | % | NO | Number |  |
 | ecoRule10.ruleMode | ECO Mode 10 | 0:Disable  1:Charge  2:Discharge |  | NO | Number | "Economic model rules:  1) Disable: No charging and discharging  2) Charge: Charge the battery from the grid  3) Discharge: Selling power from battery to the grid  4)AC Couple:Spontaneous self-use, waste electricity Internet access" |
 | ecoRule10.startTime | Start Time10 | HH:023 mm:059 |  | NO | String | Starting time, Format: HH:mm |
@@ -4982,7 +6833,7 @@ More device support see: Query Remote Control Setting Attachment**
 | ecoRule10.stopDay | Stop Day10 | MM:112 dd:131 |  | NO | String | Stop day, Format: MM:dd |
 | ecoRule10.voltage | Voltage10 | 48~60 | V | NO | Number |  |
 | ecoRule10.power | Power10 | 0~5000 | W | NO | Number |  |
-| ecoRule10.daysOfEffectiveWeek | Effective Week10 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
+| ecoRule10.daysOfEffectiveWeek | Effective Week10 | MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY |  | NO | Array | Week Of Use: Time Of Use Effective Week,Valuable: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY, Multiple Choice |
 | ecoRule10.soc | SOC10 | 0~100 | % | NO | Number |  |
 | batteryModules | Battery Modules | 1~1 |  | NO | Number |  |
 | batteryChargedVoltage | Battery Charged Voltage | 48~60 | V | NO | Number |  |
@@ -5075,6 +6926,7 @@ More device support see: Query Remote Control Setting Attachment**
 | autoTestEnable | AutoTestEnable | 0:Disable  1:Enable |  | No | Number |  |
 | deratingByVoltageEnable | DeratingByVoltage | 0:Disable  1:Enable |  | No | Number |  |
 | deviceSn | 013548202500010000 |  |  | Yes | String | Device serial number |
+| neutralGroundRelay | Neutral-Ground Relay | 0:Disable1:Enable |  | No | Number |  |
 
 **Response return Example.**
 
@@ -5366,2140 +7218,963 @@ More device support see: Query Remote Control Setting Attachment**
 
 **Query**
 
-# Economic Model Strategy Template Management
+## Query Remote Control Setting Attachment (IVEM, IVBM, IVPM, IVCM, IVAM, IVPS, IVPA)
 
-> Created by: Timesup
+> Created by: Ye Dahong
 
-> Updated by: Timesup
+> Updated by: Ye Dahong
 
-> Created at: 2024-06-24 08:54:36
+> Created at: 2025-11-18 10:47:02
 
-> Updated at: 2024-06-26 14:34:33
+> Updated at: 2025-11-19 08:28:12
 
-**The economic model strategy template is a mandatory field when creating economic model tasks. The economic mode strategy template actually applies to the economic mode rules on the machine, and the common template is extracted to facilitate batch setting of devices**
+**IVEM-AI5048**
 
-**Directory Header Parameters**
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 1:Reset/Restart |  | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~100 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~100 | A | No | Number |  |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| No parameters |
+**IVEM-AI8048**
 
-**Directory Query Parameters**
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| clearEventLog | Clear Event Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 1:Reset/Restart |  | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~150 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~150 | A | No | Number |  |
+| intelligentLoadTimingOutputEndTime | Intelligent Load Timing Output End Time | 0~23 |  | No | Number |  |
+| intelligentLoadMinimumOutputSOCThreshold | Intelligent Load Minimum Output SOC Threshold | 0~95 | % | No | Number | Intelligent Load Minimum Output SOC Threshold |
+| intelligentLoadMinimumOutputVoltageThreshold | Intelligent Load Minimum Output Voltage Threshold | 42~54 | V | No | Number |  |
+| intelligentLoadDuration | Intelligent Load Duration | 0~990 | Min | No | Number | Intelligent Load Duration |
+| intelligentLoadTimingOutputStartTime | Intelligent Load Timing Output Start Time | 0~23 |  | No | Number | Intelligent Load Timing Output Start Time |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+| remoteOnOffEnable | Remote Control | 0:Restore Output1:Switch to Standby, Stop Output2:Stop Output, Allow AC and PV Charging. |  | No | Number |  |
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| No parameters |
+**IVEM10048**
 
-**Directory Body Parameters**
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~52 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 1:Reset/Restart |  | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~150 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~150 | A | No | Number |  |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+| remoteOnOffEnable | Remote Control | 0:Restore Output1:Switch to Standby, Stop Output2:Stop Output, Allow AC and PV Charging. |  | No | Number |  |
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| No parameters |
+**IVEM12048**
 
-**Directory Authentication Info**
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~54 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| clearEventLog | Clear Event Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 1:Reset/Restart |  | No | Number |  |
+| generatorChargingEnable | Generator Charging Enable | 0:Disable1:Enable |  | No | Number |  |
+| maximumPowerOfGenerator | Maximum Power of Generator | 0~50 | kW | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~240 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~240 | A | No | Number |  |
+| intelligentLoadTimingOutputEndTime | Intelligent Load Timing Output End Time | 0~23 |  | No | Number |  |
+| intelligentLoadMinimumOutputSOCThreshold | Intelligent Load Minimum Output SOC Threshold | 0~95 | % | No | Number | Intelligent Load Minimum Output SOC Threshold |
+| intelligentLoadMinimumOutputVoltageThreshold | Intelligent Load Minimum Output Voltage Threshold | 42~54 | V | No | Number |  |
+| intelligentLoadDuration | Intelligent Load Duration | 0~990 | Min | No | Number | Intelligent Load Duration |
+| intelligentLoadTimingOutputStartTime | Intelligent Load Timing Output Start Time | 0~23 |  | No | Number | Intelligent Load Timing Output Start Time |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| intelligentLoadStartupPower | Intelligent Load Startup Power | 0~7 | kW | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+| remoteOnOffEnable | Remote Control | 0:Restore Output1:Switch to Standby, Stop Output2:Stop Output, Allow AC and PV Charging. |  | No | Number |  |
+| smartPort | Smart Port | 0:Generator1:Intelligent Load |  | No | Number | Smart Port |
 
-> Inherit from parent
+**IVEM3024**
 
-**Query**
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 22~27 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 24~30 | V | No | Number | Discharging at High Bat Voltage |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| batCutOffVoltage | Bat Cut-Off Voltage | 21~26 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 24~30 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 24~30 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 1:Reset/Restart |  | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~100 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~100 | A | No | Number |  |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
 
-## Add Economic Model Strategy Template
+**IVEM4024 Ⅱ**
 
-> Created by: Timesup
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 22~27 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 24~30 | V | No | Number | Discharging at High Bat Voltage |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| batCutOffVoltage | Bat Cut-Off Voltage | 21~27 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 24~30 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 24~30 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 1:Reset/Restart |  | No | Number |  |
+| generatorChargingEnable | Generator Charging Enable | 0:Disable1:Enable |  | No | Number |  |
+| maximumPowerOfGenerator | Maximum Power of Generator | 0~50 | kW | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~120 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~120 | A | No | Number |  |
+| intelligentLoadTimingOutputEndTime | Intelligent Load Timing Output End Time | 0~23 |  | No | Number |  |
+| intelligentLoadMinimumOutputSOCThreshold | Intelligent Load Minimum Output SOC Threshold | 0~95 | % | No | Number | Intelligent Load Minimum Output SOC Threshold |
+| intelligentLoadMinimumOutputVoltageThreshold | Intelligent Load Minimum Output Voltage Threshold | 21~27 | V | No | Number |  |
+| intelligentLoadDuration | Intelligent Load Duration | 0~990 | Min | No | Number | Intelligent Load Duration |
+| intelligentLoadTimingOutputStartTime | Intelligent Load Timing Output Start Time | 0~23 |  | No | Number | Intelligent Load Timing Output Start Time |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| intelligentLoadStartupPower | Intelligent Load Startup Power | 0~7 | kW | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+| smartPort | Smart Port | 0:Generator1:Intelligent Load |  | No | Number | Smart Port |
 
-> Updated by: Timesup
+**IVEM5048**
 
-> Created at: 2024-06-24 08:54:36
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~52 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 1:Reset/Restart |  | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~100 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~100 | A | No | Number |  |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
 
-> Updated at: 2024-07-22 09:46:06
+**IVEM6048**
 
-**The application server can call this interface to add economic mode strategy templates through the Fsolar platform.**
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryEqualization | Battery Equalization | 0:Disable1:Enable |  | No | Number | Battery Equalization |
+| batteryEqualizedTime | Battery Equalized Time | 5~900 | min | No | Number |  |
+| equalizationV | Battery Equalization Voltage | 48~61 | V | No | Number |  |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~52 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| equalizationActivatedImmediately | Equalization Activated Immediately | 0:Disable1:Enable |  | No | Number | Equalization Activated Immediately |
+| equalizationInterval | Equalization Interval | 1~90 | day | No | Number |  |
+| batteryEqualizedTimeout | Battery Equalized Timeout | 5~900 | min | No | Number |  |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 1:Reset/Restart |  | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~120 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~120 | A | No | Number |  |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+| remoteOnOffEnable | Remote Control | 0:Restore Output1:Switch to Standby, Stop Output2:Stop Output, Allow AC and PV Charging. |  | No | Number |  |
 
-**Interface Status**
+**IVEM8048**
 
-> Completed
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~54 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| clearEventLog | Clear Event Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 1:Reset/Restart |  | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~150 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~150 | A | No | Number |  |
+| intelligentLoadTimingOutputEndTime | Intelligent Load Timing Output End Time | 0~23 |  | No | Number |  |
+| intelligentLoadMinimumOutputSOCThreshold | Intelligent Load Minimum Output SOC Threshold | 0~95 | % | No | Number | Intelligent Load Minimum Output SOC Threshold |
+| intelligentLoadMinimumOutputVoltageThreshold | Intelligent Load Minimum Output Voltage Threshold | 42~54 | V | No | Number |  |
+| intelligentLoadDuration | Intelligent Load Duration | 0~990 | Min | No | Number | Intelligent Load Duration |
+| intelligentLoadTimingOutputStartTime | Intelligent Load Timing Output Start Time | 0~23 |  | No | Number | Intelligent Load Timing Output Start Time |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+| remoteOnOffEnable | Remote Control | 0:Restore Output1:Switch to Standby, Stop Output2:Stop Output, Allow AC and PV Charging. |  | No | Number |  |
 
-**Interface URL**
+**IVEM6048 Ⅱ**
 
-> /openApi/ecoStrategyTemplate/save
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryEqualization | Battery Equalization | 0:Disable1:Enable |  | No | Number | Battery Equalization |
+| batteryEqualizedTime | Battery Equalized Time | 5~900 | min | No | Number |  |
+| equalizationV | Battery Equalization Voltage | 48~61 | V | No | Number |  |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~52 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| equalizationActivatedImmediately | Equalization Activated Immediately | 0:Disable1:Enable |  | No | Number | Equalization Activated Immediately |
+| equalizationInterval | Equalization Interval | 1~90 | day | No | Number |  |
+| batteryEqualizedTimeout | Battery Equalized Timeout | 5~900 | min | No | Number |  |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 1:Reset/Restart |  | No | Number |  |
+| generatorChargingEnable | Generator Charging Enable | 0:Disable1:Enable |  | No | Number |  |
+| maximumPowerOfGenerator | Maximum Power of Generator | 0~50 | kW | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~100 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~120 | A | No | Number |  |
+| intelligentLoadTimingOutputEndTime | Intelligent Load Timing Output End Time | 0~23 |  | No | Number |  |
+| intelligentLoadMinimumOutputSOCThreshold | Intelligent Load Minimum Output SOC Threshold | 0~95 | % | No | Number | Intelligent Load Minimum Output SOC Threshold |
+| intelligentLoadMinimumOutputVoltageThreshold | Intelligent Load Minimum Output Voltage Threshold | 42~54 | V | No | Number |  |
+| intelligentLoadDuration | Intelligent Load Duration | 0~990 | Min | No | Number | Intelligent Load Duration |
+| intelligentLoadTimingOutputStartTime | Intelligent Load Timing Output Start Time | 0~23 |  | No | Number | Intelligent Load Timing Output Start Time |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| intelligentLoadStartupPower | Intelligent Load Startup Power | 0~7 | kW | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+| powerDisplayTypeSetting | null | 0:null1:null |  | No | Number |  |
+| remoteOnOffEnable | Remote Control | 0:Restore Output1:Switch to Standby, Stop Output2:Stop Output, Allow AC and PV Charging. |  | No | Number |  |
+| smartPort | Smart Port | 0:Generator1:Intelligent Load |  | No | Number | Smart Port |
 
-**Request Method**
+**IVEM8048 Ⅱ**
 
-> POST
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~54 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| clearEventLog | Clear Event Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 1:Reset/Restart |  | No | Number |  |
+| generatorChargingEnable | Generator Charging Enable | 0:Disable1:Enable |  | No | Number |  |
+| maximumPowerOfGenerator | Maximum Power of Generator | 0~50 | kW | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~150 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~150 | A | No | Number |  |
+| intelligentLoadTimingOutputEndTime | Intelligent Load Timing Output End Time | 0~23 |  | No | Number |  |
+| intelligentLoadMinimumOutputSOCThreshold | Intelligent Load Minimum Output SOC Threshold | 0~95 | % | No | Number | Intelligent Load Minimum Output SOC Threshold |
+| intelligentLoadMinimumOutputVoltageThreshold | Intelligent Load Minimum Output Voltage Threshold | 42~54 | V | No | Number |  |
+| intelligentLoadDuration | Intelligent Load Duration | 0~990 | Min | No | Number | Intelligent Load Duration |
+| intelligentLoadTimingOutputStartTime | Intelligent Load Timing Output Start Time | 0~23 |  | No | Number | Intelligent Load Timing Output Start Time |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| intelligentLoadStartupPower | Intelligent Load Startup Power | 0~7 | kW | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+| powerDisplayTypeSetting | null | 0:null1:null |  | No | Number |  |
+| remoteOnOffEnable | Remote Control | 0:Restore Output1:Switch to Standby, Stop Output2:Stop Output, Allow AC and PV Charging. |  | No | Number |  |
+| smartPort | Smart Port | 0:Generator1:Intelligent Load |  | No | Number | Smart Port |
 
-**Content-Type**
+**IVEM3048-LV**
 
-> json
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~52 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| clearEventLog | Clear Event Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~60 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~60 | A | No | Number |  |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 100:100110:110120:120 | V | No | Number |  |
 
-**Request Header Parameters**
+**IVEM5048-LV**
 
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/json | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~52 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| clearEventLog | Clear Event Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~100 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~100 | A | No | Number |  |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 100:100110:110120:120 | V | No | Number |  |
 
-**Request Body Parameters**
+**IVEM5048-SALV**
 
-```javascript
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| afciModule | null |  |  | No | Number |  |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~52 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| maxDischargeCurrentBattery | null | 10~300 | A | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearARCFault | null |  |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| clearEventLog | Clear Event Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~100 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~100 | A | No | Number |  |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| outputNPERelayClosure | null |  |  | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 100:100110:110120:120 | V | No | Number |  |
+| rsdModule | null |  |  | No | Number |  |
+
+**IVBM8048**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~54 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| clearEventLog | Clear Event Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Fault Clear | 1:Reset/Restart |  | No | Number |  |
+| generatorChargingEnable | Generator Charging Enable | 0:Disable1:Enable |  | No | Number |  |
+| maximumPowerOfGenerator | Maximum Power of Generator | 0~50 | kW | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~150 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~150 | A | No | Number |  |
+| intelligentLoadTimingOutputEndTime | Intelligent Load Timing Output End Time | 0~23 |  | No | Number |  |
+| intelligentLoadMinimumOutputSOCThreshold | Intelligent Load Minimum Output SOC Threshold | 0~95 | % | No | Number | Intelligent Load Minimum Output SOC Threshold |
+| intelligentLoadMinimumOutputVoltageThreshold | Intelligent Load Minimum Output Voltage Threshold | 42~54 | V | No | Number |  |
+| intelligentLoadDuration | Intelligent Load Duration | 0~990 | Min | No | Number | Intelligent Load Duration |
+| intelligentLoadTimingOutputStartTime | Intelligent Load Timing Output Start Time | 0~23 |  | No | Number | Intelligent Load Timing Output Start Time |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| intelligentLoadStartupPower | Intelligent Load Startup Power | 0~7 | kW | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+| remoteOnOffEnable | Remote Control | 0:Restore Output1:Switch to Standby, Stop Output2:Stop Output, Allow AC and PV Charging. |  | No | Number |  |
+| smartPort | AC Priority | 0:Generator1:Utility Power |  | No | Number | AC Priority |
+
+**IVBM10048**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batHighSOCtoDischarge | Bat High SOC to Discharge | 10~100 | % | No | Number | Bat High SOC to Discharge |
+| lowSOCBatToChargeConversion | Low SOC Bat to Charge Conversion | 5~95 | % | No | Number | Low SOC Bat to Charge Conversion |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~54 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| dischargeCutOffSOC | Discharge Cut-Off SOC | 0~90 | % | No | Number | Discharge Cut-Off SOC |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| clearEventLog | Clear Event Records | 1:Clear |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| energyGenerationStorage | Energy Generation Storage | 0:Disable1:Enable |  | No | Number | Energy Generation Storage |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Fault Clear | 1:Reset/Restart |  | No | Number |  |
+| generatorChargingEnable | Generator Charging Enable | 0:Disable1:Enable |  | No | Number |  |
+| maximumPowerOfGenerator | Maximum Power of Generator | 0~60 | kW | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~200 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~200 | A | No | Number |  |
+| intelligentLoadTimingOutputEndTime | Intelligent Load Timing Output End Time | 0~23 |  | No | Number |  |
+| intelligentLoadMinimumOutputSOCThreshold | Intelligent Load Minimum Output SOC Threshold | 0~95 | % | No | Number | Intelligent Load Minimum Output SOC Threshold |
+| intelligentLoadMinimumOutputVoltageThreshold | Intelligent Load Minimum Output Voltage Threshold | 42~54 | V | No | Number |  |
+| intelligentLoadDuration | Intelligent Load Duration | 0~990 | Min | No | Number | Intelligent Load Duration |
+| intelligentLoadTimingOutputStartTime | Intelligent Load Timing Output Start Time | 0~23 |  | No | Number | Intelligent Load Timing Output Start Time |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number |  |
+| intelligentLoadStartupPower | Intelligent Load Startup Power | 0~7 | kW | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Parallel2:P13:P24:P3 |  | No | Number | Output Mode |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+| remoteOnOffEnable | Remote Control | 0:Restore Output1:Switch to Standby, Stop Output2:Stop Output, Allow AC and PV Charging. |  | No | Number |  |
+| smartPort | AC Priority | 0:Generator1:Utility Power |  | No | Number | AC Priority |
+
+**IVPM**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number | Bat Mode |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~52 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| chargingPriority | Charging Priority | 0:Utility First(USB)1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 0~80 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~200 | A | No | Number | Max Charged Current |
+| maxSolarChargeCurrent | Max.Solar Charge Current | 0~120 | A | No | Number |  |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number | Frequency |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Single Phase Parallel2:Three Phase Parallel R3:Three Phase Parallel S4:Three Phase Parallel T5:Two Phase Parallel A6:Two Phase Parallel B |  | No | Number |  |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+
+**IVPM II**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| acLimitEnable |  | 0:Disable1:Enable |  | No | Number |  |
+| maxAcLimit |  | 0~65 | A | No | Number |  |
+| acOutputRatedFrequency | Grid Frequence | 0:50Hz1:60Hz |  | No | Number |  |
+| acOutputRatedVoltage | Grid Voltage | 220:220V230:230V240:240V |  | No | Number |  |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryLowVoltageAlarmVoltage | Low Alarm Point | 44~54 | V | No | Number |  |
+| batteryRestartOutputSoc | Restart Point | 30~100 | % | No | Number |  |
+| batteryEqualization | Battery Equalization | 0:Disable1:Enable |  | No | Number | Battery Equalization |
+| batteryEqualizedTime | Battery Equalized Time | 5~900 | min | No | Number |  |
+| equalizationV | Battery Equalization Voltage | 48~60 | V | No | Number |  |
+| batteryMode | Bat Mode | 0:Lithium1:User Defined2:No Battery |  | No | Number |  |
+| enableBatteryTemperatureCompensation | Enable Battery Temperature Compensation | 0:Disable1:Enable |  | No | Number |  |
+| batCutOffVoltage | Shut Down | 40~52 | V | No | Number |  |
+| batChargedVoltage | Battery Charged Voltage | 48~57 | V | No | Number |  |
+| prohibitFloatChargingEnable |  | 0:Disable1:Enable |  | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| batteryLowVoltageAlarmSoc | Low Alarm SOC Point | 20~50 | % | No | Number |  |
+| batteryShutdownSoc | Shutdown SOC Point | 0~40 | % | No | Number |  |
+| batteryMaxChargedCurrent | Max A Charge | 0~350 | A | No | Number | Max A Charge |
+| batteryMaxDischargeCurrent | Max A Discharge | 0~350 | A | No | Number |  |
+| bmsCommunicationFailureShutdownEnable |  | 0:Disable1:Enable |  | No | Number |  |
+| bmsCommunicationProtocolSelection |  | 0~20 |  | No | Number |  |
+| batteryRestartAcOutput | Restart | 46~56 | V | No | Number |  |
+| batteryCapacity | Bat Capacity | 1~9999 | AH | No | Number |  |
+| equalizationInterval | Equalization Interval | 0~90 | day | No | Number |  |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| regularDustRemoval |  | 0:Disable1:Enable |  | No | Number |  |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 0:Disable1:Enable |  | No | Number |  |
+| fanMode | Fan Mode | 0:Performance Mode1:Silent Mode |  | No | Number |  |
+| genAutoStartChargeVoltage | GEN Auto Start Charge Voltage | 41~55 | V | No | Number |  |
+| genAutoExitChargeVoltage | GEN Exit Charge Voltage | 48~57 | V | No | Number |  |
+| gePortChargingNodeSignal |  | 0:Disable1:Enable |  | No | Number |  |
+| genChargeCurrent |  | 0:Disable1:Enable |  | No | Number |  |
+| genConnectGridEnable | Generator Connect to Grid Port | 0:Disable1:Enable |  | No | Number |  |
+| geEnableForcedCharging |  | 0:Disable1:Enable |  | No | Number |  |
+| geMaxPowerInput |  | 1500~60000 | W | No | Number |  |
+| geInputEnable |  | 0:Disable1:Enable |  | No | Number |  |
+| smartPortModeEnable | Mode | 0:Generator Input1:Smart Load Output2:Micro Inv Input |  | No | Number | Mode |
+| gridAutoStartChargeVoltage | Grid Auto Start Charge Voltage | 41~55 | V | No | Number |  |
+| gridAutoExitChargeVoltage | Grid Exit Charge Voltage | 48~57 | V | No | Number |  |
+| mainsPortChargingEnableSignal |  | 0:Disable1:Enable |  | No | Number |  |
+| gridChargeCurrent |  | 0:Disable1:Enable |  | No | Number |  |
+| maxChargingCurrent |  | 0~220 | A | No | Number |  |
+| highVoltageProtectionVoltage |  | 245~270 | V | No | Number |  |
+| gridPeakShavingPower | Grid Peak Shaving Power | 0~15000 | W | No | Number |  |
+| lowVoltageProtectionVoltage |  | 90~195 | V | No | Number |  |
+| maxGridChargedCurrent | Max Line Charged Current | 0~220 | A | No | Number |  |
+| mpptMultimodalScanningEnabled |  | 0:Disable1:Enable |  | No | Number |  |
+| genAutoStartChargeSoc | GEN  Auto Start Charge | 10~90 | % | No | Number |  |
+| genAutoExitChargeSoc | GEN Exit Charge | 50~100 | % | No | Number |  |
+| gridAutoStartChargeSoc | Grid Auto Start Charge | 10~90 | % | No | Number |  |
+| gridAutoExitChargeSoc | Grid Exit Charge | 50~100 | % | No | Number |  |
+| backupPowerSupplyDelay | Backup Power Supply Delay | 0~30000 | ms | No | Number |  |
+| abnormalActivationSmartLoadEnable |  | 0:Disable1:Enable |  | No | Number |  |
+| normalActivationSmartLoadEnable |  | 0:Disable1:Enable |  | No | Number |  |
+| outputPriority | Output Priority | 0:Utility First1:Solar First2:SolarBatUtility |  | No | Number | Output Priority |
+| outputMode | Output Mode | 0:Single1:Single Phase Parallel2:Three Phase Parallel A3:Three Phase Parallel B4:Three Phase Parallel C |  | No | Number |  |
+| energySavingMode | Energy Saving mode | 0:Disable1:Enable |  | No | Number |  |
+| remoteOnOffEnable | Remote ON/OFF | 0:OFF1:ON |  | No | Number | Remote ON/OFF |
+| smartLoadCloseBatteryVoltage | Smart Load ON Bat Voltage | 48~60 | V | No | Number |  |
+| smartLoadCloseBatterySoc | Smart Load ON Bat SOC | 5~100 | % | No | Number |  |
+| smartLoadOpenBatteryVoltage | Smart Load OFF Bat Voltage | 41~59 | V | No | Number |  |
+| intelligentLoadStartupPower | Intelligent Load Startup Power | 0~10000 | W | No | Number |  |
+| smartLoadOpenBatterySoc | Smart Load OFF Bat SOC | 0~95 | % | No | Number |  |
+
+**IVCM**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| batCutOffVoltage | Bat cut-off voltage | 10~13 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 12~15 | V | No | Number |  |
+| batFloatVoltage | Bat float voltage | 12~15 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| chargingPriority | Charging Priority | 1:Solar Frist2:SolarAndUtilityFrist3:SolarOnly |  | No | Number | Charging Priority |
+| maxGridChargedCurrent | Max Grid Charged Current | 10~100 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~100 | A | No | Number | Max Charged Current |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:cFreq50hzConst1:cFreq50hzAuto2:cFreq60hzConst3:cFreq60hzAuto |  | No | Number | Frequency |
+| outputPriority | Output Priority | 0:Utility First1:Solar First2:Battery Frist |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+| turboMode | Turbo Mode | 0:Disable1:Enable |  | No | Number |  |
+
+**IVCM-II**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| acOutputRatedFrequency | Grid Frequence | 0:50Hz1:60Hz | HZ | No | Number |  |
+| acOutputRatedVoltage | Grid Voltage | 220:220V230:230V240:240V |  | No | Number |  |
+| mainsInputMode | Grid Input Range | 0:1: |  | No | Number |  |
+| batteryRestartOutputVoltage | Restart Point | 20~27 | V | No | Number |  |
+| batteryLowVoltageAlarmVoltage | Low Alarm Point | 20~27 | V | No | Number |  |
+| batteryShutdownVoltage | Shutdown Point | 20~27 | V | No | Number |  |
+| batteryRestartOutputSoc | Restart Point | 0~100 | % | No | Number |  |
+| batteryMode | Bat Mode | 0:Lithium1:Use Batt V2:No Bat |  | No | Number |  |
+| batteryModel | Battery Model | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number |  |
+| batChargedVoltage | Constant V Point | 24~30 | V | No | Number |  |
+| batFloatVoltage | null | 24~30 | V | No | Number |  |
+| batteryLowVoltageAlarmSoc | Low Alarm SOC Point | 0~100 | % | No | Number |  |
+| batteryShutdownSoc | Shutdown SOC Point | 0~100 | % | No | Number |  |
+| batteryMaxChargedCurrent | Max A Charge | 0~150 | A | No | Number |  |
+| bmsCommunicationFailureEnabled | BMS Error On | 0:Disable1:Enable |  | No | Number | BMS Error On |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| dspParallelEnable | Parallel | 0:Disable1:Enable |  | No | Number | Parallel |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 0:Disable1:Enable |  | No | Number |  |
+| fanMode | Fan Mode | 1:Performance Mode2:Silent Mode |  | No | Number |  |
+| gridAutoStartChargeVoltage | Grid Auto Start Charge Voltage | 21~27 | V | No | Number |  |
+| gridAutoExitChargeVoltage | Grid Exit Charge Voltage | 24~30 | V | No | Number |  |
+| gridChargeCurrent | Grid Charge Current | 0~120 | A | No | Number |  |
+| gridPeakShavingEnable | Grid Peak Shaving Enable | 0:Disable1:Enable |  | No | Number |  |
+| gridPeakShavingPower | Grid Peak Shaving Power | 0~3200 | W | No | Number |  |
+| masterSlaverSetting | Master&Slaver | 0:Master1:Slaver |  | No | Number |  |
+| gridAutoStartChargeSoc | Grid Auto Start Charge | 5~100 | % | No | Number |  |
+| gridAutoExitChargeSoc | Grid Exit Charge | 5~100 | % | No | Number |  |
+| enableOverloadBypass | Enable Overload Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| outputPriority | Output Priority | 0:Utility Frist--USB1:Solar Frist--SUB)2:SolarBatUtility--SBU |  | No | Number |  |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | System Output Mode | 0:Single1:Single Phase Parallel2:Three Phase Parallel R3:Three Phase Parallel S4:Three Phase Parallel T5:Two Phase Parallel A6:Two Phase Parallel B |  | No | Number |  |
+| machineId | CAN ID | 1~12 |  | No | Number |  |
+
+**IVAM**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| acOutputRatedFrequency | Inv Output Frequency | 0:50Hz1:60Hz |  | No | Number |  |
+| acOutputRatedVoltage | Inv Output Voltage | 0:230V1:220V2:240V |  | No | Number |  |
+| atsEnable | ATS Enable | 0:Disable1:Enable |  | No | Number |  |
+| batteryRestartOutputVoltage | Restart | 41~59 | V | No | Number |  |
+| batteryLowVoltageAlarmVoltage | Low Batt | 41~58 | V | No | Number |  |
+| batteryShutdownVoltage | Shut Down | 41~57 | V | No | Number |  |
+| batteryRestartOutputSoc | Restart | 35~100 | % | No | Number |  |
+| equalizationDays | Equalization Days | 0~90 | Days | No | Number |  |
+| equalizationHours | Equalization Hours | 0~10 | Hours | No | Number |  |
+| equalizationV | Equalization | 41~60 | V | No | Number |  |
+| batteryMode | Battery Mode | 0:Lithium1:Batt V2:No Bat |  | No | Number |  |
+| batteryChargedVoltage | Absorption | 41~60 | V | No | Number |  |
+| temperatureCoefficientOfBattery | TEMPCO(mV/C/Cell) | 0~20 |  | No | Number |  |
+| batteryFloatingChargedVoltage | Float | 41~60 | V | No | Number |  |
+| battResistance | Resistance(mOhms) | 1~200 | mOhms | No | Number |  |
+| lcdBacklightEnable | Auto Dim | 0:Disable1:Enable |  | No | Number |  |
+| backUpDelay | BackUp Delay | 0~30000 | ms | No | Number |  |
+| batteryLowVoltageAlarmSoc | Low Batt | 20~99 | % | No | Number |  |
+| batteryShutdownSoc | Shut Down | 0~98 | % | No | Number |  |
+| batteryMaxChargedCurrent | Max Charge | 0~135 | A | No | Number | Max Charge |
+| batteryMaxDischargeCurrent | Activate Setting | 0:Disable1:Enable |  | No | Number |  |
+| bmsCommunicationFailureEnabled | BMS_Err_Stop | 0:Disable1:Enable |  | No | Number | BMS_Err_Stop |
+| lithiumProtocol | Lithium Mode | 0:FLS2:Pylon3:Dyness |  | No | Number |  |
+| batteryCapacity | Capacity | 0~9999 | AH | No | Number |  |
+| buzzerEnable | Beep | 0:Disable1:Enable |  | No | Number |  |
+| clearEnergyStorageLog | Clear Energy Storage Records | 1:Clear |  | No | Number |  |
+| ctRatio | CT Ratio | 0~10000 |  | No | Number | CT Ratio |
+| dspParallelEnable | Parallel | 0:Disable1:Enable |  | No | Number | Parallel |
+| parallelPhase | Parallel Phase | 0:L11:L22:L3 |  | No | Number |  |
+| ecoRule1.genChangingEnable | GenChg | 0:Disable1:Enable |  | No | Number |  |
+| ecoRule1.gridChangingEnable | GridChg | 0:Disable1:Enable |  | No | Number |  |
+| ecoRule1.power | Power | 0~6000 | W | No | Number |  |
+| ecoRule1.soc | Batt | 0~100 | % | No | Number |  |
+| ecoRule1.stopTime | Time2 | 0~23 |  | No | Number |  |
+| ecoRule1.startTime | Time1 | 0~23 |  | No | Number |  |
+| ecoRule1.voltage | Batt | 40~60 | V | No | Number |  |
+| ecoRule2.genChangingEnable | GenChg | 0:Disable1:Enable |  | No | Number |  |
+| ecoRule2.gridChangingEnable | GridChg | 0:Disable1:Enable |  | No | Number |  |
+| ecoRule2.power | Power | 0~6000 | W | No | Number |  |
+| ecoRule2.soc | Batt | 0~100 | % | No | Number |  |
+| ecoRule2.stopTime | Time2 | 0~23 |  | No | Number |  |
+| ecoRule2.startTime | Time1 | 0~23 |  | No | Number |  |
+| ecoRule2.voltage | Batt | 40~60 | V | No | Number |  |
+| ecoRule3.genChangingEnable | GenChg | 0:Disable1:Enable |  | No | Number |  |
+| ecoRule3.gridChangingEnable | GridChg | 0:Disable1:Enable |  | No | Number |  |
+| ecoRule3.power | Power | 0~6000 | W | No | Number |  |
+| ecoRule3.soc | Batt | 0~100 | % | No | Number |  |
+| ecoRule3.stopTime | Time2 | 0~23 |  | No | Number |  |
+| ecoRule3.startTime | Time1 | 0~23 |  | No | Number |  |
+| ecoRule3.voltage | Batt | 40~60 | V | No | Number |  |
+| ecoRule4.genChangingEnable | GenChg | 0:Disable1:Enable |  | No | Number |  |
+| ecoRule4.gridChangingEnable | GridChg | 0:Disable1:Enable |  | No | Number |  |
+| ecoRule4.power | Power | 0~6000 | W | No | Number |  |
+| ecoRule4.soc | Batt | 0~100 | % | No | Number |  |
+| ecoRule4.stopTime | Time2 | 0~23 |  | No | Number |  |
+| ecoRule4.startTime | Time1 | 0~23 |  | No | Number |  |
+| ecoRule4.voltage | Batt | 40~60 | V | No | Number |  |
+| ecoRule5.genChangingEnable | GenChg | 0:Disable1:Enable |  | No | Number |  |
+| ecoRule5.gridChangingEnable | GridChg | 0:Disable1:Enable |  | No | Number |  |
+| ecoRule5.power | Power | 0~6000 | W | No | Number |  |
+| ecoRule5.soc | Batt | 0~100 | % | No | Number |  |
+| ecoRule5.stopTime | Time2 | 0~23 |  | No | Number |  |
+| ecoRule5.startTime | Time1 | 0~23 |  | No | Number |  |
+| ecoRule5.voltage | Batt | 40~60 | V | No | Number |  |
+| ecoRule6.genChangingEnable | GenChg | 0:Disable1:Enable |  | No | Number |  |
+| ecoRule6.gridChangingEnable | GridChg | 0:Disable1:Enable |  | No | Number |  |
+| ecoRule6.power | Power | 0~8000 | W | No | Number |  |
+| ecoRule6.soc | Batt | 0~100 | % | No | Number |  |
+| ecoRule6.stopTime | Time2 | 0~23 |  | No | Number |  |
+| ecoRule6.startTime | Time1 | 0~23 |  | No | Number |  |
+| ecoRule6.voltage | Batt | 40~60 | V | No | Number |  |
+| touEffectiveWeek | Week Of Use | 1:Sunday2:Monday4:Tuesday8:Wednesday16:Thursday32:Friday64:Saturday-1:Every Day |  | No | Number |  |
+| timeOfUseEnable | Time Of Use | 0:Disable1:Enable |  | No | Number | Time Of Use |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| faultClearanceAndRestart | Clear Current Fault | 0:Disable1:Enable |  | No | Number |  |
+| gridOverVoltageVoltage2 | Grid Upper Limit | 220~264 | V | No | Number |  |
+| gridUnderVoltageVoltage2 | Grid Lower Limit | 90~200 | V | No | Number |  |
+| genAutoStartChargeVoltage | Gen Start Charge | 41~60 | V | No | Number |  |
+| genAutoExitChargeVoltage | Gen End Charge | 41~60 | V | No | Number |  |
+| genChargeCurrent | Gen Charge Current | 0~135 | A | No | Number |  |
+| gridChargeEnable | Gen Charge | 0:Disable1:Enable |  | No | Number | Gen Charge |
+| genConnectGridEnable | Gen Connect to Grid | 0:Disable1:Enable |  | No | Number |  |
+| genMaxRunTime | GEN Max Run Time | 0~24 | hours | No | Number |  |
+| genForceRunningEnable | Gen Force | 0:Disable1:Enable |  | No | Number |  |
+| genRatePower | Gen Rated Power | 500~30000 | W | No | Number | Gen Rated Power |
+| smartPortModeEnable | Port Type | 0:Generator Input1:Smart Load Output |  | No | Number | Port Type |
+| genStartSignalEnable | Gen Signal | 0:Disable1:Enable |  | No | Number |  |
+| gridAutoStartChargeVoltage | Grid Start Charge | 41~60 | V | No | Number |  |
+| gridAutoExitChargeVoltage | Grid End Charge | 41~60 | V | No | Number |  |
+| gridChargeCurrent | Grid Charge Current | 0~135 | A | No | Number |  |
+| genChargeEnable | Grid Charge | 0:Disable1:Enable |  | No | Number | Grid Charge |
+| peakInputCurrentPowerGrid | Input Current Limit | 100~500 | A | No | Number |  |
+| inputPowerLimit | Input Power Limit | 100~32000 | W | No | Number |  |
+| exportPowerLimit | Export Power Limit | 500~12000 | W | No | Number |  |
+| gridPeakShavingEnable | Grid Peak Shaving | 0:Disable1:Enable |  | No | Number | Grid Peak Shaving |
+| gridPeakShavingPower | Grid Peak Shaving Power | 1000~65000 | W | No | Number |  |
+| gridStartSignal | Grid Signal | 0:Disable1:Enable |  | No | Number |  |
+| invOffGrid | SBU | 0:Disable1:Enable |  | No | Number |  |
+| lowPowerMode | Low Power Mode | 0:Disable1:Enable |  | No | Number |  |
+| maxPvInputPower | Max Solar Power | 500~12000 | W | No | Number |  |
+| masterSlaverSetting | Master/Slave | 0:Master1:Slave |  | No | Number |  |
+| mpptMultiPoint | MPPT Multi Point | 0:Disable1:Enable |  | No | Number | MPPT Multi Point |
+| setMeterPhase | Set Meter Phase | 0:None1:A Phase1:B Phase3:A Phase/B Phase4:C Phase5:A Phase/C Phase6:B Phase/C Phase7:A Phase/B Phase/C Phase |  | No | Number |  |
+| meterSelection | Meter Select | 0:No Meter1:ACREL_1P2:ACREL_3P3:EASTRON_1P4:EASTRON_3P |  | No | Number |  |
+| genAutoStartChargeSoc | Gen Start Charge | 10~90 | % | No | Number |  |
+| genAutoExitChargeSoc | Gen End Charge | 10~100 | % | No | Number |  |
+| gridAutoStartChargeSoc | Grid Start Charge | 10~90 | % | No | Number |  |
+| gridAutoExitChargeSoc | Grid End Charge | 10~100 | % | No | Number |  |
+| operatedMode | Work Mode Setting | 1:Zero Export To Load2:Zero Export To CT |  | No | Number | Work Mode Setting |
+| remoteOnOffEnable | Remote Control | 0:Power ON1:Power OFF |  | No | Number |  |
+| applicationMode | Application Mode | 0:Worry-free Backup Power1:Energy-saving Backup Power2:Energy-saying mode-Insufficient sunlight3:Energy-Saving Mode -Sufficient Sunlight4:SBU |  | No | Number |  |
+| lowNoiseMode | Low Noise Mode | 0:Disable1:Enable |  | No | Number |  |
+| smartLoadCloseBatteryVoltage | Start Discharge | 41~60 | V | No | Number |  |
+| smartLoadNormalCloseEnable | On Grid Always On | 0:Disable1:Enable |  | No | Number | On Grid Always On |
+| smartLoadCloseBatterySoc | Start Discharge | 0~100 | % | No | Number |  |
+| smartloadOutputPower | Power | 0~5500 | W | No | Number |  |
+| gridImmediatelyOff | Off Grid Immediately Off | 0:Disable1:Enable |  | No | Number |  |
+| smartLoadOpenBatteryVoltage | End Discharge | 41~53 | V | No | Number |  |
+| smartLoadOpenBatterySoc | End Discharge | 0~100 | % | No | Number |  |
+| machineId | Parallel ID | 1~16 |  | No | Number |  |
+| gridStandardCode | Grid Mode | 1000:UPS1001:APL |  | No | Number | Grid Mode |
+| energyPriority | Output Priority | 0:Batt First1:Load First |  | No | Number | Output Priority |
+| exmeterForCT | ExMeter For CT | 0:Disable1:Enable |  | No | Number |  |
+| zeroExportHysteresisPower | Zero-Export Power | 0~500 | W | No | Number | Zero-Export Power |
+
+**IVPS IVPA**
+
+| Key | Name | Range | unit | Required | Type | Description |
+| --- | ---- | ----- | ---- | -------- | ---- | ----------- |
+| mainsInputMode | Mains Input Mode | 0:APL1:UPS |  | No | Number | Mains Input Mode |
+| batteryModel | Bat Mode | 0:AGM1:Flooded Battery2:User Defined3:Lithium Battery |  | No | Number | Bat Mode |
+| chargingLowBatVoltage | Charging at Low Bat Voltage | 44~54 | V | No | Number | Charging at Low Bat Voltage |
+| dischargingHighBatVoltage | Discharging at High Bat Voltage | 48~60 | V | No | Number | Discharging at High Bat Voltage |
+| batCutOffVoltage | Bat Cut-Off Voltage | 42~52 | V | No | Number |  |
+| batChargedVoltage | Bat Charged Voltage | 48~60 | V | No | Number |  |
+| batFloatVoltage | Bat Float Voltage | 48~60 | V | No | Number |  |
+| lcdBacklightEnable | LCD Backlight | 0:Disable1:Enable |  | No | Number |  |
+| buzzerEnable | Buzzer | 0:Disable1:Enable |  | No | Number |  |
+| chargingPriority | Charging Priority | 0:Utility First(USB)1:Solar First(CSO)2:Solar And Utility First(SNU)3:Solar Only(OSO) |  | No | Number | Charging Priority |
+| factoryReset | Factory Reset | 1:Reset |  | No | Number |  |
+| maxGridChargedCurrent | Max Grid Charged Current | 0~80 | A | No | Number |  |
+| maxChargedCurrent | Max Charged Current | 10~200 | A | No | Number | Max Charged Current |
+| maxSolarChargeCurrent | Max.Solar Charge Current | 0~120 | A | No | Number |  |
+| overloadToBypass | Overload To Bypass | 0:Disable1:Enable |  | No | Number |  |
+| overLoadProtectionResetEnable | Overload Restart | 0:Disable1:Enable |  | No | Number | Overload Restart |
+| frequency | Frequency | 0:501:60 |  | No | Number | Frequency |
+| outputPriority | Output Priority | 0:Utility First(USB)1:Solar First(SUB)2:Battery First(SBU) |  | No | Number | Output Priority |
+| overTempRestart | Over Temp Restart | 0:Disable1:Enable |  | No | Number |  |
+| outputMode | Output Mode | 0:Single1:Single Phase Parallel2:Three Phase Parallel R3:Three Phase Parallel S4:Three Phase Parallel T5:Two Phase Parallel A6:Two Phase Parallel B |  | No | Number |  |
+| outputVoltage | Output Voltage | 220:220230:230240:240 | V | No | Number |  |
+
+**Response return Example.**
+
+```json
 {
-	"strategy1": {
-		"backupReserve": "",
-		"daysOfEffectiveWeek": [
-			""
-		],
-		"power": 0,
-		"soc": 0,
-		"startDay": "",
-		"startTime": "",
-		"stopDay": "",
-		"stopTime": "",
-		"strategy": 0
-	},
-	"strategy2": {
-		"backupReserve": "",
-		"daysOfEffectiveWeek": [
-			""
-		],
-		"power": 0,
-		"soc": 0,
-		"startDay": "",
-		"startTime": "",
-		"stopDay": "",
-		"stopTime": "",
-		"strategy": 0
-	},
-	"strategy3": {
-		"backupReserve": "",
-		"daysOfEffectiveWeek": [
-			""
-		],
-		"power": 0,
-		"soc": 0,
-		"startDay": "",
-		"startTime": "",
-		"stopDay": "",
-		"stopTime": "",
-		"strategy": 0
-	},
-	"strategy4": {
-		"backupReserve": "",
-		"daysOfEffectiveWeek": [
-			""
-		],
-		"power": 0,
-		"soc": 0,
-		"startDay": "",
-		"startTime": "",
-		"stopDay": "",
-		"stopTime": "",
-		"strategy": 0
-	},
-	"templateName": ""
+    "code": 200,
+    "message": "Success",
+    "data": {
+        "lcdBacklightEnable": "0",
+        "faultClearanceAndRestart": "0",
+        "intelligentLoadMinimumOutputSOCThreshold": "80",
+        "overloadToBypass": "0",
+        "lowSOCBatToChargeConversion": "55",
+        "outputPriority": "2",
+        "factoryReset": "62911",
+        "outputMode": "0",
+        "intelligentLoadMinimumOutputVoltageThreshold": "42",
+        "deviceSn": "020308004824460006",
+        "frequency": "0",
+        "intelligentLoadTimingOutputEndTime": "4372",
+        "batChargedVoltage": "57.6",
+        "dischargingHighBatVoltage": "56",
+        "batCutOffVoltage": "48",
+        "buzzerEnable": "0",
+        "chargingPriority": "1",
+        "maxGridChargedCurrent": "66",
+        "overTempRestart": "0",
+        "intelligentLoadDuration": "66",
+        "batHighSOCtoDischarge": "65",
+        "ecoRule4": {},
+        "clearEventLog": null,
+        "ecoRule3": {},
+        "outputVoltage": "230",
+        "ecoRule2": {},
+        "batteryModel": "3",
+        "remoteOnOffEnable": "0",
+        "ecoRule1": {},
+        "overLoadProtectionResetEnable": "0",
+        "ecoRule8": {},
+        "ecoRule7": {},
+        "ecoRule6": {},
+        "maxChargedCurrent": "66",
+        "chargingLowBatVoltage": "52",
+        "ecoRule5": {},
+        "intelligentLoadTimingOutputStartTime": "0",
+        "clearEnergyStorageLog": "0",
+        "ecoRule9": {},
+        "mainsInputMode": "0",
+        "ecoRule10": {},
+        "energyGenerationStorage": "1",
+        "batFloatVoltage": "57.6",
+        "dischargeCutOffSOC": "55"
+    }
 }
 ```
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| strategy1 | - | object | Yes | strategy1 |
-| strategy1.backupReserve | - | string | No | backupReserve |
-| strategy1.daysOfEffectiveWeek | - | array | No | Days Of Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
-| strategy1.power | 0 | number | No | Battery charging or discharging power,Unit：W，The range of values is 0~100% inverter rated power |
-| strategy1.soc | 0 | number | No | Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| strategy1.startDay | - | string | No | Starting date, Format: mm:dd |
-| strategy1.startTime | - | string | No | Starting time, Format: HH:ss |
-| strategy1.stopDay | - | string | No | Stop date, Format: mm:dd |
-| strategy1.stopTime | - | string | No | Stop time, Format: HH:ss |
-| strategy1.strategy | 0 | number | Yes | strategy : 0=Disable，1=Charge,2=Discharge |
-| strategy2 | - | object | No | strategy2 |
-| strategy2.backupReserve | - | string | No | backupReserve |
-| strategy2.daysOfEffectiveWeek | - | array | No | Days Of Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
-| strategy2.power | 0 | number | No | Battery charging or discharging power,Unit：W，The range of values is 0~100% inverter rated power |
-| strategy2.soc | 0 | number | No | Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| strategy2.startDay | - | string | No | Starting date, Format: mm:dd |
-| strategy2.startTime | - | string | No | Starting time, Format: HH:ss |
-| strategy2.stopDay | - | string | No | Stop date, Format: mm:dd |
-| strategy2.stopTime | - | string | No | Stop time, Format: HH:ss |
-| strategy2.strategy | 0 | number | Yes | strategy : 0=Disable，1=Charge,2=Discharge |
-| strategy3 | - | object | No | strategy3 |
-| strategy3.backupReserve | - | string | No | backupReserve |
-| strategy3.daysOfEffectiveWeek | - | array | No | Days Of Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
-| strategy3.power | 0 | number | No | Battery charging or discharging power,Unit：W，The range of values is 0~100% inverter rated power |
-| strategy3.soc | 0 | number | No | Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| strategy3.startDay | - | string | No | Starting date, Format: mm:dd |
-| strategy3.startTime | - | string | No | Starting time, Format: HH:ss |
-| strategy3.stopDay | - | string | No | Stop date, Format: mm:dd |
-| strategy3.stopTime | - | string | No | Stop time, Format: HH:ss |
-| strategy3.strategy | 0 | number | Yes | strategy : 0=Disable，1=Charge,2=Discharge |
-| strategy4 | - | object | No | strategy4 |
-| strategy4.backupReserve | - | string | No | backup Reserve |
-| strategy4.daysOfEffectiveWeek | - | array | No | Days Of Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
-| strategy4.power | 0 | number | No | Battery charging or discharging power,Unit：W，The range of values is 0~100% inverter rated power |
-| strategy4.soc | 0 | number | No | Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| strategy4.startDay | - | string | No | Starting date, Format: mm:dd |
-| strategy4.startTime | - | string | No | Starting time, Format: HH:ss |
-| strategy4.stopDay | - | string | No | Stop date, Format: mm:dd |
-| strategy4.stopTime | - | string | No | Stop time, Format: HH:ss |
-| strategy4.strategy | 0 | number | Yes | strategy : 0=Disable，1=Charge,2=Discharge |
-| templateName | - | object | No | template Name |
-| strategy5 | - | object | No | strategy5 , refer to strategy1 |
-| strategy6 | - | object | No | strategy6 , refer to strategy1 |
-| strategy7 | - | object | No | strategy7 , refer to strategy1 |
-| strategy8 | - | object | No | strategy8 , refer to strategy1 |
-| strategy9 | - | object | No | strategy9 , refer to strategy1 |
-| strategy10 | - | object | No | strategy10 , refer to strategy1 |
-
-**Authentication Method**
-
-> Inherit from parent
-
-**Response Example**
-
-* OK(200)
-
-```javascript
-{
-  "code": 200,
-  "message": "Success",
-  "data": {
-    "templateName": "sdfsd",
-    "id": "9803372250529216"
-  }
-}
-```
-
-| Parameter Name | Example Value | Parameter Type | Description |
-| --- | --- | ---- | ---- |
-| code | - | integer | code |
-| message | - | string | message |
-| data | - | object | data |
-
-* token expired(200)
-
-```javascript
-{
-  "code": 998,
-  "message": "The token has expired, please log in again",
-  "data": {}
-}
-```
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/json | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Query**
-
-## Pagination query economic mode strategy template
-
-> Created by: Timesup
-
-> Updated by: Timesup
-
-> Created at: 2024-06-24 08:54:36
-
-> Updated at: 2024-07-22 09:50:14
-
-**The application server can call this interface to page query the economic mode strategy template through the Fsolar platform.**
-
-**Interface Status**
-
-> Completed
-
-**Interface URL**
-
-> /openApi/ecoStrategyTemplate/list
-
-**Request Method**
-
-> POST
-
-**Content-Type**
-
-> json
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/json | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Request Body Parameters**
-
-```javascript
-{
-	
-	"id": 0,
-	"pageNum": 1,
-	"pageSize": 10,
-	"templateName": ""
-}
-```
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| id | - | integer | No | id |
-| pageNum | 1 | integer | Yes | Page numbers, starting from 1 |
-| pageSize | 10 | integer | Yes | Number of entries per page, maximum of 300 |
-| templateName | - | string | No | Template Name |
-
-**Authentication Method**
-
-> Inherit from parent
-
-**Response Example**
-
-* OK(200)
-
-```javascript
-{
-	"data": {},
-	"total": 0,
-	"totalPage": 0,
-	"currentPage": 0,
-	"pageSize": 0,
-	"dataList": [
-		{
-			"createTime": "",
-			"id": 0,
-			"modifyTime": "",
-			"strategy1": {
-				"backupReserve": "",
-				"daysOfEffectiveWeek": [
-					""
-				],
-				"power": 0,
-				"soc": 0,
-				"startDay": "",
-				"startTime": "",
-				"stopDay": "",
-				"stopTime": "",
-				"strategy": 0
-			},
-			"strategy2": {
-				"backupReserve": "",
-				"daysOfEffectiveWeek": [
-					""
-				],
-				"power": 0,
-				"soc": 0,
-				"startDay": "",
-				"startTime": "",
-				"stopDay": "",
-				"stopTime": "",
-				"strategy": 0
-			},
-			"strategy3": {
-				"backupReserve": "",
-				"daysOfEffectiveWeek": [
-					""
-				],
-				"power": 0,
-				"soc": 0,
-				"startDay": "",
-				"startTime": "",
-				"stopDay": "",
-				"stopTime": "",
-				"strategy": 0
-			},
-			"strategy4": {
-				"backupReserve": "",
-				"daysOfEffectiveWeek": [
-					""
-				],
-				"power": 0,
-				"soc": 0,
-				"startDay": "",
-				"startTime": "",
-				"stopDay": "",
-				"stopTime": "",
-				"strategy": 0
-			},
-			
-			"templateName": ""
-		}
-	]
-}
-```
-
-| Parameter Name | Example Value | Parameter Type | Description |
-| --- | --- | ---- | ---- |
-| data | - | object | Additional data |
-| total | - | integer | Total number of records |
-| totalPage | - | integer | total Page |
-| currentPage | - | integer | current Page |
-| pageSize | - | integer | page Size |
-| dataList.createTime | - | string | Creation time |
-| dataList.id | - | integer | Template id |
-| dataList.modifyTime | - | string | Modification time |
-| dataList.strategy1.backupReserve | - | number | backupReserve |
-| dataList.strategy1.daysOfEffectiveWeek.0 | - | array | Days Of Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
-| dataList.strategy1.power | - | integer | Battery charging or discharging power,Unit：W，The range of values is 0~inverter rated power |
-| dataList.strategy1.soc | - | integer | Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| dataList.strategy1.startDay | - | string | Starting date, Format: mm:dd |
-| dataList.strategy1.startTime | - | string | Starting time, Format: HH:ss |
-| dataList.strategy1.stopDay | - | string | Stop date, Format: mm:dd |
-| dataList.strategy1.stopTime | - | string | Stop time, Format: HH:ss |
-| dataList.strategy1.strategy | - | integer | strategy : 0=Disable，1=Charge,2=Discharge |
-| dataList.strategy1 | - | object | - |
-| dataList.strategy2.backupReserve | - | number | backupReserve |
-| dataList.strategy2.daysOfEffectiveWeek.0 | - | array | Days Of Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
-| dataList.strategy2.power | - | integer | Battery charging or discharging power,Unit：W，The range of values is 0~inverter rated power |
-| dataList.strategy2.soc | - | integer | Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| dataList.strategy2.startDay | - | string | Starting date, Format: mm:dd |
-| dataList.strategy2.startTime | - | string | Starting time, Format: HH:ss |
-| dataList.strategy2.stopDay | - | string | Stop date, Format: mm:dd |
-| dataList.strategy2.stopTime | - | string | Stop time, Format: HH:ss |
-| dataList.strategy2.strategy | - | integer | strategy : 0=Disable，1=Charge,2=Discharge |
-| dataList.strategy2 | - | object | - |
-| dataList.strategy3.backupReserve | - | number | backupReserve |
-| dataList.strategy3.daysOfEffectiveWeek.0 | - | array | Days Of Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
-| dataList.strategy3.power | - | integer | Battery charging or discharging power,Unit：W，The range of values is 0~inverter rated power |
-| dataList.strategy3.soc | - | integer | Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| dataList.strategy3.startDay | - | string | Starting date, Format: mm:dd |
-| dataList.strategy3.startTime | - | string | Starting time, Format: HH:ss |
-| dataList.strategy3.stopDay | - | string | Stop date, Format: mm:dd |
-| dataList.strategy3.stopTime | - | string | Stop time, Format: HH:ss |
-| dataList.strategy3.strategy | - | integer | strategy : 0=Disable，1=Charge,2=Discharge |
-| dataList.strategy3 | - | object | - |
-| dataList.strategy4.backupReserve | - | number | backupReserve |
-| dataList.strategy4.daysOfEffectiveWeek.0 | - | array | Days Of Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
-| dataList.strategy4.power | - | integer | Battery charging or discharging power,Unit：W，The range of values is 0~inverter rated power |
-| dataList.strategy4.soc | - | integer | Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| dataList.strategy4.startDay | - | string | Starting date, Format: mm:dd |
-| dataList.strategy4.startTime | - | string | Starting time, Format: HH:ss |
-| dataList.strategy4.stopDay | - | string | Stop date, Format: mm:dd |
-| dataList.strategy4.stopTime | - | string | Stop time, Format: HH:ss |
-| dataList.strategy4.strategy | - | integer | strategy : 0=Disable，1=Charge,2=Discharge |
-| dataList.templateName | - | string | template name |
-| dataList.strategy4 | - | object | dataList.strategy4 , refer to dataList.strategy1 |
-| dataList.strategy5 | - | object | dataList.strategy5 , refer to dataList.strategy1 |
-| dataList.strategy6 | - | object | dataList.strategy6 , refer to dataList.strategy1 |
-| dataList.strategy7 | - | object | dataList.strategy7 , refer to dataList.strategy1 |
-| dataList.strategy8 | - | object | dataList.strategy8 , refer to dataList.strategy1 |
-| dataList.strategy9 | - | object | dataList.strategy9 , refer to dataList.strategy1 |
-| dataList.strategy10 | - | object | dataList.strategy10 , refer to dataList.strategy1 |
-
-* Created(201)
-
-```javascript
-No data
-```
-
-* Unauthorized(401)
-
-```javascript
-No data
-```
-
-* Forbidden(403)
-
-```javascript
-No data
-```
-
-* Not Found(404)
-
-```javascript
-No data
-```
-
-* token expire(200)
-
-```javascript
-{
-  "code": 998,
-  "message": "The token has expired, please log in again",
-  "data": {}
-}
-```
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/json | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Query**
-
-## Update Economic Model Strategy Template
-
-> Created by: Timesup
-
-> Updated by: Timesup
-
-> Created at: 2024-06-24 08:54:36
-
-> Updated at: 2024-07-22 09:59:41
-
-**The application server can call this interface to modify the economic mode policy template through the Fsolar platform.**
-
-**Interface Status**
-
-> Completed
-
-**Interface URL**
-
-> /openApi/ecoStrategyTemplate/update
-
-**Request Method**
-
-> POST
-
-**Content-Type**
-
-> json
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/json | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Request Body Parameters**
-
-```javascript
-{
-	"id": 0,
-	"strategy1": {
-		"backupReserve": "",
-		"daysOfEffectiveWeek": [
-			""
-		],
-		"power": 0,
-		"soc": 0,
-		"startDay": "",
-		"startTime": "",
-		"stopDay": "",
-		"stopTime": "",
-		"strategy": 0
-	},
-	"strategy2": {
-		"backupReserve": "",
-		"daysOfEffectiveWeek": [
-			""
-		],
-		"power": 0,
-		"soc": 0,
-		"startDay": "",
-		"startTime": "",
-		"stopDay": "",
-		"stopTime": "",
-		"strategy": 0
-	},
-	"strategy3": {
-		"backupReserve": "",
-		"daysOfEffectiveWeek": [
-			""
-		],
-		"power": 0,
-		"soc": 0,
-		"startDay": "",
-		"startTime": "",
-		"stopDay": "",
-		"stopTime": "",
-		"strategy": 0
-	},
-	"strategy4": {
-		"backupReserve": "",
-		"daysOfEffectiveWeek": [
-			""
-		],
-		"power": 0,
-		"soc": 0,
-		"startDay": "",
-		"startTime": "",
-		"stopDay": "",
-		"stopTime": "",
-		"strategy": 0
-	},
-	"templateName": ""
-}
-```
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| id | - | integer | Yes | template id |
-| strategy1.backupReserve | - | number | No | backupReserve |
-| strategy1.daysOfEffectiveWeek.0 | - | array | No | Days Of Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
-| strategy1.power | - | integer | No | Battery charging or discharging power,Unit：W，The range of values is 0~inverter rated power |
-| strategy1.soc | - | integer | No | Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| strategy1.startDay | - | string | No | Starting date, Format: mm:dd |
-| strategy1.startTime | - | string | No | Starting time, Format: HH:ss |
-| strategy1.stopDay | - | string | No | Stop date, Format: mm:dd |
-| strategy1.stopTime | - | string | No | Stop time, Format: HH:ss |
-| strategy1.strategy | - | integer | Yes | strategy: 0=Disable，1=Charge,2=Discharge |
-| strategy1 | - | object | No | - |
-| strategy2.backupReserve | - | number | No | backupReserve |
-| strategy2.daysOfEffectiveWeek.0 | - | array | No | Days Of Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
-| strategy2.power | - | integer | No | Battery charging or discharging power,Unit：W，The range of values is 0~inverter rated power |
-| strategy2.soc | - | integer | No | Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| strategy2.startDay | - | string | No | Starting date, Format: mm:dd |
-| strategy2.startTime | - | string | No | Starting time, Format: HH:ss |
-| strategy2.stopDay | - | string | No | Stop date, Format: mm:dd |
-| strategy2.stopTime | - | string | No | Stop time, Format: HH:ss |
-| strategy2.strategy | - | integer | Yes | strategy: 0=Disable，1=Charge,2=Discharge |
-| strategy2 | - | object | No | - |
-| strategy3.backupReserve | - | number | No | backupReserve |
-| strategy3.daysOfEffectiveWeek.0 | - | array | No | Days Of Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
-| strategy3.power | - | integer | No | Battery charging or discharging power,Unit：W，The range of values is 0~inverter rated power |
-| strategy3.soc | - | integer | No | Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| strategy3.startDay | - | string | No | Starting date, Format: mm:dd |
-| strategy3.startTime | - | string | No | Starting time, Format: HH:ss |
-| strategy3.stopDay | - | string | No | Stop date, Format: mm:dd |
-| strategy3.stopTime | - | string | No | Stop time, Format: HH:ss |
-| strategy3.strategy | - | integer | Yes | strategy: 0=Disable，1=Charge,2=Discharge |
-| strategy3 | - | object | No | - |
-| strategy4.backupReserve | - | number | No | backupReserve |
-| strategy4.daysOfEffectiveWeek.0 | - | array | No | Days Of Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
-| strategy4.power | - | integer | No | Battery charging or discharging power,Unit：W，The range of values is 0~inverter rated power |
-| strategy4.soc | - | integer | No | Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| strategy4.startDay | - | string | No | Starting date, Format: mm:dd |
-| strategy4.startTime | - | string | No | Starting time, Format: HH:ss |
-| strategy4.stopDay | - | string | No | Stop date, Format: mm:dd |
-| strategy4.stopTime | - | string | No | Stop time, Format: HH:ss |
-| strategy4.strategy | - | integer | Yes | strategy: 0=Disable，1=Charge,2=Discharge |
-| strategy4 | - | object | No | - |
-| templateName | - | string | No | template name |
-| strategy5 | - | string | No | strategy5 , refer to strategy1 |
-| strategy6 | - | string | No | strategy6 , refer to strategy1 |
-| strategy7 | - | string | No | strategy7 , refer to strategy1 |
-| strategy8 | - | string | No | strategy8 , refer to strategy1 |
-| strategy9 | - | string | No | strategy9 , refer to strategy1 |
-| strategy10 | - | string | No | strategy10 , refer to strategy1 |
-
-**Authentication Method**
-
-> Inherit from parent
-
-**Response Example**
-
-* OK(200)
-
-```javascript
-{
-  "code": 998,
-  "message": "The token has expired, please log in again",
-  "data": {}
-}
-```
-
-| Parameter Name | Example Value | Parameter Type | Description |
-| --- | --- | ---- | ---- |
-| code | - | integer | code |
-| message | - | string | message |
-| data | - | object | data |
-
-* Created(201)
-
-```javascript
-No data
-```
-
-* Unauthorized(401)
-
-```javascript
-No data
-```
-
-* Forbidden(403)
-
-```javascript
-No data
-```
-
-* Not Found(404)
-
-```javascript
-No data
-```
-
-* token expire(200)
-
-```javascript
-No data
-```
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/json | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Query**
-
-## Query detail
-
-> Created by: Timesup
-
-> Updated by: Timesup
-
-> Created at: 2024-06-24 08:54:36
-
-> Updated at: 2024-07-22 09:58:58
-
-**The application server can call this interface to query the details of the economic mode strategy template through the Fsolar platform.**
-
-**Interface Status**
-
-> Completed
-
-**Interface URL**
-
-> /openApi/ecoStrategyTemplate/detail/{id}
-
-**Request Method**
-
-> GET
-
-**Content-Type**
-
-> form-data
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/x-www-form-urlencoded | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Path Variables**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| id | 123 | integer | Yes | Templateid |
-
-**Request Body Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| id | - | string | Yes | template id |
-
-**Authentication Method**
-
-> Inherit from parent
-
-**Response Example**
-
-* OK(200)
-
-```javascript
-{
-	"code": 0,
-	"message": "",
-	"data": {
-		"createTime": "",
-		"id": 0,
-		"modifyTime": "",
-		"strategy1": {
-			"backupReserve": "",
-			"daysOfEffectiveWeek": [
-				""
-			],
-			"power": 0,
-			"soc": 0,
-			"startDay": "",
-			"startTime": "",
-			"stopDay": "",
-			"stopTime": "",
-			"strategy": 0
-		},
-		"strategy2": {
-			"backupReserve": "",
-			"daysOfEffectiveWeek": [
-				""
-			],
-			"power": 0,
-			"soc": 0,
-			"startDay": "",
-			"startTime": "",
-			"stopDay": "",
-			"stopTime": "",
-			"strategy": 0
-		},
-		"strategy3": {
-			"backupReserve": "",
-			"daysOfEffectiveWeek": [
-				""
-			],
-			"power": 0,
-			"soc": 0,
-			"startDay": "",
-			"startTime": "",
-			"stopDay": "",
-			"stopTime": "",
-			"strategy": 0
-		},
-		"strategy4": {
-			"backupReserve": "",
-			"daysOfEffectiveWeek": [
-				""
-			],
-			"power": 0,
-			"soc": 0,
-			"startDay": "",
-			"startTime": "",
-			"stopDay": "",
-			"stopTime": "",
-			"strategy": 0
-		},
-		
-		"templateName": ""
-	}
-}
-```
-
-| Parameter Name | Example Value | Parameter Type | Description |
-| --- | --- | ---- | ---- |
-| code | - | integer | code |
-| message | - | string | message |
-| data.createTime | - | string | create Time |
-| data.id | - | integer | template id |
-| data.modifyTime | - | string | modify Time |
-| data.strategy1.backupReserve | - | number | backupReserve |
-| data.strategy1.daysOfEffectiveWeek.0 | - | array | Days Of Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
-| data.strategy1.power | - | integer | Battery charging or discharging power,Unit：W，The range of values is 0~inverter rated power |
-| data.strategy1.soc | - | integer | Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| data.strategy1.startDay | - | string | Starting date, Format: mm:dd |
-| data.strategy1.startTime | - | string | Starting time, Format: HH:ss |
-| data.strategy1.stopDay | - | string | Stop date, Format: mm:dd |
-| data.strategy1.stopTime | - | string | Stop time, Format: HH:ss |
-| data.strategy1.strategy | - | integer | strategy: 0=Disable，1=Charge,2=Discharge |
-| data.strategy1 | - | object | - |
-| data.strategy2.backupReserve | - | number | backupReserve |
-| data.strategy2.daysOfEffectiveWeek.0 | - | array | Days Of Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
-| data.strategy2.power | - | integer | Battery charging or discharging power,Unit：W，The range of values is 0~inverter rated power |
-| data.strategy2.soc | - | integer | Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| data.strategy2.startDay | - | string | Starting date, Format: mm:dd |
-| data.strategy2.startTime | - | string | Starting time, Format: HH:ss |
-| data.strategy2.stopDay | - | string | Stop date, Format: mm:dd |
-| data.strategy2.stopTime | - | string | Stop time, Format: HH:ss |
-| data.strategy2.strategy | - | integer | strategy: 0=Disable，1=Charge,2=Discharge |
-| data.strategy2 | - | object | - |
-| data.strategy3.backupReserve | - | number | backupReserve |
-| data.strategy3.daysOfEffectiveWeek.0 | - | array | Days Of Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
-| data.strategy3.power | - | integer | Battery charging or discharging power,Unit：W，The range of values is 0~inverter rated power |
-| data.strategy3.soc | - | integer | Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| data.strategy3.startDay | - | string | Starting date, Format: mm:dd |
-| data.strategy3.startTime | - | string | Starting time, Format: HH:ss |
-| data.strategy3.stopDay | - | string | Stop date, Format: mm:dd |
-| data.strategy3.stopTime | - | string | Stop time, Format: HH:ss |
-| data.strategy3.strategy | - | integer | strategy: 0=Disable，1=Charge,2=Discharge |
-| data.strategy3 | - | object | - |
-| data.strategy4.backupReserve | - | number | backupReserve |
-| data.strategy4.daysOfEffectiveWeek.0 | - | array | Days Of Effective Week,Valuable：MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY，Multiple Choice |
-| data.strategy4.power | - | integer | Battery charging or discharging power,Unit：W，The range of values is 0~inverter rated power |
-| data.strategy4.soc | - | integer | Battery charging or discharging soc，Unit：%，The range of values is 0~100% |
-| data.strategy4.startDay | - | string | Starting date, Format: mm:dd |
-| data.strategy4.startTime | - | string | Starting time, Format: HH:ss |
-| data.strategy4.stopDay | - | string | Stop date, Format: mm:dd |
-| data.strategy4.stopTime | - | string | Stop time, Format: HH:ss |
-| data.strategy4.strategy | - | integer | strategy: 0=Disable，1=Charge,2=Discharge |
-| data.strategy4 | - | object | - |
-| data.templateName | - | string | template Name |
-| data | - | object | - |
-| data.strategy5 | data.strategy5, refer to data.strategy1 | object | - |
-| data.strategy6 | data.strategy6, refer to data.strategy1 | object | - |
-| data.strategy7 | data.strategy7, refer to data.strategy1 | string | - |
-| data.strategy8 | data.strategy8, refer to data.strategy1 | string | - |
-| data.strategy9 | data.strategy9, refer to data.strategy1 | string | - |
-| data.strategy10 | data.strategy10, refer to data.strategy1 | string | - |
-
-* Unauthorized(401)
-
-```javascript
-No data
-```
-
-* Forbidden(403)
-
-```javascript
-No data
-```
-
-* Not Found(404)
-
-```javascript
-No data
-```
-
-* token expire(200)
-
-```javascript
-{
-  "code": 998,
-  "message": "The token has expired, please log in again",
-  "data": {}
-}
-```
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/x-www-form-urlencoded | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Query**
-
-## Delete Economic Model Strategy Template
-
-> Created by: Timesup
-
-> Updated by: Timesup
-
-> Created at: 2024-06-24 08:54:36
-
-> Updated at: 2024-06-26 15:35:09
-
-**The application server can call this interface to delete the economic mode policy template through the Fsolar platform.**
-
-**Interface Status**
-
-> Completed
-
-**Interface URL**
-
-> /openApi/ecoStrategyTemplate/delete/{id}
-
-**Request Method**
-
-> GET
-
-**Content-Type**
-
-> form-data
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/x-www-form-urlencoded | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Path Variables**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| id | 123 | integer | Yes | template id |
-
-**Request Body Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| id | - | string | Yes | template id |
-
-**Authentication Method**
-
-> Inherit from parent
-
-**Response Example**
-
-* OK(200)
-
-```javascript
-{
-	"code": 0,
-	"message": "",
-	"data": {}
-}
-```
-
-| Parameter Name | Example Value | Parameter Type | Description |
-| --- | --- | ---- | ---- |
-| code | - | integer | code |
-| message | - | string | message |
-| data | - | object | data |
-
-* Unauthorized(401)
-
-```javascript
-No data
-```
-
-* Forbidden(403)
-
-```javascript
-No data
-```
-
-* Not Found(404)
-
-```javascript
-No data
-```
-
-* token expire(200)
-
-```javascript
-{
-  "code": 998,
-  "message": "The token has expired, please log in again",
-  "data": {}
-}
-```
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/x-www-form-urlencoded | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Query**
-
-# Economic Model Task Management
-
-> Created by: Timesup
-
-> Updated by: Timesup
-
-> Created at: 2024-06-22 04:19:50
-
-> Updated at: 2024-06-27 03:12:13
-
-**Economic mode task management is mainly aimed at scenarios where multiple devices are set in the same economic mode in batches, which can enable dealers to conveniently control the equipment.**
-
-**Directory Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| No parameters |
-
-**Directory Query Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| No parameters |
-
-**Directory Body Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| No parameters |
-
-**Directory Authentication Info**
-
-> Inherit from parent
-
-**Query**
-
-## Add Economic Mode Task
-
-> Created by: Timesup
-
-> Updated by: Timesup
-
-> Created at: 2024-06-22 04:19:50
-
-> Updated at: 2024-06-27 03:16:51
-
-**The application server can call this interface to add economy mode tasks on the Fsolar platform.**
-
-**Interface Status**
-
-> Completed
-
-**Interface URL**
-
-> /openApi/ecoTask/save
-
-**Request Method**
-
-> POST
-
-**Content-Type**
-
-> json
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/json | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Request Body Parameters**
-
-```javascript
-{
-	"targetList": [
-		{
-			"deviceId": 0
-		}
-	],
-	"taskName": "",
-	"taskType": "",
-	"templateId": 0
-}
-```
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| targetList.deviceId | 020505004821130001 | integer | Yes | Device ID，Required, will be returned when adding devices |
-| taskName | batch west region setting | string | Yes | Task Nmae |
-| taskType | device | string | Yes | Task Type：device |
-| templateId | 123 | integer | Yes | Template ID |
-
-**Authentication Method**
-
-> Inherit from parent
-
-**Response Example**
-
-* OK(200)
-
-```javascript
-{
-	"code": 200,
-	"message": "",
-	"data": {}
-}
-```
-
-| Parameter Name | Example Value | Parameter Type | Description |
-| --- | --- | ---- | ---- |
-| code | - | integer | code |
-| message | - | string | message |
-| data | - | object | data |
-
-* token expired(200)
-
-```javascript
-{
-  "code": 998,
-  "message": "The token has expired, please log in again",
-  "data": {}
-}
-```
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/json | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Query**
-
-## Modify Economic Mode Task
-
-> Created by: Timesup
-
-> Updated by: Timesup
-
-> Created at: 2024-06-22 04:19:50
-
-> Updated at: 2024-06-27 03:21:42
-
-**The application server can call this interface to modify economic mode tasks on the Fsolar platform.**
-
-**Interface Status**
-
-> Completed
-
-**Interface URL**
-
-> /openApi/ecoTask/update
-
-**Request Method**
-
-> POST
-
-**Content-Type**
-
-> json
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/json | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Request Body Parameters**
-
-```javascript
-{
-	"id": 0,
-	"targetList": [
-		{
-			"deviceId": 0
-		}
-	],
-	"taskName": "",
-	"taskType": "",
-	"templateId": 0
-}
-```
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| id | 1 | integer | Yes | Task Id |
-| targetList.deviceId | 2 | integer | Yes | Device ID |
-| taskName | testTask | string | Yes | Task Nmae |
-| taskType | device | string | Yes | Task Type，Default device |
-| templateId | - | integer | Yes | Template ID |
-
-**Authentication Method**
-
-> Inherit from parent
-
-**Response Example**
-
-* OK(200)
-
-```javascript
-{
-	"code": 200,
-	"message": "",
-	"data": {}
-}
-```
-
-| Parameter Name | Example Value | Parameter Type | Description |
-| --- | --- | ---- | ---- |
-| code | - | integer | code |
-| message | - | string | message |
-| data | - | object | data |
-
-* token expired(200)
-
-```javascript
-{
-  "code": 998,
-  "message": "The token has expired, please log in again",
-  "data": {}
-}
-```
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/json | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Query**
-
-## Paging economic mode query task
-
-> Created by: Timesup
-
-> Updated by: Timesup
-
-> Created at: 2024-06-22 04:19:50
-
-> Updated at: 2024-06-27 03:30:15
-
-**The application server can call this interface to page query economic mode tasks on the Fsolar platform.**
-
-**Interface Status**
-
-> Completed
-
-**Interface URL**
-
-> /openApi/ecoTask/list
-
-**Request Method**
-
-> POST
-
-**Content-Type**
-
-> json
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/json | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Request Body Parameters**
-
-```javascript
-{
-
-	"pageNum": 1,
-	"pageSize": 10,
-	"taskName": "",
-	"taskType": "",
-	"templateId": 0
-}
-```
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| pageNum | 1 | integer | Yes | Page numbers, starting from 1 |
-| pageSize | 10 | integer | Yes | Number of entries per page, maximum of 300 |
-| taskName | - | string | No | Task Nmae |
-| taskType | - | string | No | Task Type，Default device |
-| templateId | - | integer | No | Template ID |
-
-**Authentication Method**
-
-> Inherit from parent
-
-**Response Example**
-
-* OK(200)
-
-```javascript
-{
-	"data": {},
-	"total": 0,
-	"totalPage": 0,
-	"currentPage": 0,
-	"pageSize": 0,
-	"dataList": [
-		{
-			"createTime": "",
-			"detailListVOList": [
-				{
-					"alias": "",
-					"commandId": 0,
-					"commandStatus": 0,
-					"deviceId": 0,
-					"deviceSn": "",
-					"id": 0,
-					
-					"taskId": 0
-				}
-			],
-			"failCount": 0,
-			"id": 0,
-			"modifyTime": "",
-			"runTaskRecordId": 0,
-			"runType": 0,
-			"successCount": 0,
-			"taskName": "",
-			"taskStatus": 0,
-			"taskType": "",
-			"templateId": 0,
-			"templateName": ""
-		}
-	]
-}
-```
-
-| Parameter Name | Example Value | Parameter Type | Description |
-| --- | --- | ---- | ---- |
-| data | - | object | Data |
-| total | - | integer | Total number of records |
-| totalPage | - | integer | Total Page |
-| currentPage | - | integer | Current Page |
-| pageSize | - | integer | Page Size |
-| dataList.createTime | - | string | Creation time |
-| dataList.detailListVOList.alias | - | string | Device Alias |
-| dataList.detailListVOList.commandId | - | integer | Command Id |
-| dataList.detailListVOList.commandStatus | - | integer | Command status, 2=issued, waiting for reply, 1=device received and responded successfully, 0=device failed response result or device did not respond within 2 minutes after sending |
-| dataList.detailListVOList.deviceId | - | integer | Device ID |
-| dataList.detailListVOList.deviceSn | - | string | Device serial number |
-| dataList.detailListVOList.id | - | integer | Task detail ID |
-| dataList.detailListVOList.taskId | - | integer | Task Id |
-| dataList.failCount | - | integer | Number of failures |
-| dataList.id | - | integer | Task Id |
-| dataList.modifyTime | - | string | Modification time |
-| dataList.runTaskRecordId | - | integer | Run Task Record ID |
-| dataList.runType | - | integer | Run type: 0=default type, 1=failed resend |
-| dataList.successCount | - | integer | Number of successes |
-| dataList.taskName | - | string | Task Nmae |
-| dataList.taskStatus | - | integer | Running status: 0=Running, 1=Done |
-| dataList.taskType | - | string | task Type, Default: device |
-| dataList.templateId | - | integer | Template ID |
-| dataList.templateName | - | string | Template Name |
-
-* token expired(200)
-
-```javascript
-{
-  "code": 998,
-  "message": "The token has expired, please log in again",
-  "data": {}
-}
-```
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/json | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Query**
-
-## Delete Economic Mode Task
-
-> Created by: Timesup
-
-> Updated by: Timesup
-
-> Created at: 2024-06-22 04:19:50
-
-> Updated at: 2024-06-27 03:31:53
-
-**The application server can call this interface to delete economic mode tasks on the Fsolar platform.**
-
-**Interface Status**
-
-> Completed
-
-**Interface URL**
-
-> /openApi/ecoTask/delete/{id}
-
-**Request Method**
-
-> GET
-
-**Content-Type**
-
-> none
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/x-www-form-urlencoded | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Path Variables**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| id | - | integer | Yes | id |
-
-**Authentication Method**
-
-> Inherit from parent
-
-**Response Example**
-
-* OK(200)
-
-```javascript
-{
-	"code": 0,
-	"message": "",
-	"data": {}
-}
-```
-
-| Parameter Name | Example Value | Parameter Type | Description |
-| --- | --- | ---- | ---- |
-| code | - | integer | code |
-| message | - | string | message |
-| data | - | object | data |
-
-* token expire(200)
-
-```javascript
-{
-  "code": 998,
-  "message": "The token has expired, please log in again",
-  "data": {}
-}
-```
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/x-www-form-urlencoded | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Query**
-
-## Running Economic Mode Tasks
-
-> Created by: Timesup
-
-> Updated by: Timesup
-
-> Created at: 2024-06-22 04:19:50
-
-> Updated at: 2024-06-27 03:35:32
-
-**The application server can call this interface to run economy mode tasks through the Fsolar platform. The task of running the economic mode is actually to set the economic mode parameters corresponding to the associated template to the machine. The task will be completed within two minutes. The status during operation can be queried through the "Query Economic Mode Task Runtime Details" API**
-
-**Interface Status**
-
-> Completed
-
-**Interface URL**
-
-> /openApi/ecoTask/run
-
-**Request Method**
-
-> POST
-
-**Content-Type**
-
-> json
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/json | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Request Body Parameters**
-
-```javascript
-{
-	"runTaskRecordId": 0,
-	"runType": 0,
-	"taskId": 0
-}
-```
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| runTaskRecordId | 1213 | integer | No | Run Task Record ID，runType=1 Required for failed resend |
-| runType | 1 | integer | Yes | Run type: 0=default type, 1=failed resend |
-| taskId | 23 | integer | Yes | Task Id |
-
-**Authentication Method**
-
-> Inherit from parent
-
-**Response Example**
-
-* OK(200)
-
-```javascript
-{
-	"code": 0,
-	"message": "",
-	"data": {
-		"createTime": "",
-		"detailListVOList": [
-			{
-				"alias": "",
-				"commandId": 0,
-				"commandStatus": 0,
-				"deviceId": 0,
-				"deviceSn": "",
-				"id": 0,
-				"taskId": 0
-			}
-		],
-		"failCount": 0,
-		"id": 0,
-		"modifyTime": "",
-		"runTaskRecordId": 0,
-		"runType": 0,
-		"successCount": 0,
-		"taskName": "",
-		"taskStatus": 0,
-		"taskType": "",
-		"templateId": 0,
-		"templateName": ""
-	}
-}
-```
-
-| Parameter Name | Example Value | Parameter Type | Description |
-| --- | --- | ---- | ---- |
-| code | - | integer | Response code |
-| message | - | string | Response message |
-| data.createTime | - | string | Creation time |
-| data.detailListVOList.alias | - | string | Device Alias |
-| data.detailListVOList.commandId | - | integer | Command Id |
-| data.detailListVOList.commandStatus | - | integer | Command status, 2=issued, waiting for reply, 1=device received and responded successfully, 0=device failed response result or device did not respond within 2 minutes after sending |
-| data.detailListVOList.deviceId | - | integer | Device ID |
-| data.detailListVOList.deviceSn | - | string | Device SN Code |
-| data.detailListVOList.id | - | integer | Task Detail ID |
-| data.detailListVOList.taskId | - | integer | Task Id |
-| data.failCount | - | integer | Number of failures |
-| data.id | - | integer | Task id |
-| data.modifyTime | - | string | Modification time |
-| data.runTaskRecordId | - | integer | Run Record ID |
-| data.runType | - | integer | Run type: 0=default type, 1=failed resend |
-| data.successCount | - | integer | Number of successes |
-| data.taskName | - | string | Task Name |
-| data.taskStatus | - | integer | Running status: 0=Running, 1=Done |
-| data.taskType | - | string | - |
-| data.templateId | - | integer | Template id |
-| data.templateName | - | string | Template Name |
-| data | - | object | - |
-
-* token expired(200)
-
-```javascript
-{
-  "code": 998,
-  "message": "The token has expired, please log in again",
-  "data": {}
-}
-```
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/json | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Query**
-
-## Query economic mode task runtime details
-
-> Created by: Timesup
-
-> Updated by: Timesup
-
-> Created at: 2024-06-22 04:19:50
-
-> Updated at: 2024-06-27 03:36:26
-
-**The application server can call this interface to view the runtime status of economic mode tasks。**
-
-**Interface Status**
-
-> Completed
-
-**Interface URL**
-
-> /openApi/ecoTask/getRunningDetail
-
-**Request Method**
-
-> POST
-
-**Content-Type**
-
-> json
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/json | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Request Body Parameters**
-
-```javascript
-{
-	"runTaskRecordId": 0,
-	"taskId": 0
-}
-```
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| runTaskRecordId | 123 | integer | No | The task record ID is required to view the completed running result. When calling the "Run Economy Mode Task", the task record ID will be returned |
-| taskId | 1234 | integer | No | Task Id |
-
-**Authentication Method**
-
-> Inherit from parent
-
-**Response Example**
-
-* OK(200)
-
-```javascript
-{
-	"code": 0,
-	"message": "",
-	"data": {
-		"createTime": "",
-		"detailListVOList": [
-			{
-				"alias": "",
-				"commandId": 0,
-				"commandStatus": 0,
-				"deviceId": 0,
-				"deviceSn": "",
-				"id": 0,
-				"taskId": 0
-			}
-		],
-		"failCount": 0,
-		"id": 0,
-		"modifyTime": "",
-		"runTaskRecordId": 0,
-		"runType": 0,
-		"successCount": 0,
-		"taskName": "",
-		"taskStatus": 0,
-		"taskType": "",
-		"templateId": 0,
-		"templateName": ""
-	}
-}
-```
-
-| Parameter Name | Example Value | Parameter Type | Description |
-| --- | --- | ---- | ---- |
-| code | - | integer | Response code |
-| message | - | string | Response message |
-| data.createTime | - | string | Returned data |
-| data.detailListVOList.alias | - | string | Device Alias |
-| data.detailListVOList.commandId | - | integer | Command Id |
-| data.detailListVOList.commandStatus | - | integer | Command status, 2=issued, waiting for reply, 1=device received and responded successfully, 0=device failed response result or device did not respond within 2 minutes after sending |
-| data.detailListVOList.deviceId | - | integer | Device id |
-| data.detailListVOList.deviceSn | - | string | Device SN |
-| data.detailListVOList.id | - | integer | Detail id |
-| data.detailListVOList.taskId | - | integer | Task id |
-| data.failCount | - | integer | Number of failures |
-| data.id | - | integer | Taskid |
-| data.modifyTime | - | string | Modification time |
-| data.runTaskRecordId | - | integer | Task Record Id |
-| data.runType | - | integer | Run type: 0=default type, 1=failed resend |
-| data.successCount | - | integer | Number of successes |
-| data.taskName | - | string | Task Name |
-| data.taskStatus | - | integer | Running status: 0=Running, 1=Done |
-| data.taskType | - | string | - |
-| data.templateId | - | integer | Template id |
-| data.templateName | - | string | Template Name |
-| data | - | object | - |
-
-* token expired(200)
-
-```javascript
-{
-  "code": 998,
-  "message": "The token has expired, please log in again",
-  "data": {}
-}
-```
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/json | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Query**
-
-## Query economic mode task details
-
-> Created by: Timesup
-
-> Updated by: Timesup
-
-> Created at: 2024-06-22 04:19:50
-
-> Updated at: 2024-06-27 03:38:22
-
-**Query economic mode task details**
-
-**Interface Status**
-
-> Completed
-
-**Interface URL**
-
-> /openApi/ecoTask/getDetail
-
-**Request Method**
-
-> POST
-
-**Content-Type**
-
-> json
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/json | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Request Body Parameters**
-
-```javascript
-{
-	"taskId": 0
-}
-```
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| taskId | - | integer | No | Task ID |
-
-**Authentication Method**
-
-> Inherit from parent
-
-**Response Example**
-
-* OK(200)
-
-```javascript
-{
-	"code": 0,
-	"message": "",
-	"data": [
-		{
-			"deviceId": 0,
-			"deviceSn": "",
-			"id": 0,
-			"taskId": 0
-		}
-	]
-}
-```
-
-| Parameter Name | Example Value | Parameter Type | Description |
-| --- | --- | ---- | ---- |
-| code | - | integer | Response code |
-| message | - | string | Response message |
-| data.deviceId | - | integer | Device ID |
-| data.deviceSn | - | string | Device SN |
-| data.id | - | integer | Detail ID |
-| data.taskId | - | integer | Task ID |
-
-* Created(200)
-
-```javascript
-{
-  "code": 998,
-  "message": "The token has expired, please log in again",
-  "data": {}
-}
-```
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/json | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Query**
-
-# Economic mode task operation record
-
-> Created by: Timesup
-
-> Updated by: typhoon
-
-> Created at: 2024-06-22 04:19:50
-
-> Updated at: 2024-06-27 03:10:44
-
-**Economic mode task operation record**
-
-**Directory Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| No parameters |
-
-**Directory Query Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| No parameters |
-
-**Directory Body Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| No parameters |
-
-**Directory Authentication Info**
-
-> Inherit from parent
-
-**Query**
-
-## Pagination query of economic mode task operation record table data
-
-> Created by: Timesup
-
-> Updated by: Timesup
-
-> Created at: 2024-06-22 04:19:50
-
-> Updated at: 2024-06-27 03:59:58
-
-**The application server can call this interface to view the running records of economic mode tasks in a paginated manner**
-
-**Interface Status**
-
-> Completed
-
-**Interface URL**
-
-> /openApi/ecoTaskRunRecord/list
-
-**Request Method**
-
-> POST
-
-**Content-Type**
-
-> json
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/json | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Request Body Parameters**
-
-```javascript
-{
-	
-	"pageNum": 1,
-	"pageSize": 10,
-	"runType": 0,
-	"taskId": 0,
-	"taskName": 0,
-	"taskStatus": 0
-}
-```
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| pageNum | 1 | integer | Yes | Page number, starting from 1 |
-| pageSize | 10 | integer | Yes | Number of entries per page, maximum of 1000 |
-| runType | - | integer | No | Operation type: 0=normal operation, 1=failed resend |
-| taskId | - | integer | No | Task Id |
-| taskName | - | integer | No | Task name |
-| taskStatus | - | integer | No | Running status: 0=running, 1=done |
-
-**Authentication Method**
-
-> Inherit from parent
-
-**Response Example**
-
-* OK(200)
-
-```javascript
-{
-	"data": {},
-	"total": 0,
-	"totalPage": 0,
-	"currentPage": 0,
-	"pageSize": 0,
-	"dataList": [
-		{
-			"createTime": "",
-			"failCount": 0,
-			"id": 0,
-			"modifyTime": "",
-			"runType": 0,
-			"successCount": 0,
-			"taskId": 0,
-			"taskName": "",
-			"taskStatus": 0,
-			"taskType": "",
-			"templateId": 0
-		}
-	]
-}
-```
-
-| Parameter Name | Example Value | Parameter Type | Description |
-| --- | --- | ---- | ---- |
-| data | - | object | Response code |
-| total | - | integer | Total number of records |
-| totalPage | - | integer | Total Page |
-| currentPage | - | integer | Current Page |
-| pageSize | - | integer | Page Size |
-| dataList.createTime | - | string | Creation time |
-| dataList.failCount | - | integer | Number of failures |
-| dataList.id | - | integer | ID |
-| dataList.modifyTime | - | string | Modification time |
-| dataList.runType | - | integer | Operation type: 0=normal operation, 1=failed resend |
-| dataList.successCount | - | integer | Number of successes |
-| dataList.taskId | - | integer | Task Id |
-| dataList.taskName | - | string | Task Name |
-| dataList.taskStatus | - | integer | Running status: 0=Running, 1=Done |
-| dataList.taskType | - | string | Task Type，Default device |
-| dataList.templateId | - | integer | Template Id |
-
-* token expired(200)
-
-```javascript
-{
-  "code": 998,
-  "message": "The token has expired, please log in again",
-  "data": {}
-}
-```
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/json | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Query**
-
-## Obtain detailed data from the economic mode task operation record table
-
-> Created by: Timesup
-
-> Updated by: Timesup
-
-> Created at: 2024-06-22 04:19:50
-
-> Updated at: 2024-06-27 03:41:28
-
-**The application server can call this interface to view the details of the running records of economic mode tasks.**
-
-**Interface Status**
-
-> Completed
-
-**Interface URL**
-
-> /openApi/ecoTaskRunRecord/getDetail
-
-**Request Method**
-
-> POST
-
-**Content-Type**
-
-> json
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/json | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
-
-**Request Body Parameters**
-
-```javascript
-{
-
-	"id": 0
-}
-```
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| id | - | integer | No | Task ID |
-
-**Authentication Method**
-
-> Inherit from parent
-
-**Response Example**
-
-* OK(200)
-
-```javascript
-{
-	"code": 0,
-	"message": "",
-	"data": {
-		"createTime": "",
-		"detailListVOList": [
-			{
-				"alias": "",
-				"commandId": 0,
-				"commandStatus": 0,
-				"deviceId": 0,
-				"deviceSn": "",
-				"id": 0,
-				"taskId": 0
-			}
-		],
-		"failCount": 0,
-		"id": 0,
-		"modifyTime": "",
-		"runTaskRecordId": 0,
-		"runType": 0,
-		"successCount": 0,
-		"taskName": "",
-		"taskStatus": 0,
-		"taskType": "",
-		"templateId": 0,
-		"templateName": ""
-	}
-}
-```
-
-| Parameter Name | Example Value | Parameter Type | Description |
-| --- | --- | ---- | ---- |
-| code | - | integer | Response code |
-| message | - | string | Response message |
-| data | - | object | Returned data |
-| createTime | - | string | Creation time |
-| detailListVOList.alias | - | string | Alias |
-| detailListVOList.commandId | - | integer | Command Id |
-| detailListVOList.commandStatus | - | integer | Command status, 2=issued, waiting for reply, 1=device received and responded successfully, 0=device failed response result or device did not respond within 2 minutes after sending |
-| detailListVOList.deviceId | - | integer | Device Id |
-| detailListVOList.deviceSn | - | string | Device SN Code |
-| detailListVOList.id | - | integer | - |
-| detailListVOList.taskId | - | integer | Task ID |
-| failCount | - | integer | Number of failures |
-| successCount | - | integer | - |
-| runType | - | integer | Run type: 0=default type, 1=failed |
-| taskName | - | string | Task Name |
-| taskType | - | string | Plant Or Device |
-| templateId | - | integer | - |
-| templateName | - | string | - |
-
-* token expired(200)
-
-```javascript
-{
-  "code": 998,
-  "message": "The token has expired, please log in again",
-  "data": {}
-}
-```
-
-**Request Header Parameters**
-
-| Parameter Name | Example Value | Parameter Type | Required | Description |
-| --- | --- | ---- | ---- | ---- |
-| Content-Type | application/json | string | Yes | - |
-| Authorization | Bearer_eyJhbGciOiJIUzI1NiJ9.eyJkZW1vVXNlciI6ZmFsc2UsInN1YiI6IueuoeeQhuWRmCIsImF1ZCI6Ik56TTNORFF4TkRrd01UVTFPREUwTkE9PSIsIm5iZiI6MTcxMTY3NjY4NiwiaXNzIjoiRkxTLVNPTEFSLVNFUlZFUiIsImlkIjo3Mzc0NDE0OTAxNTU4MTQ0LCJleHAiOjE3MTQyNjg2ODYsImlhdCI6MTcxMTY3NjY4Nn0._l5VIYevtyv2Xc66S9w6fqmkECBFvLZPJYqjU07pObE | string | Yes | User token, which can be obtained from authentication and refreshing tokens. |
-| Lang | en_US | string | Yes | Language, currently supports English en_US. |
 
 **Query**
