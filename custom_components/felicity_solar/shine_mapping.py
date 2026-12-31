@@ -61,6 +61,18 @@ OPENAPI_TO_SHINE_HINTS: dict[str, tuple[str, ...]] = {
 }
 
 
+# Keys whose values are in Volts (typically 40..60V) and may be sent in 0.1V fixed-point by Shine
+VOLTAGE_SCALE_KEYS: frozenset[str] = frozenset(
+    {
+        "batteryChargedVoltage",
+        "batteryFloatingChargedVoltage",
+        "batChargedVoltage",
+        "batFloatVoltage",
+        "batCutOffVoltage",
+    }
+)
+
+
 def _normalize_label(text: Any) -> str:
     """Normalize a parameter label or key to lowercase ASCII alphanumerics."""
     if not text:
@@ -138,6 +150,9 @@ def build_shine_key_map(
 
         if matched_shine is None:
             continue
+        raw_val = raw_settings.get(matched_shine)
+        if raw_val is None or raw_val == "":
+            continue
 
         openapi_to_shine[openapi_key] = matched_shine
         used_shine_keys.add(matched_shine)
@@ -163,10 +178,25 @@ def build_shine_key_map(
 def enrich_shine_settings(
     raw_settings: dict[str, Any],
     openapi_to_shine: dict[str, str],
-) -> dict[str, Any]:
-    """Return a new settings dict containing raw Shine keys plus mapped OpenAPI camelCase keys."""
+) -> tuple[dict[str, Any], dict[str, float]]:
+    """Return (enriched_settings, shine_scales) with fixed-point voltage values normalized to Volts.
+
+    Shine's `get_command_setting_original_value` often returns battery voltages in 0.1V units
+    (e.g. `556` for `55.6 V`, `480` for `48.0 V`). When a voltage key's numeric value exceeds
+    100, we divide by 10.0 on read and record `scale = 10.0` so writes multiply back to raw units.
+    """
     enriched = dict(raw_settings)
+    scales: dict[str, float] = {}
     for openapi_key, shine_key in openapi_to_shine.items():
         if openapi_key not in enriched and shine_key in raw_settings:
-            enriched[openapi_key] = raw_settings[shine_key]
-    return enriched
+            val = raw_settings[shine_key]
+            if openapi_key in VOLTAGE_SCALE_KEYS and val not in (None, ""):
+                try:
+                    num = float(val)
+                    if num > 100.0:
+                        val = round(num / 10.0, 1)
+                        scales[openapi_key] = 10.0
+                except (ValueError, TypeError):
+                    pass
+            enriched[openapi_key] = val
+    return enriched, scales

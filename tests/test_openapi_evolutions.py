@@ -592,10 +592,10 @@ class TestPhase4ServicesAndDiagnostics(unittest.IsolatedAsyncioTestCase):
         session = MagicMock()
         session.post = MagicMock(
             side_effect=[
-                # 1. get_shine_device_settings (raw Shine short keys)
+                # 1. get_shine_device_settings (raw Shine short keys, including 0.1V fixed-point 556 -> 55.6V and empty bcchi)
                 _AsyncResponseCM(
                     200,
-                    {"code": 200, "data": {"aorfre": "0", "batty": "3", "bchgv": "57.6", "opermo": "2"}},
+                    {"code": 200, "data": {"aorfre": "0", "batty": "3", "bchgv": "556", "bcvfg": "480", "bcchi": None, "opermo": "2"}},
                 ),
                 # 2. get_shine_setting_config (called inside get_shine_device_settings and cached)
                 _AsyncResponseCM(
@@ -620,8 +620,10 @@ class TestPhase4ServicesAndDiagnostics(unittest.IsolatedAsyncioTestCase):
                         },
                     },
                 ),
-                # 3. set_shine_device_setting
+                # 3. set_shine_device_setting (select)
                 _AsyncResponseCM(200, {"code": 200, "data": [{"id": 12345}]}),
+                # 4. set_shine_device_setting (voltage scaled back x10)
+                _AsyncResponseCM(200, {"code": 200, "data": [{"id": 12346}]}),
             ]
         )
         client = FelicitySolarAPI("user@example.com", "secret", session, base_url="https://shine-api-eu.felicitysolar.com")
@@ -632,8 +634,10 @@ class TestPhase4ServicesAndDiagnostics(unittest.IsolatedAsyncioTestCase):
         settings = await client.get_device_settings("INV1")
         self.assertEqual(settings["acOutputRatedFrequency"], "0")
         self.assertEqual(settings["batteryModel"], "3")
-        self.assertEqual(settings["batteryChargedVoltage"], "57.6")
+        self.assertEqual(settings["batteryChargedVoltage"], 55.6)
+        self.assertEqual(settings["batteryFloatingChargedVoltage"], 48.0)
         self.assertEqual(settings["operatedMode"], "2")
+        self.assertNotIn("batteryMaxChargedCurrent", settings)
         self.assertIs(client.has_shine_control, True)
 
         ok = await client.set_device_setting("INV1", {"operatedMode": 1})
@@ -645,6 +649,13 @@ class TestPhase4ServicesAndDiagnostics(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(kwargs["json"]["deviceCommands"][0]["groupId"], "2")
         self.assertEqual(kwargs["json"]["deviceCommands"][0]["fieldValue"], 1)
         self.assertEqual(kwargs["json"]["realContentParam"], ["opermo"])
+
+        # Verify writing 56.2 V scales back to 562 (0.1V fixed-point) on wire
+        ok_v = await client.set_device_setting("INV1", {"batteryChargedVoltage": 56.2})
+        self.assertTrue(ok_v)
+        _, kwargs_v = session.post.call_args
+        self.assertEqual(kwargs_v["json"]["deviceCommands"][0]["fieldName"], "bchgv")
+        self.assertEqual(kwargs_v["json"]["deviceCommands"][0]["fieldValue"], 562)
 
 
 if __name__ == "__main__":

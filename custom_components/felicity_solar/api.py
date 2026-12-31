@@ -153,6 +153,7 @@ class FelicitySolarAPI:
         self._setting_params_cache: dict[tuple[str, str], list[dict]] = {}
         self._shine_setting_config_cache: dict[str, dict[str, dict]] = {}
         self._shine_key_map: dict[str, dict[str, str]] = {}
+        self._shine_key_scales: dict[str, dict[str, float]] = {}
         self._shine_setting_params_cache: dict[str, list[dict]] = {}
         self._unsupported_optional_endpoints: set[str] = set()
 
@@ -535,7 +536,8 @@ class FelicitySolarAPI:
                         openapi_to_shine, synthesized_params = build_shine_key_map(raw_settings, shine_config)
                         self._shine_key_map[device_sn] = openapi_to_shine
                         self._shine_setting_params_cache[device_sn] = synthesized_params
-                        enriched = enrich_shine_settings(raw_settings, openapi_to_shine)
+                        enriched, scales = enrich_shine_settings(raw_settings, openapi_to_shine)
+                        self._shine_key_scales[device_sn] = scales
                         _LOGGER.info(
                             "Settings retrieved via Shine portal for %s (%d raw, %d mapped to OpenAPI keys)",
                             device_sn,
@@ -565,12 +567,20 @@ class FelicitySolarAPI:
         used_token = self.bearer_token
         config_map = await self.get_shine_setting_config(device_sn)
         key_map = self._shine_key_map.get(device_sn, {})
+        scale_map = self._shine_key_scales.get(device_sn, {})
 
         device_commands = []
         real_params = []
         for field_name, field_value in content.items():
             shine_field = key_map.get(field_name, field_name)
             meta = config_map.get(shine_field, {})
+            wire_value = field_value
+            scale = scale_map.get(field_name)
+            if scale and wire_value is not None:
+                try:
+                    wire_value = int(round(float(wire_value) * scale))
+                except (ValueError, TypeError):
+                    pass
             device_commands.append(
                 {
                     "groupId": meta.get("groupId", 0),
@@ -578,7 +588,7 @@ class FelicitySolarAPI:
                     "useType": meta.get("useType", 0),
                     "fieldName": shine_field,
                     "dataHandlerType": meta.get("dataHandlerType", 0),
-                    "fieldValue": field_value,
+                    "fieldValue": wire_value,
                 }
             )
             real_params.append(shine_field)
