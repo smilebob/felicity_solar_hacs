@@ -1,6 +1,7 @@
 {
   "domain": "felicity_solar",
   "name": "Felicity Solar & Felicity ESS (FSolar)",
+  "categories": ["energy"],
   "codeowners": ["@matheustavarestrindade", "@smilebob"],
   "config_flow": true,
   "dependencies": [],
@@ -8,6 +9,6 @@
   "integration_type": "hub",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/smilebob/felicity_solar_hacs/issues",
-  "requirements": ["pycryptodome>=3.18.0", "PyJWT>=2.8.0"],
-  "version": "1.2.5"
+  "requirements": ["pycryptodome>=3.18.0"],
+  "version": "1.2.6"
 }

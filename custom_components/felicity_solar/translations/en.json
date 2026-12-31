@@ -11,7 +11,7 @@
           "custom_server_url": "Custom API Server URL (optional)"
         },
         "data_description": {
-          "custom_server_url": "Leave blank to use the selected region preset. Must start with https:// (e.g. https://open-api.felicitysolar.com)."
+          "custom_server_url": "Leave blank to use the selected region preset. Custom endpoints must use HTTPS."
         }
       },
       "reauth_confirm": {
@@ -23,14 +23,14 @@
           "custom_server_url": "Custom API Server URL (optional)"
         },
         "data_description": {
-          "custom_server_url": "Leave blank to use the selected region preset. Must start with https://."
+          "custom_server_url": "Leave blank to use the selected region preset. Custom endpoints must use HTTPS."
         }
       }
     },
     "error": {
       "invalid_auth": "Invalid email or password. Please check your credentials.",
       "wrong_server": "Wrong server region selected (code 1006062). Please switch between International and Europe (EU).",
-      "invalid_server_url": "Invalid custom server URL. It must start with https:// and include a valid hostname.",
+      "invalid_server_url": "Invalid custom server URL. It must use HTTPS and include a valid hostname.",
       "cannot_connect": "Failed to connect to Felicity Solar cloud servers.",
       "unknown": "Unexpected error occurred. Please check Home Assistant logs."
     },
@@ -51,7 +51,7 @@
           "enable_remote_controls": "Enable Cloud Remote Controls"
         },
         "data_description": {
-          "custom_server_url": "Leave blank to use the selected region preset. Must start with https://.",
+          "custom_server_url": "Leave blank to use the selected region preset. Custom endpoints must use HTTPS.",
           "enable_remote_controls": "Create cloud control entities (number, select, switch) when OpenAPI access is available. Disable if you only use local control (e.g. Modbus)."
         }
       }
@@ -59,7 +59,7 @@
     "error": {
       "invalid_auth": "Invalid email or password for the selected server.",
       "wrong_server": "Wrong server region selected (code 1006062). Please switch between International and Europe (EU).",
-      "invalid_server_url": "Invalid custom server URL. It must start with https:// and include a valid hostname.",
+      "invalid_server_url": "Invalid custom server URL. It must use HTTPS and include a valid hostname.",
       "cannot_connect": "Failed to connect to the selected Felicity Solar server.",
       "unknown": "Unexpected error occurred. Please check Home Assistant logs."
     }
