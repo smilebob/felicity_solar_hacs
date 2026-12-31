@@ -47,10 +47,12 @@
         "data": {
           "update_interval": "Intervalle d'actualisation (secondes)",
           "server": "Région du serveur",
-          "custom_server_url": "URL de serveur API personnalisée (optionnel)"
+          "custom_server_url": "URL de serveur API personnalisée (optionnel)",
+          "enable_remote_controls": "Activer les contrôles à distance cloud"
         },
         "data_description": {
-          "custom_server_url": "Laissez vide pour utiliser le serveur régional sélectionné. Doit commencer par https://."
+          "custom_server_url": "Laissez vide pour utiliser le serveur régional sélectionné. Doit commencer par https://.",
+          "enable_remote_controls": "Crée les entités de contrôle cloud (number, select, switch) si le compte dispose de l'accès OpenAPI. Désactivez si vous pilotez uniquement en local (ex. Modbus)."
         }
       }
     },

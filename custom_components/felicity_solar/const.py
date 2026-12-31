@@ -5,6 +5,8 @@ CONF_EMAIL = "email"
 CONF_PASSWORD = "password"
 CONF_UPDATE_INTERVAL = "update_interval"
 DEFAULT_UPDATE_INTERVAL = 120
+CONF_ENABLE_REMOTE_CONTROLS = "enable_remote_controls"
+DEFAULT_ENABLE_REMOTE_CONTROLS = True
 
 CONF_SERVER = "server"
 CONF_CUSTOM_SERVER_URL = "custom_server_url"
@@ -18,10 +20,25 @@ SERVER_URLS: dict[str, str] = {
     SERVER_EUROPE: "https://shine-api-eu.felicitysolar.com",
 }
 
+OPENAPI_SERVER_URLS: dict[str, str] = {
+    SERVER_INTERNATIONAL: "https://open-api.felicitysolar.com",
+    SERVER_EUROPE: "https://open-api-eu.felicitysolar.com",
+}
+
 SERVER_NODE_CODES: dict[str, str] = {
     SERVER_INTERNATIONAL: "INT",
     SERVER_EUROPE: "EU",
 }
+
+
+def resolve_openapi_base_url(base_url: str, node_code: str | None = None) -> str:
+    """Resolve the dedicated OpenAPI base URL for a given Shine API base URL."""
+    cleaned = (base_url or SERVER_URLS[DEFAULT_SERVER]).strip().rstrip("/")
+    if cleaned == SERVER_URLS[SERVER_INTERNATIONAL]:
+        return OPENAPI_SERVER_URLS[SERVER_INTERNATIONAL]
+    if cleaned == SERVER_URLS[SERVER_EUROPE]:
+        return OPENAPI_SERVER_URLS[SERVER_EUROPE]
+    return cleaned
 
 
 def resolve_node_code(server: str | None = None, base_url: str | None = None) -> str:

@@ -10,6 +10,8 @@ from .const import (
     CONF_PASSWORD,
     CONF_UPDATE_INTERVAL,
     DEFAULT_UPDATE_INTERVAL,
+    CONF_ENABLE_REMOTE_CONTROLS,
+    DEFAULT_ENABLE_REMOTE_CONTROLS,
     resolve_entry_node_code,
     resolve_entry_server_url,
 )
@@ -89,6 +91,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         update_interval=update_interval,
         base_url=base_url,
         node_code=node_code,
+    )
+    coordinator.enable_remote_controls = bool(
+        entry.options.get(CONF_ENABLE_REMOTE_CONTROLS, DEFAULT_ENABLE_REMOTE_CONTROLS)
     )
 
     # Listen for options changes (update interval adjustment)
@@ -284,16 +289,16 @@ async def async_update_options(hass: HomeAssistant, entry: ConfigEntry) -> None:
         await hass.config_entries.async_reload(entry.entry_id)
         return
 
+    new_enable_controls = bool(
+        entry.options.get(CONF_ENABLE_REMOTE_CONTROLS, DEFAULT_ENABLE_REMOTE_CONTROLS)
+    )
     if (
         getattr(coordinator.api, "base_url", None) != new_base_url
         or getattr(coordinator.api, "node_code", None) != new_node_code
+        or getattr(coordinator, "enable_remote_controls", DEFAULT_ENABLE_REMOTE_CONTROLS) != new_enable_controls
     ):
         _LOGGER.info(
-            "Felicity Solar server changed (%s/%s -> %s/%s); reloading integration",
-            getattr(coordinator.api, "base_url", None),
-            getattr(coordinator.api, "node_code", None),
-            new_base_url,
-            new_node_code,
+            "Felicity Solar server or remote control setting changed; reloading integration"
         )
         await hass.config_entries.async_reload(entry.entry_id)
         return

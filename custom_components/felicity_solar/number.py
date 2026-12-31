@@ -223,6 +223,9 @@ def _parse_param_range(rang: str | None) -> tuple[float, float] | None:
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities):
     """Set up the number platform dynamically based on discovered devices."""
     coordinator = hass.data[DOMAIN][entry.entry_id]
+    if not getattr(coordinator, "enable_remote_controls", True):
+        _LOGGER.info("Remote controls disabled in integration options; skipping number entities")
+        return
 
     entities = []
     if coordinator.data:

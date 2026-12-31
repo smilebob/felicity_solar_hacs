@@ -12,7 +12,7 @@ from Crypto.PublicKey import RSA
 from Crypto.Cipher import PKCS1_v1_5
 import aiohttp
 
-from .const import DEFAULT_SERVER, SERVER_URLS, resolve_node_code
+from .const import DEFAULT_SERVER, SERVER_URLS, resolve_node_code, resolve_openapi_base_url
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -34,6 +34,13 @@ DEFAULT_RSA_PUBLIC_KEY = (
     "6EjIbOvt/Lv7fHWD9JI/YzN4y1gK7C/VQdNGuikQyNg+5W3rg9ecYf9I5uLAQwY/"
     "hxeI3lbNsErebqKe2EbJ8AwcNIC0lDBz53Sq0ML89QapEuy3fB+upuctxLULVDCb"
     "NwIDAQAB\n"
+    "-----END PUBLIC KEY-----"
+)
+
+OPENAPI_RSA_PUBLIC_KEY = (
+    "-----BEGIN PUBLIC KEY-----\n"
+    "MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBAK0GDivaRzIKeTmQnAxAYh2LChuHWDp0"
+    "yHZ0zIvm+Eoi7J+rx7phqR7EtkBDO3HWqAXVkNDeeQaU32P5w1Q4FVUCAwEAAQ==\n"
     "-----END PUBLIC KEY-----"
 )
 
@@ -74,19 +81,20 @@ class FelicitySolarAPI:
     API_URL_DEVICE_LIST = "https://shine-api.felicitysolar.com/device/list_device_all_type"
     API_URL_DEVICE_SNAPSHOT = "https://shine-api.felicitysolar.com/device/get_device_snapshot"
     API_URL_USER_LOGIN = "https://shine-api.felicitysolar.com/userlogin"
-    API_URL_REFRESH_TOKEN = "https://shine-api.felicitysolar.com/openApi/sec/refreshToken"
-    API_URL_USER_INFO = "https://shine-api.felicitysolar.com/openApi/sec/userInfo"
-    API_URL_DEVICE_BASIC = "https://shine-api.felicitysolar.com/openApi/data/deviceDataBasic/"
-    API_URL_DEVICE_WARN = "https://shine-api.felicitysolar.com/openApi/data/deviceDataWarn/"
-    API_URL_DEVICE_SETTING = "https://shine-api.felicitysolar.com/openApi/cmd/deviceSetting"
-    API_URL_DEVICE_SETTING_QUERY = "https://shine-api.felicitysolar.com/openApi/cmd/deviceSetting/"
-    API_URL_DEVICE_SETTING_PARAMS = "https://shine-api.felicitysolar.com/openApi/cmd/deviceSetting/params"
-    API_URL_DEVICE_ENERGY = "https://shine-api.felicitysolar.com/openApi/data/deviceDataEnergy"
-    API_URL_DEVICE_HISTORY = "https://shine-api.felicitysolar.com/openApi/data/deviceDataHistory/"
-    API_URL_DEVICE_POWER = "https://shine-api.felicitysolar.com/openApi/data/devicePowerData/"
-    API_URL_PLANTS_LIST = "https://shine-api.felicitysolar.com/openApi/plants/list"
-    API_URL_PLANT_POWER = "https://shine-api.felicitysolar.com/openApi/data/plantPowerData/"
-    API_URL_PLANT_ENERGY = "https://shine-api.felicitysolar.com/openApi/data/plantDataEnergy"
+    API_URL_OPENAPI_LOGIN = "https://open-api.felicitysolar.com/openApi/sec/login"
+    API_URL_REFRESH_TOKEN = "https://open-api.felicitysolar.com/openApi/sec/refreshToken"
+    API_URL_USER_INFO = "https://open-api.felicitysolar.com/openApi/sec/userInfo"
+    API_URL_DEVICE_BASIC = "https://open-api.felicitysolar.com/openApi/data/deviceDataBasic/"
+    API_URL_DEVICE_WARN = "https://open-api.felicitysolar.com/openApi/data/deviceDataWarn/"
+    API_URL_DEVICE_SETTING = "https://open-api.felicitysolar.com/openApi/cmd/deviceSetting"
+    API_URL_DEVICE_SETTING_QUERY = "https://open-api.felicitysolar.com/openApi/cmd/deviceSetting/"
+    API_URL_DEVICE_SETTING_PARAMS = "https://open-api.felicitysolar.com/openApi/cmd/deviceSetting/params"
+    API_URL_DEVICE_ENERGY = "https://open-api.felicitysolar.com/openApi/data/deviceDataEnergy"
+    API_URL_DEVICE_HISTORY = "https://open-api.felicitysolar.com/openApi/data/deviceDataHistory/"
+    API_URL_DEVICE_POWER = "https://open-api.felicitysolar.com/openApi/data/devicePowerData/"
+    API_URL_PLANTS_LIST = "https://open-api.felicitysolar.com/openApi/plants/list"
+    API_URL_PLANT_POWER = "https://open-api.felicitysolar.com/openApi/data/plantPowerData/"
+    API_URL_PLANT_ENERGY = "https://open-api.felicitysolar.com/openApi/data/plantDataEnergy"
 
     def __init__(
         self,
@@ -103,29 +111,37 @@ class FelicitySolarAPI:
         resolved_base = (base_url or SERVER_URLS[DEFAULT_SERVER]).strip().rstrip("/")
         self.base_url: str = resolved_base
         self.node_code: str = node_code or resolve_node_code(base_url=resolved_base)
+        self.openapi_base_url: str = resolve_openapi_base_url(resolved_base, self.node_code)
+        openapi_base = self.openapi_base_url
+
         self.API_URL_DEVICE_LIST = f"{resolved_base}/device/list_device_all_type"
         self.API_URL_DEVICE_SNAPSHOT = f"{resolved_base}/device/get_device_snapshot"
         self.API_URL_USER_LOGIN = f"{resolved_base}/userlogin"
-        self.API_URL_REFRESH_TOKEN = f"{resolved_base}/openApi/sec/refreshToken"
-        self.API_URL_USER_INFO = f"{resolved_base}/openApi/sec/userInfo"
-        self.API_URL_DEVICE_BASIC = f"{resolved_base}/openApi/data/deviceDataBasic/"
-        self.API_URL_DEVICE_WARN = f"{resolved_base}/openApi/data/deviceDataWarn/"
-        self.API_URL_DEVICE_SETTING = f"{resolved_base}/openApi/cmd/deviceSetting"
-        self.API_URL_DEVICE_SETTING_QUERY = f"{resolved_base}/openApi/cmd/deviceSetting/"
-        self.API_URL_DEVICE_SETTING_PARAMS = f"{resolved_base}/openApi/cmd/deviceSetting/params"
-        self.API_URL_DEVICE_ENERGY = f"{resolved_base}/openApi/data/deviceDataEnergy"
-        self.API_URL_DEVICE_HISTORY = f"{resolved_base}/openApi/data/deviceDataHistory/"
-        self.API_URL_DEVICE_POWER = f"{resolved_base}/openApi/data/devicePowerData/"
-        self.API_URL_PLANTS_LIST = f"{resolved_base}/openApi/plants/list"
-        self.API_URL_PLANT_POWER = f"{resolved_base}/openApi/data/plantPowerData/"
-        self.API_URL_PLANT_ENERGY = f"{resolved_base}/openApi/data/plantDataEnergy"
+        self.API_URL_OPENAPI_LOGIN = f"{openapi_base}/openApi/sec/login"
+        self.API_URL_REFRESH_TOKEN = f"{openapi_base}/openApi/sec/refreshToken"
+        self.API_URL_USER_INFO = f"{openapi_base}/openApi/sec/userInfo"
+        self.API_URL_DEVICE_BASIC = f"{openapi_base}/openApi/data/deviceDataBasic/"
+        self.API_URL_DEVICE_WARN = f"{openapi_base}/openApi/data/deviceDataWarn/"
+        self.API_URL_DEVICE_SETTING = f"{openapi_base}/openApi/cmd/deviceSetting"
+        self.API_URL_DEVICE_SETTING_QUERY = f"{openapi_base}/openApi/cmd/deviceSetting/"
+        self.API_URL_DEVICE_SETTING_PARAMS = f"{openapi_base}/openApi/cmd/deviceSetting/params"
+        self.API_URL_DEVICE_ENERGY = f"{openapi_base}/openApi/data/deviceDataEnergy"
+        self.API_URL_DEVICE_HISTORY = f"{openapi_base}/openApi/data/deviceDataHistory/"
+        self.API_URL_DEVICE_POWER = f"{openapi_base}/openApi/data/devicePowerData/"
+        self.API_URL_PLANTS_LIST = f"{openapi_base}/openApi/plants/list"
+        self.API_URL_PLANT_POWER = f"{openapi_base}/openApi/data/plantPowerData/"
+        self.API_URL_PLANT_ENERGY = f"{openapi_base}/openApi/data/plantDataEnergy"
 
         self.bearer_token: str | None = None
         self.token_expiration: datetime | None = None
         self.refresh_token: str | None = None
+        self.openapi_bearer_token: str | None = None
+        self.openapi_token_expiration: datetime | None = None
+        self.openapi_refresh_token: str | None = None
         self.devices_serial_numbers: list[str] = []
         self.has_openapi_permissions: bool | None = None
         self._auth_lock = asyncio.Lock()
+        self._openapi_auth_lock = asyncio.Lock()
         self._setting_params_cache: dict[tuple[str, str], list[dict]] = {}
         self._unsupported_optional_endpoints: set[str] = set()
 
@@ -175,10 +191,135 @@ class FelicitySolarAPI:
                 self.email,
             )
 
+    def _is_openapi_logged_in(self) -> bool:
+        if not self.openapi_bearer_token or not self.openapi_token_expiration:
+            return False
+        return self.openapi_token_expiration > datetime.now()
+
+    def _encrypt_openapi_password(self, password: str) -> str:
+        key = RSA.import_key(OPENAPI_RSA_PUBLIC_KEY)
+        cipher = PKCS1_v1_5.new(key)
+        encrypted = cipher.encrypt(password.encode("utf-8"))
+        return base64.b64encode(encrypted).decode("utf-8")
+
+    async def _refresh_openapi_token(self) -> bool:
+        if not self.openapi_refresh_token:
+            return False
+        headers = {
+            "accept": "application/json, text/plain, */*",
+            "content-type": "application/json",
+            "Node": self.node_code,
+        }
+        payload = {"refreshToken": self.openapi_refresh_token}
+        try:
+            async with self.session.post(self.API_URL_REFRESH_TOKEN, headers=headers, json=payload) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    if data.get("code") in (200, 0) and isinstance(data.get("data"), dict):
+                        token_data = data["data"]
+                        new_token = token_data.get("token")
+                        if new_token:
+                            clean_token = new_token.replace("Bearer_", "")
+                            decrypted = jwt.decode(clean_token, options={"verify_signature": False})
+                            self.openapi_token_expiration = datetime.fromtimestamp(decrypted["exp"])
+                            self.openapi_bearer_token = new_token
+                            if token_data.get("refreshToken"):
+                                self.openapi_refresh_token = token_data["refreshToken"]
+                            self.has_openapi_permissions = True
+                            return True
+        except Exception as err:
+            _LOGGER.debug("OpenAPI token refresh failed for %s: %s", self.email, err)
+        return False
+
+    async def _login_openapi(self) -> bool:
+        """Authenticate against POST /openApi/sec/login using the OpenAPI RSA public key."""
+        try:
+            password_hash = self._encrypt_openapi_password(self.password)
+        except Exception as err:
+            _LOGGER.warning("Failed to encrypt password for OpenAPI login: %s", err)
+            return False
+
+        headers = {
+            "accept": "application/json, text/plain, */*",
+            "content-type": "application/json",
+            "Node": self.node_code,
+        }
+        payload = {
+            "userName": self.email,
+            "password": password_hash,
+        }
+        try:
+            async with self.session.post(self.API_URL_OPENAPI_LOGIN, headers=headers, json=payload) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    code = data.get("code")
+                    if code in (200, 0) and isinstance(data.get("data"), dict):
+                        token_data = data["data"]
+                        token = token_data.get("token")
+                        if token:
+                            clean_token = token.replace("Bearer_", "")
+                            decrypted = jwt.decode(clean_token, options={"verify_signature": False})
+                            self.openapi_token_expiration = datetime.fromtimestamp(decrypted["exp"])
+                            self.openapi_bearer_token = token
+                            if token_data.get("refreshToken"):
+                                self.openapi_refresh_token = token_data["refreshToken"]
+                            self.has_openapi_permissions = True
+                            _LOGGER.info(
+                                "OpenAPI login successful for %s on %s",
+                                self.email,
+                                self.openapi_base_url,
+                            )
+                            return True
+                    if code in (2001528, 1002006, 1002001):
+                        self._handle_permission_denied(self.email, f"openapi login (code {code})")
+                        return False
+                    _LOGGER.warning(
+                        "OpenAPI login returned code %s for %s: %s",
+                        code,
+                        self.email,
+                        data.get("message"),
+                    )
+                elif response.status in (401, 403):
+                    self._handle_permission_denied(self.email, f"openapi login (HTTP {response.status})")
+                    return False
+                else:
+                    body = await response.text()
+                    _LOGGER.warning("OpenAPI login returned HTTP %s for %s: %s", response.status, self.email, body)
+        except Exception as err:
+            _LOGGER.warning("OpenAPI login failed for %s: %s", self.email, err)
+        return False
+
+    async def _ensure_openapi_authenticated(self) -> bool:
+        """Ensure an OpenAPI JWT is obtained via POST /openApi/sec/login when available."""
+        if self.has_openapi_permissions is False:
+            return False
+        await self._ensure_authenticated()
+        if self._is_openapi_logged_in():
+            return True
+        async with self._openapi_auth_lock:
+            if self.has_openapi_permissions is False:
+                return False
+            if self._is_openapi_logged_in():
+                return True
+            if await self._refresh_openapi_token():
+                return True
+            await self._login_openapi()
+        return self.has_openapi_permissions is not False
+
+    async def _reauthenticate_openapi(self, failed_token: str | None = None) -> None:
+        """Re-authenticate OpenAPI token (and fall back to Shine _reauthenticate if OpenAPI token wasn't used)."""
+        if self.openapi_bearer_token:
+            async with self._openapi_auth_lock:
+                if failed_token and self.openapi_bearer_token != failed_token and self._is_openapi_logged_in():
+                    return
+                if await self._login_openapi():
+                    return
+        await self._reauthenticate(failed_token)
+
     def _openapi_headers(self, content_type: str | None = None) -> dict[str, str]:
         headers = {
             "Accept": "application/json, text/plain, */*",
-            "Authorization": self.bearer_token,
+            "Authorization": self.openapi_bearer_token or self.bearer_token,
             "Lang": "en_US",
             "Node": self.node_code,
         }
@@ -198,10 +339,9 @@ class FelicitySolarAPI:
 
     async def get_device_basic_info(self, device_sn: str, _retried: bool = False) -> dict:
         """Fetch basic device info (firmware version, collector SN, status, type/subType) from OpenAPI."""
-        if self.has_openapi_permissions is False:
+        if not await self._ensure_openapi_authenticated():
             return {}
-        await self._ensure_authenticated()
-        used_token = self.bearer_token
+        used_token = self.openapi_bearer_token or self.bearer_token
 
         _LOGGER.debug("Fetching basic device info for %s", device_sn)
         headers = self._openapi_headers()
@@ -218,7 +358,7 @@ class FelicitySolarAPI:
                     elif code in (999, 998):
                         if not _retried:
                             _LOGGER.warning("Token expired during basic info fetch for %s, re-authenticating", device_sn)
-                            await self._reauthenticate(used_token)
+                            await self._reauthenticate_openapi(used_token)
                             return await self.get_device_basic_info(device_sn, _retried=True)
                         _LOGGER.warning("Basic info fetch for %s still returned code %s after retry", device_sn, code)
                     elif code == 2001528:
@@ -226,6 +366,11 @@ class FelicitySolarAPI:
                         return {}
                     else:
                         _LOGGER.warning("Basic info query returned code %s for %s: %s", code, device_sn, data.get("message"))
+                elif response.status in (401, 403):
+                    if not _retried and await self._login_openapi():
+                        return await self.get_device_basic_info(device_sn, _retried=True)
+                    self._handle_permission_denied(device_sn, f"basic info (HTTP {response.status})")
+                    return {}
                 else:
                     body = await response.text()
                     _LOGGER.warning("Basic info query for %s returned HTTP %s: %s", device_sn, response.status, body)
@@ -244,10 +389,9 @@ class FelicitySolarAPI:
         _retried: bool = False,
     ) -> list[dict]:
         """Fetch alarms and warnings for a device from OpenAPI (defaulting to active/unprocessed state='0')."""
-        if self.has_openapi_permissions is False:
+        if not await self._ensure_openapi_authenticated():
             return []
-        await self._ensure_authenticated()
-        used_token = self.bearer_token
+        used_token = self.openapi_bearer_token or self.bearer_token
 
         _LOGGER.debug("Fetching warnings for device %s (state=%s)", device_sn, state)
         headers = self._openapi_headers()
@@ -276,7 +420,7 @@ class FelicitySolarAPI:
                     elif code in (999, 998):
                         if not _retried:
                             _LOGGER.warning("Token expired during warning fetch for %s, re-authenticating", device_sn)
-                            await self._reauthenticate(used_token)
+                            await self._reauthenticate_openapi(used_token)
                             return await self.get_device_warnings(
                                 device_sn,
                                 state=state,
@@ -290,6 +434,17 @@ class FelicitySolarAPI:
                         return []
                     else:
                         _LOGGER.warning("Warning query returned code %s for %s: %s", code, device_sn, data.get("message"))
+                elif response.status in (401, 403):
+                    if not _retried and await self._login_openapi():
+                        return await self.get_device_warnings(
+                            device_sn,
+                            state=state,
+                            start_time=start_time,
+                            end_time=end_time,
+                            _retried=True,
+                        )
+                    self._handle_permission_denied(device_sn, f"warnings (HTTP {response.status})")
+                    return []
                 else:
                     body = await response.text()
                     _LOGGER.warning("Warning query for %s returned HTTP %s: %s", device_sn, response.status, body)
@@ -301,10 +456,9 @@ class FelicitySolarAPI:
 
     async def get_device_settings(self, device_sn: str, _retried: bool = False) -> dict:
         """Fetch remote control settings for an inverter device from OpenAPI."""
-        if self.has_openapi_permissions is False:
+        if not await self._ensure_openapi_authenticated():
             return {}
-        await self._ensure_authenticated()
-        used_token = self.bearer_token
+        used_token = self.openapi_bearer_token or self.bearer_token
 
         _LOGGER.info("Fetching remote settings for inverter %s", device_sn)
         headers = self._openapi_headers()
@@ -323,7 +477,7 @@ class FelicitySolarAPI:
                     elif code in (999, 998):
                         if not _retried:
                             _LOGGER.warning("Token expired during settings fetch for %s, re-authenticating", device_sn)
-                            await self._reauthenticate(used_token)
+                            await self._reauthenticate_openapi(used_token)
                             return await self.get_device_settings(device_sn, _retried=True)
                         _LOGGER.warning("Settings fetch for %s still returned code %s after retry", device_sn, code)
                     elif code == 2001528:
@@ -340,6 +494,11 @@ class FelicitySolarAPI:
                             "Settings query returned code %s for %s: %s (data: %s)",
                             code, device_sn, data.get("message"), data.get("data")
                         )
+                elif response.status in (401, 403):
+                    if not _retried and await self._login_openapi():
+                        return await self.get_device_settings(device_sn, _retried=True)
+                    self._handle_permission_denied(device_sn, f"settings (HTTP {response.status})")
+                    return {}
                 elif response.status == 404:
                     # Fallback attempt without path variable, using query parameter only
                     alt_url = self.API_URL_DEVICE_SETTING
@@ -386,8 +545,9 @@ class FelicitySolarAPI:
         if cache_key in self._setting_params_cache:
             return self._setting_params_cache[cache_key]
 
-        await self._ensure_authenticated()
-        used_token = self.bearer_token
+        if not await self._ensure_openapi_authenticated():
+            return []
+        used_token = self.openapi_bearer_token or self.bearer_token
         headers = self._openapi_headers()
         params = {"typeCode": cache_key[0], "subTypeCode": cache_key[1]}
 
@@ -402,13 +562,16 @@ class FelicitySolarAPI:
                     elif code in (999, 998):
                         if not _retried:
                             _LOGGER.warning("Token expired during setting params fetch, re-authenticating")
-                            await self._reauthenticate(used_token)
+                            await self._reauthenticate_openapi(used_token)
                             return await self.get_device_setting_params(type_code, sub_type_code, _retried=True)
                     elif code == 2001528:
                         self._mark_optional_endpoint_unsupported("setting_params")
                         return []
                     else:
                         _LOGGER.debug("Setting params query returned code %s for %s: %s", code, cache_key, data.get("message"))
+                elif response.status in (401, 403):
+                    self._mark_optional_endpoint_unsupported("setting_params")
+                    return []
         except FelicityAuthError:
             raise
         except Exception as err:
@@ -417,16 +580,15 @@ class FelicitySolarAPI:
 
     async def set_device_setting(self, device_sn: str, content: dict, _retried: bool = False) -> bool:
         """Send remote control settings for an inverter device to OpenAPI."""
-        if self.has_openapi_permissions is False:
+        if not await self._ensure_openapi_authenticated():
             _LOGGER.error("Cannot set parameter on device %s: account %s lacks OpenAPI permissions (code 2001528)", device_sn, self.email)
             return False
-        await self._ensure_authenticated()
-        used_token = self.bearer_token
+        used_token = self.openapi_bearer_token or self.bearer_token
 
         _LOGGER.info("Sending setting command for device %s: %s", device_sn, content)
         headers = {
             "accept": "application/json, text/plain, */*",
-            "authorization": self.bearer_token,
+            "authorization": used_token,
             "content-type": "application/json",
             "lang": "en_US",
             "Node": self.node_code,
@@ -447,7 +609,7 @@ class FelicitySolarAPI:
                     elif code in (999, 998):
                         if not _retried:
                             _LOGGER.warning("Token expired during setting command for %s, re-authenticating", device_sn)
-                            await self._reauthenticate(used_token)
+                            await self._reauthenticate_openapi(used_token)
                             return await self.set_device_setting(device_sn, content, _retried=True)
                         _LOGGER.error("Setting command for %s still returned code %s after retry", device_sn, code)
                     elif code == 1006051:
@@ -457,6 +619,11 @@ class FelicitySolarAPI:
                         return False
                     else:
                         _LOGGER.error("Setting command failed for %s (code %s): %s", device_sn, code, data.get("message"))
+                elif response.status in (401, 403):
+                    if not _retried and await self._login_openapi():
+                        return await self.set_device_setting(device_sn, content, _retried=True)
+                    self._handle_permission_denied(device_sn, f"set device setting (HTTP {response.status})")
+                    return False
                 else:
                     _LOGGER.error("HTTP error %s when setting parameters on %s", response.status, device_sn)
         except FelicityAuthError:
@@ -475,10 +642,9 @@ class FelicitySolarAPI:
         _retried: bool = False,
     ) -> dict:
         """Fetch historical aggregated energy data (day/month/year/total) from OpenAPI."""
-        if self.has_openapi_permissions is False:
+        if not await self._ensure_openapi_authenticated():
             return {}
-        await self._ensure_authenticated()
-        used_token = self.bearer_token
+        used_token = self.openapi_bearer_token or self.bearer_token
 
         clamped_size = max(1, min(int(page_size), MAX_OPENAPI_PAGE_SIZE))
         _LOGGER.debug("Fetching energy data for device %s (dim=%s)", device_sn, time_dimension)
@@ -502,7 +668,7 @@ class FelicitySolarAPI:
                     elif code in (999, 998):
                         if not _retried:
                             _LOGGER.warning("Token expired during energy data fetch for %s, re-authenticating", device_sn)
-                            await self._reauthenticate(used_token)
+                            await self._reauthenticate_openapi(used_token)
                             return await self.get_device_energy_data(
                                 device_sn,
                                 time_dimension,
@@ -517,6 +683,9 @@ class FelicitySolarAPI:
                         return {}
                     else:
                         _LOGGER.debug("Energy data query returned code %s for %s: %s", code, device_sn, data.get("message"))
+                elif response.status in (401, 403):
+                    self._handle_permission_denied(device_sn, f"energy data (HTTP {response.status})")
+                    return {}
         except FelicityAuthError:
             raise
         except Exception as err:
@@ -532,10 +701,9 @@ class FelicitySolarAPI:
         _retried: bool = False,
     ) -> dict:
         """Fetch historical real-time snapshot records for a device from OpenAPI."""
-        if self.has_openapi_permissions is False:
+        if not await self._ensure_openapi_authenticated():
             return {}
-        await self._ensure_authenticated()
-        used_token = self.bearer_token
+        used_token = self.openapi_bearer_token or self.bearer_token
 
         clamped_size = max(1, min(int(page_size), MAX_OPENAPI_PAGE_SIZE))
         _LOGGER.debug("Fetching history data for device %s", device_sn)
@@ -558,7 +726,7 @@ class FelicitySolarAPI:
                     elif code in (999, 998):
                         if not _retried:
                             _LOGGER.warning("Token expired during history data fetch for %s, re-authenticating", device_sn)
-                            await self._reauthenticate(used_token)
+                            await self._reauthenticate_openapi(used_token)
                             return await self.get_device_history_data(
                                 device_sn,
                                 date_str,
@@ -572,6 +740,9 @@ class FelicitySolarAPI:
                         return {}
                     else:
                         _LOGGER.debug("History data query returned code %s for %s: %s", code, device_sn, data.get("message"))
+                elif response.status in (401, 403):
+                    self._handle_permission_denied(device_sn, f"history data (HTTP {response.status})")
+                    return {}
         except FelicityAuthError:
             raise
         except Exception as err:
@@ -585,8 +756,9 @@ class FelicitySolarAPI:
             or "device_power" in self._unsupported_optional_endpoints
         ):
             return {}
-        await self._ensure_authenticated()
-        used_token = self.bearer_token
+        if not await self._ensure_openapi_authenticated():
+            return {}
+        used_token = self.openapi_bearer_token or self.bearer_token
 
         headers = self._openapi_headers()
         url = f"{self.API_URL_DEVICE_POWER}{device_sn}"
@@ -598,11 +770,14 @@ class FelicitySolarAPI:
                     if code in (200, 0) and isinstance(data.get("data"), dict):
                         return data["data"]
                     elif code in (999, 998) and not _retried:
-                        await self._reauthenticate(used_token)
+                        await self._reauthenticate_openapi(used_token)
                         return await self.get_device_power_data(device_sn, _retried=True)
                     elif code == 2001528:
                         self._mark_optional_endpoint_unsupported("device_power")
                         return {}
+                elif response.status in (401, 403):
+                    self._mark_optional_endpoint_unsupported("device_power")
+                    return {}
         except FelicityAuthError:
             raise
         except Exception as err:
@@ -622,8 +797,9 @@ class FelicitySolarAPI:
             or "plants_list" in self._unsupported_optional_endpoints
         ):
             return []
-        await self._ensure_authenticated()
-        used_token = self.bearer_token
+        if not await self._ensure_openapi_authenticated():
+            return []
+        used_token = self.openapi_bearer_token or self.bearer_token
 
         clamped_size = max(1, min(int(page_size), MAX_OPENAPI_PAGE_SIZE))
         headers = self._openapi_headers()
@@ -643,7 +819,7 @@ class FelicitySolarAPI:
                         items = data["data"].get("dataList")
                         return items if isinstance(items, list) else []
                     elif code in (999, 998) and not _retried:
-                        await self._reauthenticate(used_token)
+                        await self._reauthenticate_openapi(used_token)
                         return await self.get_plants_list(
                             page_num=page_num,
                             page_size=page_size,
@@ -653,6 +829,9 @@ class FelicitySolarAPI:
                     elif code == 2001528:
                         self._mark_optional_endpoint_unsupported("plants_list")
                         return []
+                elif response.status in (401, 403):
+                    self._mark_optional_endpoint_unsupported("plants_list")
+                    return []
         except FelicityAuthError:
             raise
         except Exception as err:
@@ -667,8 +846,9 @@ class FelicitySolarAPI:
             or not plant_id
         ):
             return {}
-        await self._ensure_authenticated()
-        used_token = self.bearer_token
+        if not await self._ensure_openapi_authenticated():
+            return {}
+        used_token = self.openapi_bearer_token or self.bearer_token
 
         headers = self._openapi_headers()
         url = f"{self.API_URL_PLANT_POWER}{plant_id}"
@@ -680,11 +860,14 @@ class FelicitySolarAPI:
                     if code in (200, 0) and isinstance(data.get("data"), dict):
                         return data["data"]
                     elif code in (999, 998) and not _retried:
-                        await self._reauthenticate(used_token)
+                        await self._reauthenticate_openapi(used_token)
                         return await self.get_plant_power_data(plant_id, _retried=True)
                     elif code == 2001528:
                         self._mark_optional_endpoint_unsupported("plant_power")
                         return {}
+                elif response.status in (401, 403):
+                    self._mark_optional_endpoint_unsupported("plant_power")
+                    return {}
         except FelicityAuthError:
             raise
         except Exception as err:
@@ -709,8 +892,9 @@ class FelicitySolarAPI:
             or not plant_id
         ):
             return {}
-        await self._ensure_authenticated()
-        used_token = self.bearer_token
+        if not await self._ensure_openapi_authenticated():
+            return {}
+        used_token = self.openapi_bearer_token or self.bearer_token
 
         clamped_size = max(1, min(int(page_size), MAX_OPENAPI_PAGE_SIZE))
         headers = self._openapi_headers()
@@ -734,7 +918,7 @@ class FelicitySolarAPI:
                     if code in (200, 0) and isinstance(data.get("data"), dict):
                         return data["data"]
                     elif code in (999, 998) and not _retried:
-                        await self._reauthenticate(used_token)
+                        await self._reauthenticate_openapi(used_token)
                         return await self.get_plant_energy_data(
                             plant_id,
                             time_dimension=time_dimension,
@@ -748,6 +932,9 @@ class FelicitySolarAPI:
                     elif code == 2001528:
                         self._mark_optional_endpoint_unsupported("plant_energy")
                         return {}
+                elif response.status in (401, 403):
+                    self._mark_optional_endpoint_unsupported("plant_energy")
+                    return {}
         except FelicityAuthError:
             raise
         except Exception as err:
@@ -761,8 +948,9 @@ class FelicitySolarAPI:
             or "user_info" in self._unsupported_optional_endpoints
         ):
             return {}
-        await self._ensure_authenticated()
-        used_token = self.bearer_token
+        if not await self._ensure_openapi_authenticated():
+            return {}
+        used_token = self.openapi_bearer_token or self.bearer_token
 
         headers = self._openapi_headers()
         try:
@@ -773,11 +961,14 @@ class FelicitySolarAPI:
                     if code in (200, 0) and isinstance(data.get("data"), dict):
                         return data["data"]
                     elif code in (999, 998) and not _retried:
-                        await self._reauthenticate(used_token)
+                        await self._reauthenticate_openapi(used_token)
                         return await self.get_user_info(_retried=True)
                     elif code == 2001528:
                         self._mark_optional_endpoint_unsupported("user_info")
                         return {}
+                elif response.status in (401, 403):
+                    self._mark_optional_endpoint_unsupported("user_info")
+                    return {}
         except FelicityAuthError:
             raise
         except Exception as err:

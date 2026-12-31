@@ -170,6 +170,7 @@ def _ensure_ha_mocks() -> None:
     if "homeassistant.helpers.selector" not in sys.modules:
         ha_selector = types.ModuleType("homeassistant.helpers.selector")
         ha_selector.SelectSelector = MagicMock()
+        ha_selector.BooleanSelector = MagicMock()
         ha_selector.SelectSelectorConfig = MagicMock()
         ha_selector.SelectSelectorMode = MagicMock()
         ha_selector.TextSelector = MagicMock()
@@ -279,17 +280,19 @@ class TestServerSelection(unittest.IsolatedAsyncioTestCase):
     def test_api_derives_all_endpoints_from_base_url(self):
         eu_client = FelicitySolarAPI("user@example.com", "pw", MagicMock(), base_url="https://shine-api-eu.felicitysolar.com/")
         self.assertEqual(eu_client.base_url, "https://shine-api-eu.felicitysolar.com")
+        self.assertEqual(eu_client.openapi_base_url, "https://open-api-eu.felicitysolar.com")
         self.assertEqual(eu_client.node_code, "EU")
         self.assertEqual(eu_client.API_URL_DEVICE_LIST, "https://shine-api-eu.felicitysolar.com/device/list_device_all_type")
         self.assertEqual(eu_client.API_URL_DEVICE_SNAPSHOT, "https://shine-api-eu.felicitysolar.com/device/get_device_snapshot")
         self.assertEqual(eu_client.API_URL_USER_LOGIN, "https://shine-api-eu.felicitysolar.com/userlogin")
-        self.assertEqual(eu_client.API_URL_REFRESH_TOKEN, "https://shine-api-eu.felicitysolar.com/openApi/sec/refreshToken")
-        self.assertEqual(eu_client.API_URL_DEVICE_BASIC, "https://shine-api-eu.felicitysolar.com/openApi/data/deviceDataBasic/")
-        self.assertEqual(eu_client.API_URL_DEVICE_WARN, "https://shine-api-eu.felicitysolar.com/openApi/data/deviceDataWarn/")
-        self.assertEqual(eu_client.API_URL_DEVICE_SETTING, "https://shine-api-eu.felicitysolar.com/openApi/cmd/deviceSetting")
-        self.assertEqual(eu_client.API_URL_DEVICE_SETTING_QUERY, "https://shine-api-eu.felicitysolar.com/openApi/cmd/deviceSetting/")
-        self.assertEqual(eu_client.API_URL_DEVICE_ENERGY, "https://shine-api-eu.felicitysolar.com/openApi/data/deviceDataEnergy")
-        self.assertEqual(eu_client.API_URL_DEVICE_HISTORY, "https://shine-api-eu.felicitysolar.com/openApi/data/deviceDataHistory/")
+        self.assertEqual(eu_client.API_URL_OPENAPI_LOGIN, "https://open-api-eu.felicitysolar.com/openApi/sec/login")
+        self.assertEqual(eu_client.API_URL_REFRESH_TOKEN, "https://open-api-eu.felicitysolar.com/openApi/sec/refreshToken")
+        self.assertEqual(eu_client.API_URL_DEVICE_BASIC, "https://open-api-eu.felicitysolar.com/openApi/data/deviceDataBasic/")
+        self.assertEqual(eu_client.API_URL_DEVICE_WARN, "https://open-api-eu.felicitysolar.com/openApi/data/deviceDataWarn/")
+        self.assertEqual(eu_client.API_URL_DEVICE_SETTING, "https://open-api-eu.felicitysolar.com/openApi/cmd/deviceSetting")
+        self.assertEqual(eu_client.API_URL_DEVICE_SETTING_QUERY, "https://open-api-eu.felicitysolar.com/openApi/cmd/deviceSetting/")
+        self.assertEqual(eu_client.API_URL_DEVICE_ENERGY, "https://open-api-eu.felicitysolar.com/openApi/data/deviceDataEnergy")
+        self.assertEqual(eu_client.API_URL_DEVICE_HISTORY, "https://open-api-eu.felicitysolar.com/openApi/data/deviceDataHistory/")
 
     async def test_token_cache_isolated_by_email_and_base_url(self):
         with tempfile.TemporaryDirectory() as tmpdir:

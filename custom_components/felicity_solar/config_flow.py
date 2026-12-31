@@ -11,6 +11,8 @@ from .const import (
     CONF_PASSWORD,
     CONF_UPDATE_INTERVAL,
     DEFAULT_UPDATE_INTERVAL,
+    CONF_ENABLE_REMOTE_CONTROLS,
+    DEFAULT_ENABLE_REMOTE_CONTROLS,
     CONF_SERVER,
     CONF_CUSTOM_SERVER_URL,
     SERVER_INTERNATIONAL,
@@ -220,11 +222,17 @@ class FelicitySolarOptionsFlowHandler(config_entries.OptionsFlow):
             if CONF_CUSTOM_SERVER_URL in entry.options
             else (entry.data.get(CONF_CUSTOM_SERVER_URL) or "")
         )
+        current_enable_controls = bool(
+            entry.options.get(CONF_ENABLE_REMOTE_CONTROLS, DEFAULT_ENABLE_REMOTE_CONTROLS)
+        )
 
         if user_input is not None:
             server = user_input.get(CONF_SERVER, current_server)
             custom_url = (user_input.get(CONF_CUSTOM_SERVER_URL) or "").strip()
             new_interval = user_input.get(CONF_UPDATE_INTERVAL, current_interval)
+            enable_controls = bool(
+                user_input.get(CONF_ENABLE_REMOTE_CONTROLS, current_enable_controls)
+            )
 
             try:
                 new_base_url = resolve_server_url(server, custom_url)
@@ -248,6 +256,7 @@ class FelicitySolarOptionsFlowHandler(config_entries.OptionsFlow):
                         CONF_UPDATE_INTERVAL: new_interval,
                         CONF_SERVER: server,
                         CONF_CUSTOM_SERVER_URL: custom_url,
+                        CONF_ENABLE_REMOTE_CONTROLS: enable_controls,
                     }
                     return self.async_create_entry(title="", data=normalized_options)
                 errors["base"] = error_key
@@ -266,6 +275,7 @@ class FelicitySolarOptionsFlowHandler(config_entries.OptionsFlow):
                 ),
                 vol.Required(CONF_SERVER, default=current_server): SERVER_SELECTOR,
                 vol.Optional(CONF_CUSTOM_SERVER_URL, default=current_custom_url): CUSTOM_URL_SELECTOR,
+                vol.Optional(CONF_ENABLE_REMOTE_CONTROLS, default=current_enable_controls): selector.BooleanSelector(),
             }),
             errors=errors,
         )

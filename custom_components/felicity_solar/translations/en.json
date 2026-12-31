@@ -47,10 +47,12 @@
         "data": {
           "update_interval": "Telemetry Update Interval (seconds)",
           "server": "Server Region",
-          "custom_server_url": "Custom API Server URL (optional)"
+          "custom_server_url": "Custom API Server URL (optional)",
+          "enable_remote_controls": "Enable Cloud Remote Controls"
         },
         "data_description": {
-          "custom_server_url": "Leave blank to use the selected region preset. Must start with https://."
+          "custom_server_url": "Leave blank to use the selected region preset. Must start with https://.",
+          "enable_remote_controls": "Create cloud control entities (number, select, switch) when OpenAPI access is available. Disable if you only use local control (e.g. Modbus)."
         }
       }
     },

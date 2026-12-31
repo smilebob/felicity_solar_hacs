@@ -537,6 +537,57 @@ class TestPhase4ServicesAndDiagnostics(unittest.IsolatedAsyncioTestCase):
         parsed = select_module._parse_enum_options_from_range("100:100V 110:110V 120:120V")
         self.assertEqual(parsed, {"100V": 100, "110V": 110, "120V": 120})
 
+    async def test_openapi_dedicated_login_and_401_disables_spam(self):
+        session = MagicMock()
+        session.post = MagicMock(
+            return_value=_AsyncResponseCM(
+                200,
+                {
+                    "code": 200,
+                    "data": {
+                        "token": "Bearer_openapi_jwt",
+                        "refreshToken": "Bearer_openapi_refresh",
+                    },
+                },
+            )
+        )
+        client = FelicitySolarAPI("user@example.com", "secret", session, base_url="https://shine-api-eu.felicitysolar.com")
+        client._encrypt_openapi_password = MagicMock(return_value="enc_pw")
+        with patch.object(api_module.jwt, "decode", return_value={"exp": 4102444800}):
+            ok = await client._login_openapi()
+        self.assertTrue(ok)
+        self.assertEqual(client.openapi_bearer_token, "Bearer_openapi_jwt")
+        self.assertEqual(client._openapi_headers()["Authorization"], "Bearer_openapi_jwt")
+        self.assertIs(client.has_openapi_permissions, True)
+
+        # HTTP 401 on OpenAPI login disables OpenAPI cleanly without raising
+        session_401 = MagicMock()
+        session_401.post = MagicMock(return_value=_AsyncResponseCM(401, {"status": 401, "error": "Unauthorized"}))
+        client_401 = FelicitySolarAPI("user@example.com", "secret", session_401, base_url="https://shine-api-eu.felicitysolar.com")
+        client_401._encrypt_openapi_password = MagicMock(return_value="enc_pw")
+        self.assertFalse(await client_401._login_openapi())
+        self.assertIs(client_401.has_openapi_permissions, False)
+
+    async def test_enable_remote_controls_false_skips_all_control_entities(self):
+        coord = MagicMock()
+        coord.enable_remote_controls = False
+        coord.api = MagicMock(has_openapi_permissions=True)
+        coord.data = {
+            "INV1": {
+                "type": DeviceTypeEnum.HIGH_FREQUENCY_INVERTER,
+                "settings": {"operatedMode": "0", "batteryMaxChargedCurrent": "50", "gridChargeEnable": "1"},
+            }
+        }
+        hass = MagicMock()
+        hass.data = {DOMAIN: {"entry1": coord}}
+        entry = MagicMock(entry_id="entry1")
+
+        added = []
+        await number_module.async_setup_entry(hass, entry, added.extend)
+        await select_module.async_setup_entry(hass, entry, added.extend)
+        await switch_module.async_setup_entry(hass, entry, added.extend)
+        self.assertEqual(added, [])
+
 
 if __name__ == "__main__":
     unittest.main()
