@@ -4,6 +4,7 @@ import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.core import callback
 from homeassistant.helpers import selector
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .const import (
     DOMAIN,
@@ -26,7 +27,6 @@ from .api import (
     FelicityAuthError,
     FelicityServerRegionError,
     FelicitySolarAPI,
-    create_felicity_client_session,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -59,7 +59,7 @@ async def _validate_credentials(
     hass, email: str, password: str, base_url: str, node_code: str | None = None
 ) -> str | None:
     """Validate credentials against the target server, returning an error key or None on success."""
-    session = create_felicity_client_session(hass)
+    session = async_get_clientsession(hass)
     try:
         api = FelicitySolarAPI(email, password, session, base_url=base_url, node_code=node_code)
         await api.initialize()
@@ -76,8 +76,6 @@ async def _validate_credentials(
     except Exception as err:
         _LOGGER.error("Unexpected error authenticating %s on %s: %s", email, base_url, err)
         return "unknown"
-    finally:
-        await session.close()
 
 
 class FelicitySolarConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -95,7 +93,7 @@ class FelicitySolarConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         errors = {}
 
         if user_input is not None:
-            email = user_input[CONF_EMAIL]
+            email = user_input[CONF_EMAIL].strip()
             password = user_input[CONF_PASSWORD]
             server = user_input.get(CONF_SERVER, DEFAULT_SERVER)
             custom_url = (user_input.get(CONF_CUSTOM_SERVER_URL) or "").strip()
@@ -105,6 +103,8 @@ class FelicitySolarConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             except ValueError:
                 errors["base"] = "invalid_server_url"
             else:
+                await self.async_set_unique_id(email.lower())
+                self._abort_if_unique_id_configured()
                 node_code = resolve_node_code(server, base_url)
                 error_key = await _validate_credentials(self.hass, email, password, base_url, node_code)
                 if error_key is None:

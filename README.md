@@ -21,7 +21,7 @@ Looking for a **Home Assistant integration for Felicity Solar or Felicity ESS**?
 ### Why Choose This Integration?
 * **Zero Extra Hardware**: Uses the stock Wi-Fi / Ethernet datalogger stick included with your Felicity Solar or Felicity ESS equipment.
 * **International (`INT`) & Europe (`EU`) Cloud Support**: Native support for both `shine-api.felicitysolar.com` (`INT`) and migrated European accounts on `shine-api-eu.felicitysolar.com` (`EU`, resolving **FSolar Error `1006062`**).
-* **Universal Remote Control (OpenAPI + Shine Fallback)**: Full remote parameter control (`select`, `number`, `switch`, Time-of-Use / ECO rules) via the official Felicity OpenAPI, **with automatic Shine Portal fallback** so standard residential accounts (even without enterprise OpenAPI privileges / error `2001528`) can read and write inverter settings!
+* **Universal Remote Control (OpenAPI + Shine Fallback)**: Full remote parameter control (`select`, `number`, `switch`, Time-of-Use / ECO rules) via the official Felicity OpenAPI, **with automatic Shine Portal fallback** so standard residential accounts (even without enterprise OpenAPI privileges / error `2001528`) can read and write standard portal-exposed inverter settings! *(ECO / TOU rule scheduling via `set_eco_rule` requires Felicity OpenAPI access.)*
 * **Inverters + Lithium Batteries + Solar Plants**: Monitors T-REX / IVEM / IVGM inverters, LUX / FLA / FLB / LPBF / LPBA 48V & 51.2V LiFePO4 battery packs, and aggregated site/plant power.
 * **100% Home Assistant Energy Dashboard Ready**: Native `device_class: energy` and `state_class: total_increasing` sensors for solar production, battery charge/discharge, grid import/export, and home load.
 
@@ -99,8 +99,8 @@ Automate your solar self-consumption, dynamic electricity tariffs (Tempo, Tibber
 * **`switch` Controls**: `Grid Charge Enable`, `Time of Use (TOU) Enable`, `Grid Peak Shaving`, `Inverter Remote Standby`, `AC Output Relay`, `Generator Charge Enable`, `Buzzer`, `LCD Backlight`, `Anti-Islanding`, `Overload Auto-Reset` (can also be toggled read-only via the `Enable Remote Controls` option).
 
 ### 🔌 5. Home Assistant Automation Actions (`services.yaml`)
-* `felicity_solar.set_eco_rule`: Schedule automated **Time-of-Use (TOU) / Economic Mode** charging & discharging slots (Rules 1–10) with start/stop times, power, voltage, target SOC, date ranges, and active weekdays.
-* `felicity_solar.set_device_setting`: Send custom key-value parameter payloads to any inverter.
+* `felicity_solar.set_eco_rule`: Schedule automated **Time-of-Use (TOU) / Economic Mode** charging & discharging slots (Rules 1–10) with start/stop times, power, voltage, target SOC, date ranges, and active weekdays *(requires Felicity OpenAPI access; not supported over the Shine Portal fallback)*.
+* `felicity_solar.set_device_setting` *(admin-only)*: Send custom key-value parameter payloads to any inverter (destructive reset/clear parameters are refused).
 * `felicity_solar.query_energy_data` & `felicity_solar.query_history_data`: Query day, month, year, or lifetime historical aggregates and telemetry snapshots.
 
 ### 🌐 6. 3-Phase Grid, Backup (EPS), Smart Load & Generator
@@ -164,7 +164,7 @@ Open **Settings** → **Dashboards** → **Energy** and assign:
 Felicity migrated European user accounts to a dedicated EU cloud cluster (`shine-api-eu.felicitysolar.com`). Go to **Settings** → **Devices & Services** → **Felicity Solar & Felicity ESS** → **Configure** (or Reauthenticate) and switch **Server Region** from `International` to **Europe / EU**.
 
 ### What if my account gets OpenAPI error `2001528` (no OpenAPI privileges)?
-Standard consumer accounts sometimes return code `2001528` on enterprise OpenAPI endpoints. Starting in **v1.2.2+**, this integration **automatically falls back to the Shine Portal control API**, allowing you to still read and modify inverter settings (`Work Mode`, `Charge Current`, `SOC limits`, `TOU rules`, etc.) seamlessly without log spam!
+Standard consumer accounts sometimes return code `2001528` on enterprise OpenAPI endpoints. Starting in **v1.2.2+**, this integration **automatically falls back to the Shine Portal control API**, allowing you to still read and modify standard portal-exposed inverter settings (`Work Mode`, `Charge Current`, `SOC limits`, etc.) seamlessly without log spam! Note that `set_eco_rule` (ECO / TOU rule scheduling) requires Felicity OpenAPI access and is not supported over the Shine Portal fallback.
 
 ### Why do some individual battery cell voltages (`Cell 1`–`16`) appear as `Unavailable`?
 Depending on battery model and datalogger firmware, the cloud may transmit aggregate BMS health (`maxCellVoltage`, `minCellVoltage`, `dV Cells`, `SOC`, `SOH`) without streaming per-cell voltages. Unavailable cells are marked cleanly without polluting your Home Assistant logs.

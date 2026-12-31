@@ -184,11 +184,14 @@ def _ensure_ha_mocks() -> None:
 
 
 _ensure_ha_mocks()
+from tests._ha_mocks import AbortFlow, FakeStore, ensure_ha_helper_mocks
+
+ensure_ha_helper_mocks()
 
 import aiohttp
 from homeassistant.exceptions import ConfigEntryAuthFailed
 
-from custom_components.felicity_solar import async_update_options
+from custom_components.felicity_solar import async_remove_entry, async_unload_entry, async_update_options
 from custom_components.felicity_solar.api import (
     DEFAULT_RSA_PUBLIC_KEY,
     FelicityAuthError,
@@ -295,54 +298,74 @@ class TestServerSelection(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(eu_client.API_URL_DEVICE_HISTORY, "https://open-api-eu.felicitysolar.com/openApi/data/deviceDataHistory/")
 
     async def test_token_cache_isolated_by_email_and_base_url(self):
-        with tempfile.TemporaryDirectory() as tmpdir:
-            token_path = str(Path(tmpdir) / "tokens.json")
-            future_exp = datetime.now() + timedelta(hours=2)
+        FakeStore._registry.clear()
+        future_exp = datetime.now() + timedelta(hours=2)
+        store_intl = FakeStore(MagicMock(), 1, "felicity_solar.entry_intl.tokens")
+        store_eu = FakeStore(MagicMock(), 1, "felicity_solar.entry_eu.tokens")
 
-            intl_client = FelicitySolarAPI("same@example.com", "pw", MagicMock(), base_url=SERVER_URLS[SERVER_INTERNATIONAL])
-            intl_client.JSON_FILE_PATH = token_path
-            intl_client.bearer_token = "Bearer_INTL"
-            intl_client.refresh_token = "Refresh_INTL"
-            intl_client.token_expiration = future_exp
-            await intl_client._save_to_file()
+        intl_client = FelicitySolarAPI(
+            "same@example.com", "pw", MagicMock(), base_url=SERVER_URLS[SERVER_INTERNATIONAL], store=store_intl
+        )
+        intl_client.bearer_token = "Bearer_INTL"
+        intl_client.refresh_token = "Refresh_INTL"
+        intl_client.token_expiration = future_exp
+        await intl_client._save_token_cache()
 
-            # EU client for the SAME email must NOT load the International token
-            eu_client = FelicitySolarAPI("same@example.com", "pw", MagicMock(), base_url=SERVER_URLS[SERVER_EUROPE])
-            eu_client.JSON_FILE_PATH = token_path
-            await eu_client._load_from_file()
-            self.assertIsNone(eu_client.bearer_token)
+        # EU client for the SAME email pointing at the SAME store must NOT load the International token
+        eu_client_same_store = FelicitySolarAPI(
+            "same@example.com", "pw", MagicMock(), base_url=SERVER_URLS[SERVER_EUROPE], store=store_intl
+        )
+        await eu_client_same_store._load_token_cache()
+        self.assertIsNone(eu_client_same_store.bearer_token)
 
-            # Save EU token and verify both coexist independently
-            eu_client.bearer_token = "Bearer_EU"
-            eu_client.refresh_token = "Refresh_EU"
-            eu_client.token_expiration = future_exp
-            await eu_client._save_to_file()
+        # Save EU token in its own entry store and verify both coexist independently
+        eu_client = FelicitySolarAPI(
+            "same@example.com", "pw", MagicMock(), base_url=SERVER_URLS[SERVER_EUROPE], store=store_eu
+        )
+        eu_client.bearer_token = "Bearer_EU"
+        eu_client.refresh_token = "Refresh_EU"
+        eu_client.token_expiration = future_exp
+        await eu_client._save_token_cache()
 
-            intl_reload = FelicitySolarAPI("same@example.com", "pw", MagicMock(), base_url=SERVER_URLS[SERVER_INTERNATIONAL])
-            intl_reload.JSON_FILE_PATH = token_path
-            await intl_reload._load_from_file()
-            self.assertEqual(intl_reload.bearer_token, "Bearer_INTL")
+        intl_reload = FelicitySolarAPI(
+            "same@example.com", "pw", MagicMock(), base_url=SERVER_URLS[SERVER_INTERNATIONAL], store=store_intl
+        )
+        await intl_reload._load_token_cache()
+        self.assertEqual(intl_reload.bearer_token, "Bearer_INTL")
 
-            eu_reload = FelicitySolarAPI("same@example.com", "pw", MagicMock(), base_url=SERVER_URLS[SERVER_EUROPE])
-            eu_reload.JSON_FILE_PATH = token_path
-            await eu_reload._load_from_file()
-            self.assertEqual(eu_reload.bearer_token, "Bearer_EU")
+        eu_reload = FelicitySolarAPI(
+            "same@example.com", "pw", MagicMock(), base_url=SERVER_URLS[SERVER_EUROPE], store=store_eu
+        )
+        await eu_reload._load_token_cache()
+        self.assertEqual(eu_reload.bearer_token, "Bearer_EU")
 
-            # Legacy entry (without baseUrl) matches International only, never Europe
-            with open(token_path, "w", encoding="utf-8") as f:
-                json.dump(
-                    [{"email": "legacy@example.com", "bearer": "Bearer_LEGACY", "refreshToken": "R", "exp": int(future_exp.timestamp() * 1000)}],
-                    f,
-                )
-            legacy_intl = FelicitySolarAPI("legacy@example.com", "pw", MagicMock(), base_url=SERVER_URLS[SERVER_INTERNATIONAL])
-            legacy_intl.JSON_FILE_PATH = token_path
-            await legacy_intl._load_from_file()
-            self.assertEqual(legacy_intl.bearer_token, "Bearer_LEGACY")
+        # Legacy list format (without baseUrl) matches International only, never Europe
+        legacy_store = FakeStore(MagicMock(), 1, "felicity_solar.legacy.tokens")
+        await legacy_store.async_save(
+            [{"email": "legacy@example.com", "bearer": "Bearer_LEGACY", "refreshToken": "R", "exp": int(future_exp.timestamp() * 1000)}]
+        )
+        legacy_intl = FelicitySolarAPI(
+            "legacy@example.com", "pw", MagicMock(), base_url=SERVER_URLS[SERVER_INTERNATIONAL], store=legacy_store
+        )
+        await legacy_intl._load_token_cache()
+        self.assertEqual(legacy_intl.bearer_token, "Bearer_LEGACY")
 
-            legacy_eu = FelicitySolarAPI("legacy@example.com", "pw", MagicMock(), base_url=SERVER_URLS[SERVER_EUROPE])
-            legacy_eu.JSON_FILE_PATH = token_path
-            await legacy_eu._load_from_file()
-            self.assertIsNone(legacy_eu.bearer_token)
+        legacy_eu = FelicitySolarAPI(
+            "legacy@example.com", "pw", MagicMock(), base_url=SERVER_URLS[SERVER_EUROPE], store=legacy_store
+        )
+        await legacy_eu._load_token_cache()
+        self.assertIsNone(legacy_eu.bearer_token)
+
+    async def test_async_remove_entry_deletes_token_store(self):
+        FakeStore._registry.clear()
+        entry = MagicMock(entry_id="entry_del_1")
+        hass = MagicMock()
+        store = FakeStore(hass, 1, "felicity_solar.entry_del_1.tokens")
+        await store.async_save({"email": "a@b.com", "bearer": "tok"})
+        self.assertIn("felicity_solar.entry_del_1.tokens", FakeStore._registry)
+
+        await async_remove_entry(hass, entry)
+        self.assertNotIn("felicity_solar.entry_del_1.tokens", FakeStore._registry)
 
     async def test_login_1006062_raises_region_error_and_triggers_reauth(self):
         session = MagicMock()
@@ -437,7 +460,7 @@ class TestServerSelection(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(coord.update_interval.total_seconds(), 60)
         coord.async_request_refresh.assert_awaited_once()
 
-    async def test_validate_credentials_error_mapping_and_session_close(self):
+    async def test_validate_credentials_error_mapping_keeps_shared_session_open(self):
         cases = (
             (None, None),
             (FelicityServerRegionError("1006062"), "wrong_server"),
@@ -453,17 +476,32 @@ class TestServerSelection(unittest.IsolatedAsyncioTestCase):
                 api_instance = MagicMock()
                 api_instance.initialize = AsyncMock(side_effect=exc)
                 with (
-                    patch("custom_components.felicity_solar.config_flow.create_felicity_client_session", return_value=session),
+                    patch("custom_components.felicity_solar.config_flow.async_get_clientsession", return_value=session),
                     patch("custom_components.felicity_solar.config_flow.FelicitySolarAPI", return_value=api_instance) as mock_api_cls,
                 ):
                     result = await _validate_credentials(MagicMock(), "a@b.com", "pw", SERVER_URLS[SERVER_EUROPE], "EU")
                 self.assertEqual(result, expected)
                 mock_api_cls.assert_called_once_with("a@b.com", "pw", session, base_url=SERVER_URLS[SERVER_EUROPE], node_code="EU")
-                session.close.assert_awaited_once()
+                session.close.assert_not_awaited()
+
+        # Unloading an entry must NOT close HA's shared aiohttp session either
+        shared_session = MagicMock()
+        shared_session.close = AsyncMock()
+        coord = MagicMock()
+        coord._session = shared_session
+        hass = MagicMock()
+        hass.data = {DOMAIN: {"entry_1": coord}}
+        hass.config_entries.async_unload_platforms = AsyncMock(return_value=True)
+        hass.services.has_service = MagicMock(return_value=False)
+        entry = MagicMock(entry_id="entry_1", data={CONF_EMAIL: "a@b.com"})
+        self.assertTrue(await async_unload_entry(hass, entry))
+        shared_session.close.assert_not_awaited()
 
     async def test_config_flow_user_step_validation_and_creation(self):
         flow = FelicitySolarConfigFlow()
         flow.hass = MagicMock()
+        flow.async_set_unique_id = AsyncMock()
+        flow._abort_if_unique_id_configured = MagicMock()
 
         # Invalid custom URL rejected before network call
         res_bad = await flow.async_step_user({
@@ -484,21 +522,33 @@ class TestServerSelection(unittest.IsolatedAsyncioTestCase):
             })
         self.assertEqual(res_region["errors"], {"base": "wrong_server"})
 
-        # Valid EU selection creates normalized entry
+        # Valid EU selection sets lowercased unique_id and creates normalized entry
         with patch("custom_components.felicity_solar.config_flow._validate_credentials", AsyncMock(return_value=None)):
             res_ok = await flow.async_step_user({
-                CONF_EMAIL: "a@b.com",
+                CONF_EMAIL: "User@Example.COM ",
                 CONF_PASSWORD: "pw",
                 CONF_SERVER: SERVER_EUROPE,
                 CONF_CUSTOM_SERVER_URL: "   ",
             })
+        flow.async_set_unique_id.assert_awaited_with("user@example.com")
+        flow._abort_if_unique_id_configured.assert_called()
         self.assertEqual(res_ok["type"], "create_entry")
         self.assertEqual(res_ok["data"], {
-            CONF_EMAIL: "a@b.com",
+            CONF_EMAIL: "User@Example.COM",
             CONF_PASSWORD: "pw",
             CONF_SERVER: SERVER_EUROPE,
             CONF_CUSTOM_SERVER_URL: "",
         })
+
+        # Duplicate account aborts with already_configured
+        flow._abort_if_unique_id_configured = MagicMock(side_effect=AbortFlow("already_configured"))
+        with self.assertRaises(AbortFlow) as ctx:
+            await flow.async_step_user({
+                CONF_EMAIL: "USER@example.com",
+                CONF_PASSWORD: "pw",
+                CONF_SERVER: SERVER_EUROPE,
+            })
+        self.assertEqual(ctx.exception.reason, "already_configured")
 
     async def test_reauth_syncs_options_and_avoids_double_reload(self):
         entry = MagicMock()

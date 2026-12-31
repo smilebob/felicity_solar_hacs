@@ -121,6 +121,9 @@ def _ensure_ha_mocks() -> None:
 
 
 _ensure_ha_mocks()
+from tests._ha_mocks import ensure_ha_helper_mocks
+
+ensure_ha_helper_mocks()
 
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import UpdateFailed

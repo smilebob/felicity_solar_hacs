@@ -21,7 +21,7 @@ Vous cherchez une **intégration Home Assistant pour Felicity Solar ou Felicity 
 ### Pourquoi choisir cette intégration ?
 * **Zéro câblage supplémentaire** : Fonctionne immédiatement avec le dongle Wi-Fi / Ethernet fourni d'origine (pas besoin d'adaptateur USB-RS485, d'ESP32 ni d'ouvrir l'onduleur).
 * **Compatible Serveurs Europe (`EU`) & International (`INT`)** : Prise en charge native du serveur européen `shine-api-eu.felicitysolar.com` (corrige l'erreur FSolar **`1006062`** en France, Belgique, Suisse et dans toute l'Europe) ainsi que du serveur international.
-* **Pilotage à distance pour TOUS les comptes (OpenAPI + Fallback Shine)** : Contrôlez les modes de fonctionnement, courants de charge, seuils SOC et plages horaires Heures Creuses / Tempo (`TOU` / `ECO`) via l'OpenAPI officielle, **avec bascule automatique sur le portail Shine** même si votre compte particulier n'a pas les droits OpenAPI entreprise (erreur `2001528`) !
+* **Pilotage à distance pour TOUS les comptes (OpenAPI + Fallback Shine)** : Contrôlez les modes de fonctionnement, courants de charge, seuils SOC et plages horaires Heures Creuses / Tempo (`TOU` / `ECO`) via l'OpenAPI officielle, **avec bascule automatique sur le portail Shine** pour lire et modifier les réglages standards exposés par le portail même si votre compte particulier n'a pas les droits OpenAPI entreprise (erreur `2001528`) ! *(La programmation des règles ECO / TOU via `set_eco_rule` nécessite l'accès OpenAPI.)*
 * **Onduleurs + Batteries Lithium LiFePO4 (BMS) + Centrale Solaire** : Remonte toutes les données des onduleurs hybrides T-REX / IVGM / IVEM et des batteries Felicity ESS (SOC, SOH, températures, tensions des cellules 1 à 16).
 * **100 % prête pour le Tableau Énergie Home Assistant** : Capteurs `kWh` natifs pour la production photovoltaïque, la charge/décharge batterie, l'import/injection réseau et la consommation maison, intégralement traduits en **français**.
 
@@ -59,7 +59,8 @@ Vous cherchez une **intégration Home Assistant pour Felicity Solar ou Felicity 
    * Entités `select` (Mode de fonctionnement, Priorité d'énergie, Zéro Injection, Fréquence, Modèle batterie)
    * Entités `number` (Courants max charge/décharge, SOC min On-Grid / Off-Grid, tensions de charge, puissance zéro export)
    * Entités `switch` (Charge réseau, Mode Time-of-Use / Heures Creuses, Peak Shaving, Veille à distance, Relais sortie AC, Charge groupe électrogène)
-   * Action `felicity_solar.set_eco_rule` pour programmer automatiquement vos plages de charge/décharge nocturnes ou jours rouges Tempo !
+   * Action `felicity_solar.set_eco_rule` *(nécessite l'accès OpenAPI)* pour programmer automatiquement vos plages de charge/décharge nocturnes ou jours rouges Tempo !
+   * Action `felicity_solar.set_device_setting` *(réservée aux administrateurs, paramètres de réinitialisation/effacement refusés)* pour envoyer des paramètres personnalisés.
 4. **Réseau Monophasé & Triphasé (L1/L2/L3), Secours (EPS), Smart Load & Groupe Électrogène**.
 
 ---
@@ -92,7 +93,7 @@ Vous cherchez une **intégration Home Assistant pour Felicity Solar ou Felicity 
 Felicity a migré les comptes européens vers le serveur dédié `shine-api-eu.felicitysolar.com`. Sélectionnez simplement la région **Europe / EU** lors de la configuration (ou via **Configurer** sur une installation existante).
 
 ### Mon compte n'a pas d'accès OpenAPI (erreur `2001528`), puis-je quand même piloter mon onduleur ?
-**Oui !** Depuis la version **v1.2.2+**, l'intégration bascule automatiquement sur l'API du portail web Shine en cas d'erreur `2001528`, ce qui permet aux comptes particuliers standard de modifier les réglages de l'onduleur depuis Home Assistant.
+**Oui !** Depuis la version **v1.2.2+**, l'intégration bascule automatiquement sur l'API du portail web Shine en cas d'erreur `2001528`, ce qui permet aux comptes particuliers standard de modifier les réglages standards de l'onduleur exposés par le portail depuis Home Assistant. *(La programmation des règles `set_eco_rule` nécessite en revanche l'accès OpenAPI.)*
 
 ---
 

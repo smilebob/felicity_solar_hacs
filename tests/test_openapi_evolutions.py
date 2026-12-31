@@ -157,6 +157,9 @@ def _ensure_ha_mocks() -> None:
 
 
 _ensure_ha_mocks()
+from tests._ha_mocks import ensure_ha_helper_mocks
+
+ensure_ha_helper_mocks()
 
 from custom_components.felicity_solar import api as api_module
 from custom_components.felicity_solar.api import DeviceTypeEnum, FelicitySolarAPI
@@ -193,15 +196,24 @@ class _AsyncResponseCM:
 
 
 class TestPhase1ApiResilience(unittest.IsolatedAsyncioTestCase):
-    def test_create_session_sets_explicit_timeout(self):
-        with patch.object(api_module.aiohttp, "TCPConnector", return_value="conn") as mock_conn, \
-             patch.object(api_module.aiohttp, "ClientTimeout", return_value="timeout30") as mock_timeout, \
-             patch.object(api_module.aiohttp, "ClientSession", return_value="session") as mock_session:
-            result = api_module.create_felicity_client_session()
-            self.assertEqual(result, "session")
-            mock_conn.assert_called_once_with(ssl=False)
-            mock_timeout.assert_called_once_with(total=api_module.DEFAULT_HTTP_TIMEOUT_SECONDS)
-            mock_session.assert_called_once_with(connector="conn", timeout="timeout30")
+    def test_coordinator_uses_ha_shared_clientsession_with_tls(self):
+        self.assertFalse(hasattr(api_module, "create_felicity_client_session"))
+        shared_session = MagicMock(name="shared_tls_session")
+        hass = MagicMock()
+        with patch(
+            "custom_components.felicity_solar.coordinator.async_get_clientsession",
+            return_value=shared_session,
+        ) as mock_get_session:
+            coord = FelicitySolarCoordinator(
+                hass=hass,
+                email="user@example.com",
+                password="secret",
+                update_interval=120,
+                entry_id="entry_tls",
+            )
+            mock_get_session.assert_called_once_with(hass)
+            self.assertIs(coord.api.session, shared_session)
+            self.assertFalse(hasattr(coord, "_session"))
 
     async def test_bounded_retry_prevents_infinite_recursion_on_999(self):
         session = MagicMock()
@@ -458,6 +470,8 @@ class TestPhase4ServicesAndDiagnostics(unittest.IsolatedAsyncioTestCase):
             return_value={
                 "userId": 42,
                 "username": "secret_user",
+                "orgId": 77,
+                "orgCode": "ORG_SECRET",
                 "orgName": "Felicity EU",
                 "countryName": "France",
             }
@@ -494,10 +508,19 @@ class TestPhase4ServicesAndDiagnostics(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(diag["entry"]["data"][CONF_PASSWORD], REDACTED)
         self.assertEqual(diag["entry"]["data"][CONF_EMAIL], REDACTED)
         self.assertEqual(diag["api"]["user_info"]["username"], REDACTED)
+        self.assertEqual(diag["api"]["user_info"]["userId"], REDACTED)
+        self.assertEqual(diag["api"]["user_info"]["orgId"], REDACTED)
+        self.assertEqual(diag["api"]["user_info"]["orgCode"], REDACTED)
+        self.assertEqual(diag["api"]["user_info"]["orgName"], REDACTED)
         self.assertEqual(diag["api"]["user_info"]["countryName"], "France")
         self.assertEqual(diag["entry"]["resolved_node_code"], "EU")
         self.assertEqual(len(diag["devices"]), 1)
+        self.assertEqual(diag["devices"][0]["alias"], REDACTED)
+        self.assertEqual(diag["devices"][0]["modelName"], "Felicity IVEM")
+        self.assertEqual(diag["devices"][0]["firmwareVersion"], "1.0")
         self.assertEqual(len(diag["plants"]), 1)
+        self.assertEqual(diag["plants"][0]["plantName"], REDACTED)
+        self.assertEqual(diag["plants"][0]["timeZone"], "UTC+01:00")
 
     def test_services_yaml_extended_schemas(self):
         services_path = REPO_ROOT / "custom_components" / "felicity_solar" / "services.yaml"
@@ -658,6 +681,98 @@ class TestPhase4ServicesAndDiagnostics(unittest.IsolatedAsyncioTestCase):
         _, kwargs_v = session.post.call_args
         self.assertEqual(kwargs_v["json"]["deviceCommands"][0]["fieldName"], "bchgv")
         self.assertEqual(kwargs_v["json"]["deviceCommands"][0]["fieldValue"], 562)
+
+    async def test_shine_refuses_missing_metadata_and_eco_rules(self):
+        session = MagicMock()
+        session.post = MagicMock()
+        client = FelicitySolarAPI("user@example.com", "secret", session, base_url="https://shine-api-eu.felicitysolar.com")
+        client._ensure_authenticated = AsyncMock()
+        client.has_openapi_permissions = False
+        client.has_shine_control = True
+        client._shine_setting_config_cache["INV1"] = {
+            "partialField": {"groupId": "1", "paramType": 0},
+            "ecoRule1": {"groupId": "2", "paramType": 1, "useType": 0, "dataHandlerType": 0},
+        }
+
+        self.assertFalse(await client.set_device_setting("INV1", {"unknownField": 1}))
+        self.assertFalse(await client.set_device_setting("INV1", {"partialField": 1}))
+        self.assertFalse(await client.set_device_setting("INV1", {"ecoRule1": {"ruleMode": 1}}))
+        session.post.assert_not_called()
+
+    async def test_api_refuses_forbidden_destructive_keys(self):
+        session = MagicMock()
+        session.post = MagicMock()
+        client = FelicitySolarAPI("user@example.com", "secret", session)
+        client.has_openapi_permissions = True
+        client.openapi_bearer_token = "Bearer_tok"
+
+        for key in (
+            "factoryReset",
+            "factory_reset",
+            "clearEventLog",
+            "clearEnergyStorageLog",
+            "clearARCFault",
+            "faultClearanceAndRestart",
+        ):
+            with self.subTest(key=key):
+                self.assertFalse(await client.set_device_setting("INV1", {key: 1}))
+        session.post.assert_not_called()
+
+    async def test_set_device_setting_registered_as_admin_and_blocks_destructive_and_shine_eco(self):
+        from custom_components.felicity_solar import SERVICE_SET_ECO_RULE, SERVICE_SET_SETTING, async_setup_entry
+
+        hass = MagicMock()
+        hass.data = {}
+        hass.config_entries.async_forward_entry_setups = AsyncMock()
+        hass.services.has_service = MagicMock(return_value=False)
+        registered_handlers = {}
+        admin_handlers = {}
+
+        def _fake_register(domain, service, handler, **kwargs):
+            registered_handlers[service] = handler
+
+        def _fake_admin_register(h, domain, service, handler, **kwargs):
+            admin_handlers[service] = handler
+
+        hass.services.async_register = MagicMock(side_effect=_fake_register)
+
+        entry = MagicMock()
+        entry.entry_id = "entry_admin_test"
+        entry.data = {CONF_EMAIL: "user@example.com", CONF_PASSWORD: "pw"}
+        entry.options = {}
+        entry.add_update_listener = MagicMock(return_value=lambda: None)
+        entry.async_on_unload = MagicMock()
+
+        coord = FelicitySolarCoordinator.__new__(FelicitySolarCoordinator)
+        coord.api = MagicMock()
+        coord.api.has_openapi_permissions = False
+        coord.api.get_devices_serial_numbers = MagicMock(return_value=["INV1"])
+        coord.api.set_device_setting = AsyncMock(return_value=True)
+        coord.data = {"INV1": {"type": DeviceTypeEnum.HYBRID_INVERTER}}
+        coord.async_config_entry_first_refresh = AsyncMock()
+        coord.async_request_refresh = AsyncMock()
+
+        with (
+            patch("custom_components.felicity_solar.FelicitySolarCoordinator", return_value=coord),
+            patch("custom_components.felicity_solar.async_register_admin_service", side_effect=_fake_admin_register),
+        ):
+            self.assertTrue(await async_setup_entry(hass, entry))
+
+        self.assertIn(SERVICE_SET_SETTING, admin_handlers)
+        self.assertNotIn(SERVICE_SET_SETTING, registered_handlers)
+        self.assertIn(SERVICE_SET_ECO_RULE, registered_handlers)
+
+        res_forbidden = await admin_handlers[SERVICE_SET_SETTING](
+            MagicMock(data={"device_sn": "INV1", "params": {"factoryReset": 1}})
+        )
+        self.assertFalse(res_forbidden["success"])
+        coord.api.set_device_setting.assert_not_awaited()
+
+        res_eco = await registered_handlers[SERVICE_SET_ECO_RULE](
+            MagicMock(data={"device_sn": "INV1", "rule_index": 1, "rule_mode": 1})
+        )
+        self.assertFalse(res_eco["success"])
+        coord.api.set_device_setting.assert_not_awaited()
 
 
 if __name__ == "__main__":

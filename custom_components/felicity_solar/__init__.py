@@ -3,7 +3,9 @@ from datetime import timedelta
 from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
+from homeassistant.helpers.service import async_register_admin_service
 
+from .api import get_token_store, is_forbidden_setting_key
 from .const import (
     DOMAIN,
     CONF_EMAIL,
@@ -91,6 +93,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         update_interval=update_interval,
         base_url=base_url,
         node_code=node_code,
+        entry_id=entry.entry_id,
     )
     coordinator.enable_remote_controls = bool(
         entry.options.get(CONF_ENABLE_REMOTE_CONTROLS, DEFAULT_ENABLE_REMOTE_CONTROLS)
@@ -119,7 +122,18 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         if raw_sn is None or not str(raw_sn).strip():
             return {"success": False, "error": "device_sn is required"}
         device_sn = str(raw_sn).strip()
-        params = call.data.get("params", {})
+        params = call.data.get("params")
+        if not isinstance(params, dict) or not params:
+            return {"success": False, "error": "params must be a non-empty object"}
+        for key in params:
+            if is_forbidden_setting_key(key):
+                _LOGGER.warning(
+                    "Refusing forbidden parameter '%s' in %s for device %s",
+                    key,
+                    SERVICE_SET_SETTING,
+                    device_sn,
+                )
+                return {"success": False, "error": f"Parameter '{key}' is not allowed"}
         coord = _get_coordinator_for_device(hass, device_sn)
         if not coord:
             _LOGGER.error("Coordinator not found for device %s", device_sn)
@@ -142,6 +156,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         if not coord:
             _LOGGER.error("Coordinator not found for device %s", device_sn)
             return {"success": False, "error": "Device coordinator not found"}
+        if coord.api.has_openapi_permissions is False:
+            _LOGGER.warning(
+                "Refusing ECO rule write for device %s: ECO rules require Felicity OpenAPI access",
+                device_sn,
+            )
+            return {
+                "success": False,
+                "error": "ECO rules require Felicity OpenAPI access and are not supported over the Shine portal fallback",
+            }
 
         rule_dict = {}
         for field in ["rule_mode", "start_time", "stop_time", "power", "soc", "voltage", "start_day", "stop_day", "days_of_effective_week"]:
@@ -236,7 +259,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         )
 
     if not hass.services.has_service(DOMAIN, SERVICE_SET_SETTING):
-        hass.services.async_register(
+        async_register_admin_service(
+            hass,
             DOMAIN,
             SERVICE_SET_SETTING,
             async_handle_set_setting,
@@ -313,11 +337,6 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Unload a config entry (e.g. if the user clicks Delete)."""
     _LOGGER.info("Unloading Felicity Solar integration for %s", entry.data.get(CONF_EMAIL, "unknown"))
 
-    coordinator = hass.data[DOMAIN].get(entry.entry_id)
-    if coordinator and hasattr(coordinator, "_session"):
-        await coordinator._session.close()
-        _LOGGER.debug("Closed custom aiohttp session")
-
     unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     if unload_ok:
         hass.data[DOMAIN].pop(entry.entry_id, None)
@@ -338,3 +357,9 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     else:
         _LOGGER.warning("Failed to unload Felicity Solar integration")
     return unload_ok
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Remove stored token data when a config entry is deleted."""
+    await get_token_store(hass, entry.entry_id).async_remove()
+    _LOGGER.info("Removed Felicity Solar token store for entry %s", entry.entry_id)

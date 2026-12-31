@@ -92,6 +92,9 @@ except ImportError:
     sys.modules["aiohttp"] = MagicMock()
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from tests._ha_mocks import ensure_ha_helper_mocks
+
+ensure_ha_helper_mocks()
 
 from custom_components.felicity_solar.coordinator import (
     _parse_cell_voltage,

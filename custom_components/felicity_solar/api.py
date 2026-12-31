@@ -1,8 +1,6 @@
 import logging
 import re
-import json
 import base64
-import os
 import asyncio
 from urllib.parse import urljoin
 from datetime import datetime
@@ -11,8 +9,9 @@ import jwt
 from Crypto.PublicKey import RSA
 from Crypto.Cipher import PKCS1_v1_5
 import aiohttp
+from homeassistant.helpers.storage import Store
 
-from .const import DEFAULT_SERVER, SERVER_URLS, resolve_node_code, resolve_openapi_base_url
+from .const import DEFAULT_SERVER, DOMAIN, SERVER_URLS, resolve_node_code, resolve_openapi_base_url
 from .shine_mapping import build_shine_key_map, enrich_shine_settings
 
 _LOGGER = logging.getLogger(__name__)
@@ -52,18 +51,35 @@ DEFAULT_DEVICE_LIST_PAGE_SIZE = 50
 MAX_OPENAPI_PAGE_SIZE = 300
 
 
-def create_felicity_client_session(hass=None) -> aiohttp.ClientSession:
-    """Create an aiohttp ClientSession with SSL verification disabled and explicit timeout.
+STORAGE_VERSION = 1
 
-    The Felicity Solar API servers (shine.felicitysolar.com, shine-api.felicitysolar.com)
-    serve their leaf certificate without the intermediate CA, which causes
-    SSLCertVerificationError on most clients. We pass ssl=False to skip verification
-    only for requests made by this integration's session.
-    """
-    _LOGGER.info("Creating HTTP session with SSL verification disabled for Felicity Solar hosts")
-    connector = aiohttp.TCPConnector(ssl=False)
-    timeout = aiohttp.ClientTimeout(total=DEFAULT_HTTP_TIMEOUT_SECONDS)
-    return aiohttp.ClientSession(connector=connector, timeout=timeout)
+FORBIDDEN_SETTING_KEYS: frozenset[str] = frozenset(
+    {
+        "factoryreset",
+        "cleareventlog",
+        "clearenergystoragelog",
+        "cleararcfault",
+        "faultclearanceandrestart",
+    }
+)
+
+REQUIRED_SHINE_META_KEYS: tuple[str, ...] = (
+    "groupId",
+    "paramType",
+    "useType",
+    "dataHandlerType",
+)
+
+
+def is_forbidden_setting_key(key: str) -> bool:
+    """Return True if a setting parameter key is a destructive reset/clear command."""
+    normalized = re.sub(r"[^a-z0-9]", "", str(key).lower())
+    return normalized in FORBIDDEN_SETTING_KEYS
+
+
+def get_token_store(hass, entry_id: str) -> Store:
+    """Return a per-entry Home Assistant Store for Felicity Solar tokens."""
+    return Store(hass, STORAGE_VERSION, f"{DOMAIN}.{entry_id}.tokens")
 
 
 class DeviceTypeEnum(str, Enum):
@@ -77,7 +93,6 @@ class DeviceTypeEnum(str, Enum):
 
 
 class FelicitySolarAPI:
-    JSON_FILE_PATH = "data/felicitySolarToken.json"
     LOGIN_URL = "https://shine.felicitysolar.com/login"
     API_URL_DEVICE_LIST = "https://shine-api.felicitysolar.com/device/list_device_all_type"
     API_URL_DEVICE_SNAPSHOT = "https://shine-api.felicitysolar.com/device/get_device_snapshot"
@@ -109,10 +124,12 @@ class FelicitySolarAPI:
         session: aiohttp.ClientSession,
         base_url: str | None = None,
         node_code: str | None = None,
+        store: Store | None = None,
     ):
         self.email = email
         self.password = password
         self.session = session
+        self._store = store
 
         resolved_base = (base_url or SERVER_URLS[DEFAULT_SERVER]).strip().rstrip("/")
         self.base_url: str = resolved_base
@@ -164,7 +181,7 @@ class FelicitySolarAPI:
 
     async def initialize(self) -> None:
         _LOGGER.info("Initializing Felicity Solar API for %s", self.email)
-        await self._load_from_file()
+        await self._load_token_cache()
         await self._ensure_authenticated()
         await self._load_devices_serial_numbers()
         _LOGGER.info(
@@ -627,6 +644,10 @@ class FelicitySolarAPI:
 
     async def set_shine_device_setting(self, device_sn: str, content: dict, _retried: bool = False) -> bool:
         """Send inverter setting command via Shine portal endpoint (works without OpenAPI privileges)."""
+        if not isinstance(content, dict) or not content:
+            _LOGGER.warning("Refusing Shine portal write for %s: content must be a non-empty dict", device_sn)
+            return False
+
         await self._ensure_authenticated()
         used_token = self.bearer_token
         config_map = await self.get_shine_setting_config(device_sn)
@@ -636,8 +657,28 @@ class FelicitySolarAPI:
         device_commands = []
         real_params = []
         for field_name, field_value in content.items():
+            if is_forbidden_setting_key(field_name):
+                _LOGGER.warning("Refusing forbidden setting key '%s' for device %s", field_name, device_sn)
+                return False
+            if str(field_name).lower().startswith("ecorule") or isinstance(field_value, (dict, list)):
+                _LOGGER.warning(
+                    "Refusing Shine portal write for %s: '%s' (ECO rule / structured payload) is not supported over the Shine portal fallback",
+                    device_sn,
+                    field_name,
+                )
+                return False
+
             shine_field = key_map.get(field_name, field_name)
-            meta = config_map.get(shine_field, {})
+            meta = config_map.get(shine_field)
+            if not isinstance(meta, dict) or not all(meta.get(k) is not None for k in REQUIRED_SHINE_META_KEYS):
+                _LOGGER.warning(
+                    "Refusing Shine portal write for %s: missing portal metadata for '%s' (mapped '%s')",
+                    device_sn,
+                    field_name,
+                    shine_field,
+                )
+                return False
+
             wire_value = field_value
             scale = scale_map.get(field_name)
             if scale and wire_value is not None:
@@ -647,11 +688,11 @@ class FelicitySolarAPI:
                     pass
             device_commands.append(
                 {
-                    "groupId": meta.get("groupId", 0),
-                    "paramType": meta.get("paramType", 0),
-                    "useType": meta.get("useType", 0),
+                    "groupId": meta["groupId"],
+                    "paramType": meta["paramType"],
+                    "useType": meta["useType"],
                     "fieldName": shine_field,
-                    "dataHandlerType": meta.get("dataHandlerType", 0),
+                    "dataHandlerType": meta["dataHandlerType"],
                     "fieldValue": wire_value,
                 }
             )
@@ -820,6 +861,14 @@ class FelicitySolarAPI:
 
     async def set_device_setting(self, device_sn: str, content: dict, _retried: bool = False) -> bool:
         """Send remote control settings for an inverter device (OpenAPI first, Shine portal fallback)."""
+        if not isinstance(content, dict) or not content:
+            _LOGGER.warning("Refusing setting command for device %s: content must be a non-empty dict", device_sn)
+            return False
+        for key in content:
+            if is_forbidden_setting_key(key):
+                _LOGGER.warning("Refusing forbidden setting key '%s' for device %s", key, device_sn)
+                return False
+
         if not await self._ensure_openapi_authenticated():
             if self.has_shine_control:
                 return await self.set_shine_device_setting(device_sn, content)
@@ -1278,38 +1327,36 @@ class FelicitySolarAPI:
             return False
         return True
 
-    def _read_token_file_sync(self):
-        if not os.path.exists(self.JSON_FILE_PATH):
-            return None
-        try:
-            with open(self.JSON_FILE_PATH, "r", encoding="utf-8") as f:
-                return json.load(f)
-        except Exception:
-            return None
-
-    def _write_token_file_sync(self, data):
-        os.makedirs(os.path.dirname(self.JSON_FILE_PATH) or ".", exist_ok=True)
-        with open(self.JSON_FILE_PATH, "w", encoding="utf-8") as f:
-            json.dump(data, f)
-
     def _token_entry_matches(self, item: dict) -> bool:
-        if item.get("email") != self.email:
+        if not isinstance(item, dict) or item.get("email") != self.email:
             return False
         stored_base = item.get("baseUrl")
         if stored_base is None:
             return self.base_url == SERVER_URLS[DEFAULT_SERVER]
         return stored_base.rstrip("/") == self.base_url
 
-    async def _load_from_file(self) -> None:
-        data = await asyncio.to_thread(self._read_token_file_sync)
-        if not data:
-            _LOGGER.info("No token file found at %s", self.JSON_FILE_PATH)
+    async def _load_token_cache(self) -> None:
+        if self._store is None:
+            return
+        try:
+            stored = await self._store.async_load()
+        except Exception as err:
+            _LOGGER.warning("Failed to load cached token for %s: %s", self.email, err)
             return
 
-        found = next(
-            (item for item in data if self._token_entry_matches(item)), None)
+        if not stored:
+            _LOGGER.debug("No cached token found in storage for %s (%s)", self.email, self.base_url)
+            return
+
+        found = None
+        if isinstance(stored, dict):
+            if self._token_entry_matches(stored):
+                found = stored
+        elif isinstance(stored, list):
+            found = next((item for item in stored if self._token_entry_matches(item)), None)
+
         if not found:
-            _LOGGER.info("No saved token found for %s (%s) in token file", self.email, self.base_url)
+            _LOGGER.info("No matching saved token found for %s (%s)", self.email, self.base_url)
             return
 
         self.bearer_token = found.get("bearer")
@@ -1317,34 +1364,25 @@ class FelicitySolarAPI:
         exp_val = found.get("exp")
         if exp_val:
             self.token_expiration = datetime.fromtimestamp(exp_val / 1000.0)
-        _LOGGER.info("Loaded bearer token from file for %s (%s)", self.email, self.base_url)
+        _LOGGER.info("Loaded bearer token from storage for %s (%s)", self.email, self.base_url)
 
-    async def _save_to_file(self) -> None:
-        if not self.bearer_token or not self.token_expiration:
+    async def _save_token_cache(self) -> None:
+        if self._store is None or not self.bearer_token or not self.token_expiration:
             return
 
-        data = await asyncio.to_thread(self._read_token_file_sync) or []
-
-        found = next(
-            (item for item in data if self._token_entry_matches(item)), None)
         exp_timestamp = int(self.token_expiration.timestamp() * 1000)
-
         token_entry = {
             "email": self.email,
             "baseUrl": self.base_url,
             "bearer": self.bearer_token,
             "refreshToken": self.refresh_token,
-            "exp": exp_timestamp
+            "exp": exp_timestamp,
         }
-
-        if found:
-            found.update(token_entry)
-            _LOGGER.info("Updated existing token in file for %s", self.email)
-        else:
-            data.append(token_entry)
-            _LOGGER.info("Saved new token to file for %s", self.email)
-
-        await asyncio.to_thread(self._write_token_file_sync, data)
+        try:
+            await self._store.async_save(token_entry)
+            _LOGGER.info("Saved token in storage for %s", self.email)
+        except Exception as err:
+            _LOGGER.warning("Failed to save cached token for %s: %s", self.email, err)
 
     async def _refresh_token(self) -> bool:
         if not self.refresh_token:
@@ -1373,7 +1411,7 @@ class FelicitySolarAPI:
                             if new_refresh:
                                 self.refresh_token = new_refresh
                             _LOGGER.info("Access token successfully refreshed for %s", self.email)
-                            await self._save_to_file()
+                            await self._save_token_cache()
                             return True
                     _LOGGER.warning("Token refresh returned code %s: %s", code, data.get("message"))
         except Exception as err:
@@ -1518,7 +1556,7 @@ class FelicitySolarAPI:
                 self.email,
                 self.token_expiration.strftime("%Y-%m-%d %H:%M:%S")
             )
-            await self._save_to_file()
+            await self._save_token_cache()
 
     async def _generate_password_hash(self, password: str) -> str:
         try:

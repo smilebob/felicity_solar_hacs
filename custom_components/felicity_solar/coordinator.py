@@ -5,8 +5,9 @@ from datetime import timedelta
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-from .api import FelicityAuthError, FelicitySolarAPI, DeviceTypeEnum, create_felicity_client_session
+from .api import FelicityAuthError, FelicitySolarAPI, DeviceTypeEnum, get_token_store
 from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
@@ -221,6 +222,7 @@ class FelicitySolarCoordinator(DataUpdateCoordinator):
         update_interval: int,
         base_url: str | None = None,
         node_code: str | None = None,
+        entry_id: str | None = None,
     ):
         super().__init__(
             hass,
@@ -228,13 +230,15 @@ class FelicitySolarCoordinator(DataUpdateCoordinator):
             name=DOMAIN,
             update_interval=timedelta(seconds=update_interval),
         )
-        self._session = create_felicity_client_session(hass)
+        session = async_get_clientsession(hass)
+        store = get_token_store(hass, entry_id) if entry_id else None
         self.api = FelicitySolarAPI(
             email=email,
             password=password,
-            session=self._session,
+            session=session,
             base_url=base_url,
             node_code=node_code,
+            store=store,
         )
         self._unsupported_cells_logged: set[str] = set()
         self.plants: dict[str, dict] = {}
