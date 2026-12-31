@@ -628,10 +628,12 @@ class TestPhase4ServicesAndDiagnostics(unittest.IsolatedAsyncioTestCase):
         )
         client = FelicitySolarAPI("user@example.com", "secret", session, base_url="https://shine-api-eu.felicitysolar.com")
         client._ensure_authenticated = AsyncMock()
+        client._sync_shine_device_settings_live = AsyncMock(return_value=True)
         client.bearer_token = "Bearer_shine_jwt"
         client.has_openapi_permissions = False
 
         settings = await client.get_device_settings("INV1")
+        client._sync_shine_device_settings_live.assert_awaited_once_with("INV1")
         self.assertEqual(settings["acOutputRatedFrequency"], "0")
         self.assertEqual(settings["batteryModel"], "3")
         self.assertEqual(settings["batteryChargedVoltage"], 55.6)

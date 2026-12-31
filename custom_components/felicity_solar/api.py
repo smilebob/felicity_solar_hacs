@@ -84,6 +84,8 @@ class FelicitySolarAPI:
     API_URL_SHINE_SETTINGS = "https://shine-api.felicitysolar.com/deviceCommand/get_command_setting_original_value"
     API_URL_SHINE_SETTING_CONFIG = "https://shine-api.felicitysolar.com/deviceCommand/get_command_product_setting_config"
     API_URL_SHINE_SET_COMMAND = "https://shine-api.felicitysolar.com/deviceCommand/create_setting_command"
+    API_URL_SHINE_READ_DEVICE = "https://shine-api.felicitysolar.com/deviceCommand/read_data_form_device"
+    API_URL_SHINE_COMMAND_STATUS = "https://shine-api.felicitysolar.com/deviceCommand/get_device_command_status"
     API_URL_USER_LOGIN = "https://shine-api.felicitysolar.com/userlogin"
     API_URL_OPENAPI_LOGIN = "https://open-api.felicitysolar.com/openApi/sec/login"
     API_URL_REFRESH_TOKEN = "https://open-api.felicitysolar.com/openApi/sec/refreshToken"
@@ -123,6 +125,8 @@ class FelicitySolarAPI:
         self.API_URL_SHINE_SETTINGS = f"{resolved_base}/deviceCommand/get_command_setting_original_value"
         self.API_URL_SHINE_SETTING_CONFIG = f"{resolved_base}/deviceCommand/get_command_product_setting_config"
         self.API_URL_SHINE_SET_COMMAND = f"{resolved_base}/deviceCommand/create_setting_command"
+        self.API_URL_SHINE_READ_DEVICE = f"{resolved_base}/deviceCommand/read_data_form_device"
+        self.API_URL_SHINE_COMMAND_STATUS = f"{resolved_base}/deviceCommand/get_device_command_status"
         self.API_URL_USER_LOGIN = f"{resolved_base}/userlogin"
         self.API_URL_OPENAPI_LOGIN = f"{openapi_base}/openApi/sec/login"
         self.API_URL_REFRESH_TOKEN = f"{openapi_base}/openApi/sec/refreshToken"
@@ -155,6 +159,7 @@ class FelicitySolarAPI:
         self._shine_key_map: dict[str, dict[str, str]] = {}
         self._shine_key_scales: dict[str, dict[str, float]] = {}
         self._shine_setting_params_cache: dict[str, list[dict]] = {}
+        self._shine_live_synced: set[str] = set()
         self._unsupported_optional_endpoints: set[str] = set()
 
     async def initialize(self) -> None:
@@ -517,9 +522,68 @@ class FelicitySolarAPI:
             _LOGGER.debug("Failed to fetch Shine setting config for %s: %s", device_sn, err)
         return {}
 
+    async def _sync_shine_device_settings_live(
+        self,
+        device_sn: str,
+        timeout_seconds: float = 12.0,
+        poll_interval: float = 1.5,
+    ) -> bool:
+        """Trigger a live read from the inverter on Shine portal so cloud settings are up to date."""
+        await self._ensure_authenticated()
+        payload = {"deviceSn": device_sn, "operation": 2}
+        cmd_id = None
+        try:
+            async with self.session.post(
+                self.API_URL_SHINE_READ_DEVICE, headers=self._shine_headers(), json=payload
+            ) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    if data.get("code") in (200, 0) and isinstance(data.get("data"), dict):
+                        cmd_id = data["data"].get("id")
+        except FelicityAuthError:
+            raise
+        except Exception as err:
+            _LOGGER.debug("Shine live read trigger failed for %s: %s", device_sn, err)
+            return False
+
+        if not cmd_id:
+            return False
+
+        _LOGGER.info("Triggered live Shine settings read for %s (command id=%s)", device_sn, cmd_id)
+        deadline = asyncio.get_running_loop().time() + timeout_seconds
+        while asyncio.get_running_loop().time() < deadline:
+            await asyncio.sleep(poll_interval)
+            try:
+                async with self.session.post(
+                    self.API_URL_SHINE_COMMAND_STATUS,
+                    headers=self._shine_headers(),
+                    json={"id": str(cmd_id)},
+                ) as status_resp:
+                    if status_resp.status == 200:
+                        status_data = await status_resp.json()
+                        if status_data.get("code") in (200, 0) and isinstance(status_data.get("data"), dict):
+                            res = status_data["data"].get("result")
+                            if res is not None:
+                                if str(res) == "1":
+                                    _LOGGER.info("Live Shine settings read completed for %s", device_sn)
+                                    return True
+                                _LOGGER.debug("Live Shine settings read for %s finished with result=%s", device_sn, res)
+                                return False
+            except FelicityAuthError:
+                raise
+            except Exception as err:
+                _LOGGER.debug("Shine command status poll error for %s: %s", device_sn, err)
+                return False
+
+        _LOGGER.debug("Live Shine settings read timed out after %.1fs for %s; using cached cloud values", timeout_seconds, device_sn)
+        return False
+
     async def get_shine_device_settings(self, device_sn: str, _retried: bool = False) -> dict:
         """Fetch current inverter settings via Shine portal endpoint (works without OpenAPI privileges)."""
         await self._ensure_authenticated()
+        if device_sn not in self._shine_live_synced:
+            self._shine_live_synced.add(device_sn)
+            await self._sync_shine_device_settings_live(device_sn)
         used_token = self.bearer_token
         payload = {"deviceSn": device_sn, "oldVersion": 1}
         try:
