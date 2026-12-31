@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Felicity Solar &amp; Felicity ESS Home Assistant Integration (HACS / FSolar)</title>
+  <meta name="description" content="Connect Felicity Solar, Felicity ESS, FSolar &amp; Shine hybrid inverters and LiFePO4 batteries to Home Assistant via HACS. Zero RS485 wiring, EU &amp; INT cloud support, Energy Dashboard &amp; bidirectional TOU control.">
+  <meta name="keywords" content="Felicity Solar Home Assistant, Felicity ESS Home Assistant, FelicityESS HACS, FSolar Home Assistant, Shine Felicity Solar, T-REX inverter Home Assistant, LUX-E LUX-X LPBF FLB battery BMS Home Assistant, error 1006062 FSolar">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://smilebob.github.io/felicity_solar_hacs/">
+  <link rel="alternate" hreflang="en" href="https://smilebob.github.io/felicity_solar_hacs/">
+  <link rel="alternate" hreflang="fr" href="https://smilebob.github.io/felicity_solar_hacs/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://smilebob.github.io/felicity_solar_hacs/">
+  <link rel="icon" type="image/png" href="icon.png">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://smilebob.github.io/felicity_solar_hacs/">
+  <meta property="og:title" content="Felicity Solar &amp; Felicity ESS — Home Assistant Integration (HACS)">
+  <meta property="og:description" content="Plug-and-play HACS integration for Felicity Solar &amp; Felicity ESS inverters and LiFePO4 batteries. Zero wiring, EU/INT servers, 16-cell BMS, Energy Dashboard &amp; remote TOU control.">
+  <meta property="og:image" content="https://smilebob.github.io/felicity_solar_hacs/icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Felicity Solar &amp; Felicity ESS — Home Assistant Integration (HACS)">
+  <meta name="twitter:description" content="Connect Felicity Solar, Felicity ESS &amp; FSolar inverters and batteries to Home Assistant in 2 minutes via HACS.">
+  <meta name="twitter:image" content="https://smilebob.github.io/felicity_solar_hacs/icon.png">
+
+  <!-- Schema.org Structured Data (SoftwareApplication + HowTo + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Felicity Solar & Felicity ESS for Home Assistant (HACS)",
+        "alternateName": ["Felicity Solar HACS", "Felicity ESS Home Assistant", "FSolar Home Assistant Integration"],
+        "applicationCategory": "HomeApplication",
+        "operatingSystem": "Home Assistant",
+        "softwareVersion": "1.2.4",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://smilebob.github.io/felicity_solar_hacs/",
+        "downloadUrl": "https://github.com/smilebob/felicity_solar_hacs",
+        "image": "https://smilebob.github.io/felicity_solar_hacs/icon.png",
+        "description": "Plug-and-play Home Assistant HACS integration for Felicity Solar, Felicity ESS, FSolar, and Shine hybrid inverters and LiFePO4 battery packs with Energy Dashboard sensors and bidirectional remote control.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Pierre (@smilebob)",
+          "url": "https://github.com/smilebob"
+        }
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Integrate Felicity Solar and Felicity ESS into Home Assistant",
+        "description": "Install and configure the Felicity Solar & Felicity ESS HACS integration in Home Assistant in under 2 minutes without RS485 wiring.",
+        "totalTime": "PT2M",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Add repository to HACS",
+            "text": "Click the Open in HACS button or add https://github.com/smilebob/felicity_solar_hacs as a Custom Integration repository in HACS."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Download and restart Home Assistant",
+            "text": "Download Felicity Solar & Felicity ESS (FSolar) in HACS and restart Home Assistant."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Sign in with Felicity ESS / FSolar credentials",
+            "text": "Go to Settings > Devices & Services > Add Integration, search for Felicity Solar or Felicity ESS, enter your email/password, and select Europe (EU) or International (INT)."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does this Home Assistant integration work with both Felicity Solar and Felicity ESS / FSolar apps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The Felicity ESS app, FSolar app, and Shine Felicity Solar web portal share the same cloud backend. Your existing email and password work directly with both Europe (EU) and International (INT) accounts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an RS485 Modbus cable or ESP32 to connect my Felicity inverter to Home Assistant?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This integration communicates via your existing stock Wi-Fi or Ethernet Smart Datalogger dongle over HTTPS, requiring zero extra wiring or hardware."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I fix FSolar Error 1006062 in Home Assistant?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Error 1006062 occurs when a European account has been migrated to Felicity's EU server cluster. Select the Europe / EU server region (shine-api-eu.felicitysolar.com) in the integration setup or Configure menu."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I control my Felicity inverter remotely if my account gets OpenAPI error 2001528?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Since version 1.2.2+, when an account lacks enterprise OpenAPI permissions (code 2001528), the integration automatically falls back to the Shine Portal control API so standard residential accounts can still read and modify inverter parameters and Time-of-Use schedules."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-border: #334155;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --ha-blue: #03a9f4;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+    header {
+      border-bottom: 1px solid var(--surface-border);
+      padding: 1rem 0;
+      background: rgba(15, 23, 42, 0.9);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(8px);
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+    .brand { display: flex; align-items: center; gap: 0.75rem; font-weight: 700; font-size: 1.1rem; color: var(--text); }
+    .brand img { width: 36px; height: 36px; border-radius: 8px; }
+    .nav-links { display: flex; gap: 1rem; align-items: center; font-size: 0.95rem; }
+    .hero { padding: 3.5rem 0 2.5rem; text-align: center; }
+    .badge-pill {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent-hover);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.85rem); line-height: 1.2; margin: 0.5rem 0 1rem; }
+    .subtitle { max-width: 760px; margin: 0 auto 2rem; color: var(--muted); font-size: 1.12rem; }
+    .cta-group { display: flex; justify-content: center; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.8rem 1.4rem; border-radius: 10px; font-weight: 700;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--ha-blue); color: #fff; }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--surface-border); }
+    section { padding: 2.25rem 0; border-top: 1px solid var(--surface-border); }
+    h2 { font-size: 1.65rem; margin-top: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 12px;
+      padding: 1.35rem;
+    }
+    .card h3 { margin-top: 0; font-size: 1.15rem; color: var(--accent-hover); }
+    .card p { margin-bottom: 0; color: var(--muted); font-size: 0.96rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 12px; overflow: hidden; }
+    th, td { padding: 0.85rem 1rem; text-align: left; border-bottom: 1px solid var(--surface-border); font-size: 0.95rem; }
+    th { background: rgba(255, 255, 255, 0.04); font-weight: 700; }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.15rem 0.4rem;
+      border-radius: 5px;
+      font-size: 0.9em;
+    }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.85rem;
+    }
+    summary { font-weight: 700; cursor: pointer; }
+    details p { color: var(--muted); margin: 0.75rem 0 0; }
+    footer {
+      border-top: 1px solid var(--surface-border);
+      padding: 2rem 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="https://smilebob.github.io/felicity_solar_hacs/">
+        <img src="icon.png" alt="Felicity Solar and Felicity ESS Home Assistant icon">
+        <span>Felicity Solar &amp; Felicity ESS for HA</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#comparison">Comparison</a>
+        <a href="#hardware">Supported Models</a>
+        <a href="#faq">FAQ</a>
+        <a href="fr/" hreflang="fr">🇫🇷 Français</a>
+        <a href="https://github.com/smilebob/felicity_solar_hacs">GitHub ★</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <span class="badge-pill">v1.2.4 • Zero RS485 Wiring • EU &amp; International Servers</span>
+      <h1>Felicity Solar &amp; Felicity ESS Integration for Home Assistant</h1>
+      <p class="subtitle">
+        Connect your <strong>Felicity Solar</strong>, <strong>Felicity ESS</strong>, <strong>FSolar</strong>, or <strong>Shine</strong> hybrid inverter and LiFePO4 battery pack to <strong>Home Assistant</strong> in 2 minutes via HACS — complete with Energy Dashboard sensors, 16-cell BMS telemetry, and bidirectional Time-of-Use remote control.
+      </p>
+      <div class="cta-group">
+        <a class="btn btn-primary" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=smilebob&amp;repository=felicity_solar_hacs&amp;category=integration">
+          ➕ Add to HACS (1-Click)
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/smilebob/felicity_solar_hacs">
+          ⭐ View on GitHub
+        </a>
+      </div>
+    </div>
+
+    <section id="features">
+      <h2>Why Home Assistant Users Choose This Integration</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>⚡ Plug &amp; Play (No Modbus Cables)</h3>
+          <p>Uses the stock Wi-Fi or Ethernet Smart Datalogger stick already plugged into your Felicity inverter or battery. No RS485 dongle, soldering, or ESP32 gateway needed.</p>
+        </article>
+        <article class="card">
+          <h3>🌍 Europe (EU) &amp; International Cloud</h3>
+          <p>Native support for <code>shine-api-eu.felicitysolar.com</code> (fixing European migration error <code>1006062</code>) and <code>shine-api.felicitysolar.com</code>.</p>
+        </article>
+        <article class="card">
+          <h3>🎛️ Universal Remote Control</h3>
+          <p>Control Work Mode, SOC limits, charge currents, and TOU/ECO schedules via OpenAPI — with automatic Shine Portal fallback for standard accounts (error <code>2001528</code>).</p>
+        </article>
+        <article class="card">
+          <h3>🔋 16-Cell LiFePO4 BMS Diagnostics</h3>
+          <p>Track battery SOC, SOH, remaining kWh, cell delta (<code>dV Cells</code>), individual cell voltages 1–16, dynamic BMS limits, and thermal probes.</p>
+        </article>
+        <article class="card">
+          <h3>☀️ Quad MPPT &amp; 3-Phase Grid/EPS</h3>
+          <p>Monitors PV1–PV4 solar strings, L1/L2/L3 3-phase Grid and Backup (EPS) outputs, Smart Load ports, external CT clamps, and AC Generators.</p>
+        </article>
+        <article class="card">
+          <h3>📊 100% Energy Dashboard Ready</h3>
+          <p>Native <code>total_increasing</code> kWh sensors for solar PV, battery charge/discharge, grid import/export, and home consumption.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="comparison">
+      <h2>Felicity Solar &amp; Felicity ESS Integrations Compared</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Felicity Solar &amp; Felicity ESS (This HACS Integration)</th>
+              <th>Local Modbus RS485</th>
+              <th>Local Battery Wi-Fi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Hardware Required</strong></td>
+              <td><strong>None (Stock Wi-Fi / Ethernet datalogger)</strong></td>
+              <td>RS485-to-USB / Ethernet adapter</td>
+              <td>None (BL602 onboard Wi-Fi)</td>
+            </tr>
+            <tr>
+              <td><strong>Inverters + Batteries + Plants</strong></td>
+              <td><strong>✅ All three supported</strong></td>
+              <td>✅ Inverter (register dependent)</td>
+              <td>❌ Batteries only</td>
+            </tr>
+            <tr>
+              <td><strong>FSolar / Felicity ESS App Login</strong></td>
+              <td><strong>✅ EU &amp; INT servers supported</strong></td>
+              <td>N/A (Local serial)</td>
+              <td>N/A (Local TCP)</td>
+            </tr>
+            <tr>
+              <td><strong>Remote Parameter &amp; TOU Control</strong></td>
+              <td><strong>✅ OpenAPI + Shine Portal Fallback</strong></td>
+              <td>✅ Modbus register writes</td>
+              <td>❌ Read-only</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="hardware">
+      <h2>Supported Felicity Solar &amp; Felicity ESS Hardware</h2>
+      <ul>
+        <li><strong>Hybrid Inverters (T-REX &amp; Apollo Series):</strong> <code>T-REX-5KLP1G01</code>, <code>T-REX-6KLP1G01</code>, <code>T-REX-8KLP3G01</code>, <code>T-REX-10KLP1G01</code>, <code>T-REX-10KLP3G01</code>, <code>T-REX-12KLP3G01</code>, <code>T-REX-15KHP3G01</code>, <code>T-REX-25KHP3G01</code>, <code>T-REX-50KHP3G01</code>.</li>
+        <li><strong>Off-Grid &amp; Multi-Mode Solar Inverters:</strong> <code>IVGM4648</code>, <code>IVGM5048</code>, <code>IVGM8048</code>, <code>IVEM3024</code>, <code>IVEM5048</code>, <code>IVEM6048</code>, <code>IVEM8048</code>, <code>IVPM</code>, <code>IVPS</code>.</li>
+        <li><strong>Felicity ESS LiFePO4 Lithium Batteries (48V / 51.2V &amp; HV):</strong> <code>LUX-E-48100LG03</code>, <code>LUX-E-48200LG03</code>, <code>LUX-E-48250LG03</code>, <code>LUX-X-48100LG01</code>, <code>LUX-X-96050HG01</code>, <code>LUX-Y-48300LG01</code>, <code>FLA48100</code>, <code>FLA48200</code>, <code>FLA48300</code>, <code>FLB48314TG1</code>, <code>FLS48100</code>, <code>LPBF48150</code>, <code>LPBF48200</code>, <code>LPBF48250</code>, <code>LPBF48300</code>, <code>LPBA48100</code>, <code>LPBA48170</code>, <code>LPBA48200</code>.</li>
+      </ul>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <details open>
+        <summary>Does this work with the Felicity ESS app, FSolar app, and Shine portal?</summary>
+        <p>Yes! All three official platforms connect to the same Felicity cloud ecosystem. Enter your existing login credentials and pick Europe (<code>EU</code>) or International (<code>INT</code>).</p>
+      </details>
+      <details>
+        <summary>How do I resolve Error 1006062 ("Due to an upgrade of the Fsolar server, please update your app")?</summary>
+        <p>Select <strong>Europe / EU</strong> (<code>shine-api-eu.felicitysolar.com</code>) as your Server Region during setup or inside the integration's Configure screen.</p>
+      </details>
+      <details>
+        <summary>Can I control my inverter if my account returns OpenAPI error 2001528?</summary>
+        <p>Yes. Starting in v1.2.2+, the integration automatically falls back to the Shine Portal control channel when OpenAPI permissions are unavailable, keeping remote controls functional for standard residential accounts.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Open-source MIT License • Maintained by <a href="https://github.com/smilebob">@smilebob</a> (based on original work by <a href="https://github.com/matheustavarestrindade">Matheus Tavares Trindade</a>) • <a href="https://github.com/smilebob/felicity_solar_hacs">GitHub Repository</a>
+    </div>
+  </footer>
+</body>
+</html>

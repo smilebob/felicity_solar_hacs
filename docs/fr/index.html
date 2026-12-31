@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intégration Home Assistant Felicity Solar &amp; Felicity ESS (HACS / FSolar)</title>
+  <meta name="description" content="Connectez vos onduleurs hybrides et batteries lithium Felicity Solar, Felicity ESS, FSolar et Shine à Home Assistant via HACS. Sans câblage RS485, serveur Europe EU, Tableau Énergie et pilotage Heures Creuses / Tempo.">
+  <meta name="keywords" content="intégration Home Assistant Felicity Solar, intégration HA Felicity ESS, FelicityESS HACS, FSolar Home Assistant français, onduleur T-REX Home Assistant, batterie Felicity ESS LUX LPBF FLB BMS, erreur 1006062 FSolar">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://smilebob.github.io/felicity_solar_hacs/fr/">
+  <link rel="alternate" hreflang="en" href="https://smilebob.github.io/felicity_solar_hacs/">
+  <link rel="alternate" hreflang="fr" href="https://smilebob.github.io/felicity_solar_hacs/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://smilebob.github.io/felicity_solar_hacs/">
+  <link rel="icon" type="image/png" href="../icon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://smilebob.github.io/felicity_solar_hacs/fr/">
+  <meta property="og:title" content="Intégration Home Assistant pour Felicity Solar &amp; Felicity ESS (HACS)">
+  <meta property="og:description" content="Supervisez et pilotez vos onduleurs et batteries Felicity Solar / Felicity ESS dans Home Assistant en 2 minutes via HACS, sans câblage RS485.">
+  <meta property="og:image" content="https://smilebob.github.io/felicity_solar_hacs/icon.png">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Felicity Solar & Felicity ESS pour Home Assistant (HACS)",
+        "inLanguage": "fr",
+        "applicationCategory": "HomeApplication",
+        "operatingSystem": "Home Assistant",
+        "softwareVersion": "1.2.4",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://smilebob.github.io/felicity_solar_hacs/fr/",
+        "downloadUrl": "https://github.com/smilebob/felicity_solar_hacs",
+        "image": "https://smilebob.github.io/felicity_solar_hacs/icon.png",
+        "description": "Intégration HACS Home Assistant clé en main pour onduleurs hybrides et batteries lithium Felicity Solar, Felicity ESS, FSolar et Shine avec serveur Europe (EU), Tableau Énergie et pilotage à distance.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Cette intégration Home Assistant fonctionne-t-elle avec les applications Felicity ESS et FSolar ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui, les applications mobiles Felicity ESS, FSolar et le portail web Shine Felicity Solar partagent la même infrastructure cloud. Vos identifiants habituels fonctionnent directement sur les serveurs Europe (EU) et International (INT)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Comment corriger l'erreur FSolar 1006062 en France et en Europe ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sélectionnez la région Europe / EU (shine-api-eu.felicitysolar.com) lors de l'ajout de l'intégration ou dans le menu Configurer de Home Assistant."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Puis-je piloter mon onduleur pour EDF Tempo ou les Heures Creuses sans accès OpenAPI entreprise (erreur 2001528) ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui ! Depuis la version 1.2.2+, l'intégration bascule automatiquement sur l'API du portail Shine lorsque le compte retourne l'erreur 2001528, offrant le contrôle à distance complet aux comptes particuliers."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-border: #334155;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --ha-blue: #03a9f4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+    header {
+      border-bottom: 1px solid var(--surface-border);
+      padding: 1rem 0;
+      background: rgba(15, 23, 42, 0.9);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(8px);
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+    .brand { display: flex; align-items: center; gap: 0.75rem; font-weight: 700; font-size: 1.1rem; color: var(--text); }
+    .brand img { width: 36px; height: 36px; border-radius: 8px; }
+    .nav-links { display: flex; gap: 1rem; align-items: center; font-size: 0.95rem; }
+    .hero { padding: 3.5rem 0 2.5rem; text-align: center; }
+    .badge-pill {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent-hover);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.2; margin: 0.5rem 0 1rem; }
+    .subtitle { max-width: 760px; margin: 0 auto 2rem; color: var(--muted); font-size: 1.12rem; }
+    .cta-group { display: flex; justify-content: center; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.8rem 1.4rem; border-radius: 10px; font-weight: 700;
+    }
+    .btn-primary { background: var(--ha-blue); color: #fff; }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--surface-border); }
+    section { padding: 2.25rem 0; border-top: 1px solid var(--surface-border); }
+    h2 { font-size: 1.65rem; margin-top: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 12px;
+      padding: 1.35rem;
+    }
+    .card h3 { margin-top: 0; font-size: 1.15rem; color: var(--accent-hover); }
+    .card p { margin-bottom: 0; color: var(--muted); font-size: 0.96rem; }
+    code { background: rgba(255, 255, 255, 0.08); padding: 0.15rem 0.4rem; border-radius: 5px; font-size: 0.9em; }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.85rem;
+    }
+    summary { font-weight: 700; cursor: pointer; }
+    details p { color: var(--muted); margin: 0.75rem 0 0; }
+    footer {
+      border-top: 1px solid var(--surface-border);
+      padding: 2rem 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="https://smilebob.github.io/felicity_solar_hacs/fr/">
+        <img src="../icon.png" alt="Icône Home Assistant Felicity Solar et Felicity ESS">
+        <span>Felicity Solar &amp; Felicity ESS • HA</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#fonctionnalites">Fonctionnalités</a>
+        <a href="#materiel">Matériels</a>
+        <a href="#faq">FAQ</a>
+        <a href="../" hreflang="en">🇬🇧 English</a>
+        <a href="https://github.com/smilebob/felicity_solar_hacs">GitHub ★</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <span class="badge-pill">v1.2.4 • Sans Câblage RS485 • Serveurs Europe (EU) &amp; International</span>
+      <h1>Intégration Home Assistant pour Felicity Solar &amp; Felicity ESS</h1>
+      <p class="subtitle">
+        Reliez votre onduleur hybride ou batterie lithium <strong>Felicity Solar</strong>, <strong>Felicity ESS</strong>, <strong>FSolar</strong> ou <strong>Shine</strong> à <strong>Home Assistant</strong> en 2 minutes via HACS — compatible Tableau Énergie, diagnostic BMS 16 cellules et pilotage Heures Creuses / EDF Tempo.
+      </p>
+      <div class="cta-group">
+        <a class="btn btn-primary" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=smilebob&amp;repository=felicity_solar_hacs&amp;category=integration">
+          ➕ Installer dans HACS (1 clic)
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/smilebob/felicity_solar_hacs/blob/main/README.fr.md">
+          📖 Guide complet en Français
+        </a>
+      </div>
+    </div>
+
+    <section id="fonctionnalites">
+      <h2>Pourquoi choisir cette intégration Home Assistant ?</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>⚡ Zéro Câblage Modbus</h3>
+          <p>Utilise directement la clé Wi-Fi ou Ethernet d'origine de votre installation. Aucun adaptateur USB-RS485, aucun ESP32 ni ouverture de l'onduleur.</p>
+        </article>
+        <article class="card">
+          <h3>🇪🇺 Serveur Europe (EU) Natif</h3>
+          <p>Prise en charge complète de <code>shine-api-eu.felicitysolar.com</code> (résout immédiatement l'erreur FSolar <code>1006062</code> en France et en Europe).</p>
+        </article>
+        <article class="card">
+          <h3>🎛️ Pilotage Tempo &amp; Heures Creuses</h3>
+          <p>Modifiez les modes, courants de charge, seuils SOC et règles TOU/ECO via OpenAPI, avec bascule automatique sur le portail Shine pour les comptes particuliers (erreur <code>2001528</code>).</p>
+        </article>
+        <article class="card">
+          <h3>🔋 BMS Lithium 16 Cellules</h3>
+          <p>Surveillez SOC, SOH, kWh restants, écart <code>dV Cells</code>, tensions des cellules 1 à 16 et températures de vos batteries LiFePO4 Felicity ESS.</p>
+        </article>
+        <article class="card">
+          <h3>☀️ Quad MPPT &amp; Triphasé L1/L2/L3</h3>
+          <p>Suivi indépendant des chaînes PV1 à PV4, réseau et secours (EPS) monophasé/triphasé, Smart Load, pince CT et groupe électrogène.</p>
+        </article>
+        <article class="card">
+          <h3>📊 100 % Tableau Énergie HA</h3>
+          <p>Capteurs d'énergie journaliers et totaux prêts à l'emploi pour le Dashboard Énergie officiel de Home Assistant, intégralement traduits en français.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="materiel">
+      <h2>Onduleurs et Batteries Compatibles</h2>
+      <ul>
+        <li><strong>Onduleurs Hybrides T-REX &amp; Apollo :</strong> <code>T-REX-5KLP1G01</code>, <code>T-REX-6KLP1G01</code>, <code>T-REX-8KLP3G01</code>, <code>T-REX-10KLP1G01</code>, <code>T-REX-10KLP3G01</code>, <code>T-REX-12KLP3G01</code>, <code>T-REX-15KHP3G01</code>, <code>T-REX-25KHP3G01</code>, <code>T-REX-50KHP3G01</code>.</li>
+        <li><strong>Onduleurs Solaires IVGM / IVEM / IVPM / IVPS :</strong> <code>IVGM4648</code>, <code>IVGM5048</code>, <code>IVGM8048</code>, <code>IVEM3024</code>, <code>IVEM5048</code>, <code>IVEM6048</code>, <code>IVEM8048</code>.</li>
+        <li><strong>Batteries Lithium LiFePO4 Felicity ESS :</strong> Séries <strong>LUX</strong> (<code>LUX-E-48100LG03</code>, <code>LUX-E-48250LG03</code>, <code>LUX-X-48100LG01</code>, <code>LUX-Y-48300LG01</code>), <strong>FLA / FLB / FLS</strong> (<code>FLA48100</code>, <code>FLA48200</code>, <code>FLA48300</code>, <code>FLB48314TG1</code>, <code>FLS48100</code>) et <strong>LPBF / LPBA</strong> (<code>LPBF48200</code>, <code>LPBF48300</code>, <code>LPBA48100</code>, <code>LPBA48200</code>).</li>
+      </ul>
+    </section>
+
+    <section id="faq">
+      <h2>Questions Fréquentes (FAQ)</h2>
+      <details open>
+        <summary>Compatible avec les applications Felicity ESS, FSolar et Shine ?</summary>
+        <p>Oui, vos identifiants habituels fonctionnent directement avec l'intégration, aussi bien sur le serveur Europe (<code>EU</code>) qu'International (<code>INT</code>).</p>
+      </details>
+      <details>
+        <summary>Comment corriger l'erreur 1006062 lors de la connexion ?</summary>
+        <p>Choisissez la région <strong>Europe / EU</strong> (<code>shine-api-eu.felicitysolar.com</code>) dans la configuration de l'intégration.</p>
+      </details>
+      <details>
+        <summary>Puis-je piloter mon onduleur si j'ai l'erreur OpenAPI 2001528 ?</summary>
+        <p>Oui ! Depuis la v1.2.2+, la bascule automatique vers le portail Shine permet de lire et modifier les réglages de l'onduleur même sur un compte particulier standard.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Licence Open-Source MIT • Maintenu par <a href="https://github.com/smilebob">@smilebob</a> (basé sur le projet initial de <a href="https://github.com/matheustavarestrindade">Matheus Tavares Trindade</a>) • <a href="https://github.com/smilebob/felicity_solar_hacs">Dépôt GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
