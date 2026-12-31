@@ -95,9 +95,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_e
             device_type = device_info.get("type")
             settings = device_info.get("settings", {})
             if device_type != DeviceTypeEnum.LITHIUM_BATTERY_PACK:
-                if not settings or coordinator.api.has_openapi_permissions is False:
+                if not settings:
                     _LOGGER.info(
-                        "Skipping switch entities for inverter %s: remote control not permitted or settings unavailable",
+                        "Skipping switch entities for inverter %s: remote control settings unavailable",
                         device_sn,
                     )
                     continue

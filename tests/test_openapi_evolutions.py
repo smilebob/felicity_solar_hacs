@@ -588,6 +588,53 @@ class TestPhase4ServicesAndDiagnostics(unittest.IsolatedAsyncioTestCase):
         await switch_module.async_setup_entry(hass, entry, added.extend)
         self.assertEqual(added, [])
 
+    async def test_shine_portal_fallback_read_and_write_when_openapi_disabled(self):
+        session = MagicMock()
+        session.post = MagicMock(
+            side_effect=[
+                # 1. get_shine_device_settings
+                _AsyncResponseCM(200, {"code": 200, "data": {"operatedMode": "0", "gridChargeEnable": "1"}}),
+                # 2. get_shine_setting_config
+                _AsyncResponseCM(
+                    200,
+                    {
+                        "code": 200,
+                        "data": {
+                            "mapping": {
+                                "fieldName": "f",
+                                "groupId": "g",
+                                "paramType": "p",
+                                "useType": "u",
+                                "dataHandlerType": "d",
+                            },
+                            "compressMetadataList": [
+                                {"f": "operatedMode", "g": "2", "p": 1, "u": 0, "d": 0}
+                            ],
+                        },
+                    },
+                ),
+                # 3. set_shine_device_setting
+                _AsyncResponseCM(200, {"code": 200, "data": [{"id": 12345}]}),
+            ]
+        )
+        client = FelicitySolarAPI("user@example.com", "secret", session, base_url="https://shine-api-eu.felicitysolar.com")
+        client._ensure_authenticated = AsyncMock()
+        client.bearer_token = "Bearer_shine_jwt"
+        client.has_openapi_permissions = False
+
+        settings = await client.get_device_settings("INV1")
+        self.assertEqual(settings, {"operatedMode": "0", "gridChargeEnable": "1"})
+        self.assertIs(client.has_shine_control, True)
+
+        ok = await client.set_device_setting("INV1", {"operatedMode": 2})
+        self.assertTrue(ok)
+        # Verify Shine create_setting_command payload used decoded metadata
+        _, kwargs = session.post.call_args
+        self.assertEqual(kwargs["json"]["deviceSn"], "INV1")
+        self.assertEqual(kwargs["json"]["deviceCommands"][0]["fieldName"], "operatedMode")
+        self.assertEqual(kwargs["json"]["deviceCommands"][0]["groupId"], "2")
+        self.assertEqual(kwargs["json"]["deviceCommands"][0]["fieldValue"], 2)
+
 
 if __name__ == "__main__":
     unittest.main()

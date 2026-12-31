@@ -80,6 +80,9 @@ class FelicitySolarAPI:
     LOGIN_URL = "https://shine.felicitysolar.com/login"
     API_URL_DEVICE_LIST = "https://shine-api.felicitysolar.com/device/list_device_all_type"
     API_URL_DEVICE_SNAPSHOT = "https://shine-api.felicitysolar.com/device/get_device_snapshot"
+    API_URL_SHINE_SETTINGS = "https://shine-api.felicitysolar.com/deviceCommand/get_command_setting_original_value"
+    API_URL_SHINE_SETTING_CONFIG = "https://shine-api.felicitysolar.com/deviceCommand/get_command_product_setting_config"
+    API_URL_SHINE_SET_COMMAND = "https://shine-api.felicitysolar.com/deviceCommand/create_setting_command"
     API_URL_USER_LOGIN = "https://shine-api.felicitysolar.com/userlogin"
     API_URL_OPENAPI_LOGIN = "https://open-api.felicitysolar.com/openApi/sec/login"
     API_URL_REFRESH_TOKEN = "https://open-api.felicitysolar.com/openApi/sec/refreshToken"
@@ -116,6 +119,9 @@ class FelicitySolarAPI:
 
         self.API_URL_DEVICE_LIST = f"{resolved_base}/device/list_device_all_type"
         self.API_URL_DEVICE_SNAPSHOT = f"{resolved_base}/device/get_device_snapshot"
+        self.API_URL_SHINE_SETTINGS = f"{resolved_base}/deviceCommand/get_command_setting_original_value"
+        self.API_URL_SHINE_SETTING_CONFIG = f"{resolved_base}/deviceCommand/get_command_product_setting_config"
+        self.API_URL_SHINE_SET_COMMAND = f"{resolved_base}/deviceCommand/create_setting_command"
         self.API_URL_USER_LOGIN = f"{resolved_base}/userlogin"
         self.API_URL_OPENAPI_LOGIN = f"{openapi_base}/openApi/sec/login"
         self.API_URL_REFRESH_TOKEN = f"{openapi_base}/openApi/sec/refreshToken"
@@ -140,9 +146,11 @@ class FelicitySolarAPI:
         self.openapi_refresh_token: str | None = None
         self.devices_serial_numbers: list[str] = []
         self.has_openapi_permissions: bool | None = None
+        self.has_shine_control: bool | None = None
         self._auth_lock = asyncio.Lock()
         self._openapi_auth_lock = asyncio.Lock()
         self._setting_params_cache: dict[tuple[str, str], list[dict]] = {}
+        self._shine_setting_config_cache: dict[str, dict[str, dict]] = {}
         self._unsupported_optional_endpoints: set[str] = set()
 
     async def initialize(self) -> None:
@@ -454,10 +462,154 @@ class FelicitySolarAPI:
             _LOGGER.warning("Failed to fetch warnings for device %s: %s", device_sn, err)
         return []
 
+    def _shine_headers(self) -> dict[str, str]:
+        return {
+            "accept": "application/json, text/plain, */*",
+            "authorization": self.bearer_token,
+            "content-type": "application/json",
+            "lang": "en_US",
+            "Node": self.node_code,
+        }
+
+    async def get_shine_setting_config(self, device_sn: str, _retried: bool = False) -> dict[str, dict]:
+        """Fetch and decode Shine portal product setting metadata (groupId, paramType, useType, etc.)."""
+        if device_sn in self._shine_setting_config_cache:
+            return self._shine_setting_config_cache[device_sn]
+        await self._ensure_authenticated()
+        used_token = self.bearer_token
+        payload = {"deviceSn": device_sn, "oldVersion": 1}
+        try:
+            async with self.session.post(
+                self.API_URL_SHINE_SETTING_CONFIG, headers=self._shine_headers(), json=payload
+            ) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    code = data.get("code")
+                    if code in (200, 0) and isinstance(data.get("data"), dict):
+                        raw_data = data["data"]
+                        comp_list = raw_data.get("compressMetadataList") or []
+                        mapping = raw_data.get("mapping") or {}
+                        decoded: dict[str, dict] = {}
+                        if isinstance(comp_list, list) and isinstance(mapping, dict):
+                            for item in comp_list:
+                                if not isinstance(item, dict):
+                                    continue
+                                expanded = {
+                                    long_k: item[short_k]
+                                    for long_k, short_k in mapping.items()
+                                    if short_k in item
+                                }
+                                fname = expanded.get("fieldName")
+                                if fname:
+                                    decoded[str(fname)] = expanded
+                        self._shine_setting_config_cache[device_sn] = decoded
+                        return decoded
+                    elif code in (999, 998) and not _retried:
+                        await self._reauthenticate(used_token)
+                        return await self.get_shine_setting_config(device_sn, _retried=True)
+        except FelicityAuthError:
+            raise
+        except Exception as err:
+            _LOGGER.debug("Failed to fetch Shine setting config for %s: %s", device_sn, err)
+        return {}
+
+    async def get_shine_device_settings(self, device_sn: str, _retried: bool = False) -> dict:
+        """Fetch current inverter settings via Shine portal endpoint (works without OpenAPI privileges)."""
+        await self._ensure_authenticated()
+        used_token = self.bearer_token
+        payload = {"deviceSn": device_sn, "oldVersion": 1}
+        try:
+            async with self.session.post(
+                self.API_URL_SHINE_SETTINGS, headers=self._shine_headers(), json=payload
+            ) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    code = data.get("code")
+                    if code in (200, 0) and isinstance(data.get("data"), dict) and data["data"]:
+                        self.has_shine_control = True
+                        _LOGGER.info(
+                            "Settings retrieved via Shine portal for %s (%d parameter(s))",
+                            device_sn,
+                            len(data["data"]),
+                        )
+                        return data["data"]
+                    elif code in (999, 998) and not _retried:
+                        await self._reauthenticate(used_token)
+                        return await self.get_shine_device_settings(device_sn, _retried=True)
+                    else:
+                        _LOGGER.debug(
+                            "Shine settings query returned code %s for %s: %s",
+                            code,
+                            device_sn,
+                            data.get("message"),
+                        )
+        except FelicityAuthError:
+            raise
+        except Exception as err:
+            _LOGGER.debug("Failed to fetch Shine settings for %s: %s", device_sn, err)
+        return {}
+
+    async def set_shine_device_setting(self, device_sn: str, content: dict, _retried: bool = False) -> bool:
+        """Send inverter setting command via Shine portal endpoint (works without OpenAPI privileges)."""
+        await self._ensure_authenticated()
+        used_token = self.bearer_token
+        config_map = await self.get_shine_setting_config(device_sn)
+
+        device_commands = []
+        for field_name, field_value in content.items():
+            meta = config_map.get(field_name, {})
+            device_commands.append(
+                {
+                    "groupId": meta.get("groupId", 0),
+                    "paramType": meta.get("paramType", 0),
+                    "useType": meta.get("useType", 0),
+                    "fieldName": field_name,
+                    "dataHandlerType": meta.get("dataHandlerType", 0),
+                    "fieldValue": field_value,
+                }
+            )
+
+        payload = {
+            "deviceSn": device_sn,
+            "timeZone": "UTC",
+            "timestamp": int(datetime.now().timestamp() * 1000),
+            "oldVersion": 1,
+            "version": "1.0",
+            "deviceCommands": device_commands,
+            "realContentParam": list(content.keys()),
+        }
+        try:
+            async with self.session.post(
+                self.API_URL_SHINE_SET_COMMAND, headers=self._shine_headers(), json=payload
+            ) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    code = data.get("code")
+                    if code in (200, 0):
+                        _LOGGER.info("Shine setting command succeeded for %s: %s", device_sn, content)
+                        return True
+                    elif code in (999, 998) and not _retried:
+                        await self._reauthenticate(used_token)
+                        return await self.set_shine_device_setting(device_sn, content, _retried=True)
+                    else:
+                        _LOGGER.error(
+                            "Shine setting command failed for %s (code %s): %s",
+                            device_sn,
+                            code,
+                            data.get("message"),
+                        )
+                else:
+                    _LOGGER.error("HTTP error %s when sending Shine setting command to %s", response.status, device_sn)
+        except FelicityAuthError:
+            raise
+        except Exception as err:
+            _LOGGER.error("Exception when sending Shine setting command to %s: %s", device_sn, err)
+        return False
+
     async def get_device_settings(self, device_sn: str, _retried: bool = False) -> dict:
-        """Fetch remote control settings for an inverter device from OpenAPI."""
+        """Fetch remote control settings for an inverter device (OpenAPI first, Shine portal fallback)."""
         if not await self._ensure_openapi_authenticated():
-            return {}
+            return await self.get_shine_device_settings(device_sn)
         used_token = self.openapi_bearer_token or self.bearer_token
 
         _LOGGER.info("Fetching remote settings for inverter %s", device_sn)
@@ -482,7 +634,7 @@ class FelicitySolarAPI:
                         _LOGGER.warning("Settings fetch for %s still returned code %s after retry", device_sn, code)
                     elif code == 2001528:
                         self._handle_permission_denied(device_sn, "settings")
-                        return {}
+                        return await self.get_shine_device_settings(device_sn)
                     elif code == 1006051:
                         _LOGGER.warning(
                             "Settings query for %s failed with code 1006051 (Failed to send command): "
@@ -498,7 +650,7 @@ class FelicitySolarAPI:
                     if not _retried and await self._login_openapi():
                         return await self.get_device_settings(device_sn, _retried=True)
                     self._handle_permission_denied(device_sn, f"settings (HTTP {response.status})")
-                    return {}
+                    return await self.get_shine_device_settings(device_sn)
                 elif response.status == 404:
                     # Fallback attempt without path variable, using query parameter only
                     alt_url = self.API_URL_DEVICE_SETTING
@@ -513,7 +665,7 @@ class FelicitySolarAPI:
                                 return alt_data["data"]
                             elif alt_code == 2001528:
                                 self._handle_permission_denied(device_sn, "fallback settings")
-                                return {}
+                                return await self.get_shine_device_settings(device_sn)
                             else:
                                 _LOGGER.warning("Fallback settings query returned code %s for %s: %s", alt_code, device_sn, alt_data.get("message"))
                         else:
@@ -579,8 +731,10 @@ class FelicitySolarAPI:
         return []
 
     async def set_device_setting(self, device_sn: str, content: dict, _retried: bool = False) -> bool:
-        """Send remote control settings for an inverter device to OpenAPI."""
+        """Send remote control settings for an inverter device (OpenAPI first, Shine portal fallback)."""
         if not await self._ensure_openapi_authenticated():
+            if self.has_shine_control:
+                return await self.set_shine_device_setting(device_sn, content)
             _LOGGER.error("Cannot set parameter on device %s: account %s lacks OpenAPI permissions (code 2001528)", device_sn, self.email)
             return False
         used_token = self.openapi_bearer_token or self.bearer_token

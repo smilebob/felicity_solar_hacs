@@ -51,6 +51,7 @@ async def async_get_config_entry_diagnostics(
 
     user_info: dict[str, Any] = {}
     has_openapi_permissions = None
+    has_shine_control = None
     devices_summary: list[dict[str, Any]] = []
     plants_summary: list[dict[str, Any]] = []
 
@@ -58,6 +59,7 @@ async def async_get_config_entry_diagnostics(
         api = getattr(coordinator, "api", None)
         if api is not None:
             has_openapi_permissions = getattr(api, "has_openapi_permissions", None)
+            has_shine_control = getattr(api, "has_shine_control", None)
             get_user_info = getattr(api, "get_user_info", None)
             if callable(get_user_info) and has_openapi_permissions is not False:
                 try:
@@ -81,6 +83,7 @@ async def async_get_config_entry_diagnostics(
                     "subTypeCode": info.get("subTypeCode"),
                     "plantId": info.get("plantId"),
                     "settingsCount": len(info.get("settings") or {}),
+                    "sampleSettingKeys": sorted(list((info.get("settings") or {}).keys()))[:25],
                     "settingParamsCount": len(info.get("settingParams") or []),
                 }
             )
@@ -105,6 +108,7 @@ async def async_get_config_entry_diagnostics(
         },
         "api": {
             "has_openapi_permissions": has_openapi_permissions,
+            "has_shine_control": has_shine_control,
             "user_info": _redact(user_info),
         },
         "devices": devices_summary,
