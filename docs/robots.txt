@@ -25,4 +25,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://smilebob.github.io/felicity_solar_hacs/sitemap.xml
+Sitemap: https://smilebob.github.io/ha-felicity-solar-ess/sitemap.xml

@@ -5,10 +5,10 @@
   "codeowners": ["@matheustavarestrindade", "@smilebob"],
   "config_flow": true,
   "dependencies": [],
-  "documentation": "https://github.com/smilebob/felicity_solar_hacs",
+  "documentation": "https://github.com/smilebob/ha-felicity-solar-ess",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/smilebob/felicity_solar_hacs/issues",
+  "issue_tracker": "https://github.com/smilebob/ha-felicity-solar-ess/issues",
   "requirements": ["pycryptodome>=3.18.0"],
-  "version": "1.2.6"
+  "version": "1.2.7"
 }

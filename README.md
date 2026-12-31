@@ -1,12 +1,12 @@
 # ☀️ Felicity Solar & Felicity ESS for Home Assistant (FSolar / Shine HACS Integration)
 
-🇬🇧 **English** | 🇫🇷 **[Lire en Français](README.fr.md)** | 🌐 **[Documentation & Setup Guide](https://smilebob.github.io/felicity_solar_hacs/)**
+🇬🇧 **English** | 🇫🇷 **[Lire en Français](README.fr.md)** | 🌐 **[Documentation & Setup Guide](https://smilebob.github.io/ha-felicity-solar-ess/)**
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=smilebob&repository=felicity_solar_hacs&category=integration)
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=smilebob&repository=ha-felicity-solar-ess&category=integration)
 
-[![HACS Integration](https://img.shields.io/badge/HACS-Integration-orange.svg?style=for-the-badge)](https://github.com/smilebob/felicity_solar_hacs)
-[![GitHub Release](https://img.shields.io/github/v/release/smilebob/felicity_solar_hacs?style=for-the-badge&color=brightgreen)](https://github.com/smilebob/felicity_solar_hacs/releases)
-[![Validate & Hassfest](https://img.shields.io/github/actions/workflow/status/smilebob/felicity_solar_hacs/validate.yml?branch=main&style=for-the-badge&label=Hassfest%20%26%20HACS)](https://github.com/smilebob/felicity_solar_hacs/actions/workflows/validate.yml)
+[![HACS Integration](https://img.shields.io/badge/HACS-Integration-orange.svg?style=for-the-badge)](https://github.com/smilebob/ha-felicity-solar-ess)
+[![GitHub Release](https://img.shields.io/github/v/release/smilebob/ha-felicity-solar-ess?style=for-the-badge&color=brightgreen)](https://github.com/smilebob/ha-felicity-solar-ess/releases)
+[![Validate & Hassfest](https://img.shields.io/github/actions/workflow/status/smilebob/ha-felicity-solar-ess/validate.yml?branch=main&style=for-the-badge&label=Hassfest%20%26%20HACS)](https://github.com/smilebob/ha-felicity-solar-ess/actions/workflows/validate.yml)
 [![HA Compatibility](https://img.shields.io/badge/Home%20Assistant-2026.02.2%2B-blue.svg?style=for-the-badge&logo=home-assistant)](https://www.home-assistant.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
 
@@ -35,7 +35,7 @@ Looking for a **Home Assistant integration for Felicity Solar or Felicity ESS**?
 
 Several community integrations exist for Felicity equipment depending on your hardware and connection preference:
 
-| Feature | **Felicity Solar & Felicity ESS (`smilebob/felicity_solar_hacs`)** | Local Modbus RS485 (`ha_felicity` / `fsolar_modbus`) | Local Battery Wi-Fi (`ha-felicity-solar-local`) |
+| Feature | **Felicity Solar & Felicity ESS (`smilebob/ha-felicity-solar-ess`)** | Local Modbus RS485 (`ha_felicity` / `fsolar_modbus`) | Local Battery Wi-Fi (`ha-felicity-solar-local`) |
 | :--- | :---: | :---: | :---: |
 | **Extra Wiring / Dongle Needed** | **None (Uses stock Wi-Fi/Ethernet stick)** | Requires RS485-USB or RS485-TCP adapter | None (Onboard BL602 battery Wi-Fi) |
 | **Hybrid & Off-Grid Inverters** | ✅ Yes (T-REX, IVGM, IVEM, IVPM, HF/LF) | ✅ Yes (Model-dependent registers) | ❌ Batteries only |
@@ -114,14 +114,14 @@ Automate your solar self-consumption, dynamic electricity tariffs (Tempo, Tibber
 
 1. Click the button below to open this repository directly inside HACS on your Home Assistant instance:
 
-   [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=smilebob&repository=felicity_solar_hacs&category=integration)
+   [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=smilebob&repository=ha-felicity-solar-ess&category=integration)
 
-2. *(If adding manually in HACS)*: Open **HACS** → **Integrations** → top-right menu (**⋮**) → **Custom repositories**, paste `https://github.com/smilebob/felicity_solar_hacs`, choose **Integration**, and click **Add**.
+2. *(If adding manually in HACS)*: Open **HACS** → **Integrations** → top-right menu (**⋮**) → **Custom repositories**, paste `https://github.com/smilebob/ha-felicity-solar-ess`, choose **Integration**, and click **Add**.
 3. Click **Download** on **Felicity Solar & Felicity ESS (FSolar)**.
 4. **Restart Home Assistant**.
 
 ### Option B: Manual Installation
-1. Download the [latest GitHub release](https://github.com/smilebob/felicity_solar_hacs/releases) or clone this repository.
+1. Download the [latest GitHub release](https://github.com/smilebob/ha-felicity-solar-ess/releases) or clone this repository.
 2. Copy `custom_components/felicity_solar` into `<config>/custom_components/felicity_solar`.
 3. **Restart Home Assistant**.
 
@@ -178,7 +178,7 @@ Yes! Go to **Settings** → **Devices & Services** → **Felicity Solar & Felici
 
 If this integration helps you monitor or automate your **Felicity Solar** or **Felicity ESS** installation in Home Assistant:
 * ⭐ **Star this repository** on GitHub (it helps other Home Assistant users discover the integration in GitHub and HACS search!).
-* 🐛 Report issues, new inverter/battery models, or feature requests on **[GitHub Issues](https://github.com/smilebob/felicity_solar_hacs/issues)**.
+* 🐛 Report issues, new inverter/battery models, or feature requests on **[GitHub Issues](https://github.com/smilebob/ha-felicity-solar-ess/issues)**.
 
 ---
 

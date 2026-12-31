@@ -1,12 +1,12 @@
 # ☀️ Intégration Home Assistant pour Felicity Solar & Felicity ESS (HACS / FSolar / Shine)
 
-🇬🇧 **[Read in English](README.md)** | 🇫🇷 **Français** | 🌐 **[Site & Guide d'installation](https://smilebob.github.io/felicity_solar_hacs/fr/)**
+🇬🇧 **[Read in English](README.md)** | 🇫🇷 **Français** | 🌐 **[Site & Guide d'installation](https://smilebob.github.io/ha-felicity-solar-ess/fr/)**
 
-[![Ouvrir dans Home Assistant et ajouter le dépôt dans HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=smilebob&repository=felicity_solar_hacs&category=integration)
+[![Ouvrir dans Home Assistant et ajouter le dépôt dans HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=smilebob&repository=ha-felicity-solar-ess&category=integration)
 
-[![HACS Integration](https://img.shields.io/badge/HACS-Integration-orange.svg?style=for-the-badge)](https://github.com/smilebob/felicity_solar_hacs)
-[![GitHub Release](https://img.shields.io/github/v/release/smilebob/felicity_solar_hacs?style=for-the-badge&color=brightgreen)](https://github.com/smilebob/felicity_solar_hacs/releases)
-[![Validate & Hassfest](https://img.shields.io/github/actions/workflow/status/smilebob/felicity_solar_hacs/validate.yml?branch=main&style=for-the-badge&label=Hassfest%20%26%20HACS)](https://github.com/smilebob/felicity_solar_hacs/actions/workflows/validate.yml)
+[![HACS Integration](https://img.shields.io/badge/HACS-Integration-orange.svg?style=for-the-badge)](https://github.com/smilebob/ha-felicity-solar-ess)
+[![GitHub Release](https://img.shields.io/github/v/release/smilebob/ha-felicity-solar-ess?style=for-the-badge&color=brightgreen)](https://github.com/smilebob/ha-felicity-solar-ess/releases)
+[![Validate & Hassfest](https://img.shields.io/github/actions/workflow/status/smilebob/ha-felicity-solar-ess/validate.yml?branch=main&style=for-the-badge&label=Hassfest%20%26%20HACS)](https://github.com/smilebob/ha-felicity-solar-ess/actions/workflows/validate.yml)
 [![HA Compatibility](https://img.shields.io/badge/Home%20Assistant-2026.02.2%2B-blue.svg?style=for-the-badge&logo=home-assistant)](https://www.home-assistant.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
 
@@ -29,7 +29,7 @@ Vous cherchez une **intégration Home Assistant pour Felicity Solar ou Felicity 
 
 ## 🔍 Comparatif des intégrations Home Assistant Felicity Solar / Felicity ESS
 
-| Critère | **Felicity Solar & Felicity ESS (`smilebob/felicity_solar_hacs`)** | Modbus RS485 Local (`ha_felicity` / `fsolar_modbus`) | Wi-Fi Local Batterie (`ha-felicity-solar-local`) |
+| Critère | **Felicity Solar & Felicity ESS (`smilebob/ha-felicity-solar-ess`)** | Modbus RS485 Local (`ha_felicity` / `fsolar_modbus`) | Wi-Fi Local Batterie (`ha-felicity-solar-local`) |
 | :--- | :---: | :---: | :---: |
 | **Matériel / Câblage requis** | **Aucun (clé Wi-Fi/Ethernet d'origine)** | Câble RS485 + passerelle USB ou TCP/IP | Aucun (Wi-Fi interne batterie BL602) |
 | **Onduleurs hybrides & off-grid** | ✅ Oui (T-REX, IVGM, IVEM, IVPM, HF/LF) | ✅ Oui (selon table Modbus) | ❌ Batteries uniquement |
@@ -68,9 +68,9 @@ Vous cherchez une **intégration Home Assistant pour Felicity Solar ou Felicity 
 
 1. Cliquez sur le bouton ci-dessous pour ouvrir directement le dépôt dans HACS sur votre Home Assistant :
 
-   [![Ouvrir dans Home Assistant et ajouter le dépôt dans HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=smilebob&repository=felicity_solar_hacs&category=integration)
+   [![Ouvrir dans Home Assistant et ajouter le dépôt dans HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=smilebob&repository=ha-felicity-solar-ess&category=integration)
 
-2. *(Ou manuellement dans HACS)* : **HACS** → **Intégrations** → menu **⋮** en haut à droite → **Dépôts personnalisés**, collez `https://github.com/smilebob/felicity_solar_hacs`, choisissez **Intégration** puis cliquez sur **Ajouter**.
+2. *(Ou manuellement dans HACS)* : **HACS** → **Intégrations** → menu **⋮** en haut à droite → **Dépôts personnalisés**, collez `https://github.com/smilebob/ha-felicity-solar-ess`, choisissez **Intégration** puis cliquez sur **Ajouter**.
 3. Téléchargez **Felicity Solar & Felicity ESS (FSolar)** et **redémarrez Home Assistant**.
 
 ---
