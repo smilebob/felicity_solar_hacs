@@ -83,7 +83,7 @@ async def async_get_config_entry_diagnostics(
                     "subTypeCode": info.get("subTypeCode"),
                     "plantId": info.get("plantId"),
                     "settingsCount": len(info.get("settings") or {}),
-                    "sampleSettingKeys": sorted(list((info.get("settings") or {}).keys()))[:25],
+                    "mappedShineKeys": getattr(api, "_shine_key_map", {}).get(device_sn, {}) if api is not None else {},
                     "settingParamsCount": len(info.get("settingParams") or []),
                 }
             )

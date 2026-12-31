@@ -592,9 +592,12 @@ class TestPhase4ServicesAndDiagnostics(unittest.IsolatedAsyncioTestCase):
         session = MagicMock()
         session.post = MagicMock(
             side_effect=[
-                # 1. get_shine_device_settings
-                _AsyncResponseCM(200, {"code": 200, "data": {"operatedMode": "0", "gridChargeEnable": "1"}}),
-                # 2. get_shine_setting_config
+                # 1. get_shine_device_settings (raw Shine short keys)
+                _AsyncResponseCM(
+                    200,
+                    {"code": 200, "data": {"aorfre": "0", "batty": "3", "bchgv": "57.6", "opermo": "2"}},
+                ),
+                # 2. get_shine_setting_config (called inside get_shine_device_settings and cached)
                 _AsyncResponseCM(
                     200,
                     {
@@ -602,13 +605,17 @@ class TestPhase4ServicesAndDiagnostics(unittest.IsolatedAsyncioTestCase):
                         "data": {
                             "mapping": {
                                 "fieldName": "f",
+                                "name": "n",
+                                "min": "mi",
+                                "max": "ma",
                                 "groupId": "g",
                                 "paramType": "p",
                                 "useType": "u",
                                 "dataHandlerType": "d",
                             },
                             "compressMetadataList": [
-                                {"f": "operatedMode", "g": "2", "p": 1, "u": 0, "d": 0}
+                                {"f": "opermo", "n": "Work Mode", "g": "2", "p": 1, "u": 0, "d": 0},
+                                {"f": "bchgv", "n": "Battery Charged Voltage", "mi": 48, "ma": 60, "g": "3", "p": 0, "u": 0, "d": 0},
                             ],
                         },
                     },
@@ -623,17 +630,21 @@ class TestPhase4ServicesAndDiagnostics(unittest.IsolatedAsyncioTestCase):
         client.has_openapi_permissions = False
 
         settings = await client.get_device_settings("INV1")
-        self.assertEqual(settings, {"operatedMode": "0", "gridChargeEnable": "1"})
+        self.assertEqual(settings["acOutputRatedFrequency"], "0")
+        self.assertEqual(settings["batteryModel"], "3")
+        self.assertEqual(settings["batteryChargedVoltage"], "57.6")
+        self.assertEqual(settings["operatedMode"], "2")
         self.assertIs(client.has_shine_control, True)
 
-        ok = await client.set_device_setting("INV1", {"operatedMode": 2})
+        ok = await client.set_device_setting("INV1", {"operatedMode": 1})
         self.assertTrue(ok)
-        # Verify Shine create_setting_command payload used decoded metadata
+        # Verify Shine create_setting_command translated operatedMode -> opermo with groupId "2"
         _, kwargs = session.post.call_args
         self.assertEqual(kwargs["json"]["deviceSn"], "INV1")
-        self.assertEqual(kwargs["json"]["deviceCommands"][0]["fieldName"], "operatedMode")
+        self.assertEqual(kwargs["json"]["deviceCommands"][0]["fieldName"], "opermo")
         self.assertEqual(kwargs["json"]["deviceCommands"][0]["groupId"], "2")
-        self.assertEqual(kwargs["json"]["deviceCommands"][0]["fieldValue"], 2)
+        self.assertEqual(kwargs["json"]["deviceCommands"][0]["fieldValue"], 1)
+        self.assertEqual(kwargs["json"]["realContentParam"], ["opermo"])
 
 
 if __name__ == "__main__":

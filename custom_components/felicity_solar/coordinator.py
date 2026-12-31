@@ -549,6 +549,10 @@ class FelicitySolarCoordinator(DataUpdateCoordinator):
                                     raise
                                 except Exception as err:
                                     _LOGGER.debug("Skipping setting params fetch for %s: %s", device_sn, err)
+                        if not setting_params:
+                            shine_params = getattr(self.api, "_shine_setting_params_cache", {}).get(device_sn)
+                            if isinstance(shine_params, list):
+                                setting_params = shine_params
 
                         power_data: dict = {}
                         if getattr(self.api, "has_openapi_permissions", None) is not False:

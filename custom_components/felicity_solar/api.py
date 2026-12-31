@@ -13,6 +13,7 @@ from Crypto.Cipher import PKCS1_v1_5
 import aiohttp
 
 from .const import DEFAULT_SERVER, SERVER_URLS, resolve_node_code, resolve_openapi_base_url
+from .shine_mapping import build_shine_key_map, enrich_shine_settings
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -151,6 +152,8 @@ class FelicitySolarAPI:
         self._openapi_auth_lock = asyncio.Lock()
         self._setting_params_cache: dict[tuple[str, str], list[dict]] = {}
         self._shine_setting_config_cache: dict[str, dict[str, dict]] = {}
+        self._shine_key_map: dict[str, dict[str, str]] = {}
+        self._shine_setting_params_cache: dict[str, list[dict]] = {}
         self._unsupported_optional_endpoints: set[str] = set()
 
     async def initialize(self) -> None:
@@ -527,12 +530,19 @@ class FelicitySolarAPI:
                     code = data.get("code")
                     if code in (200, 0) and isinstance(data.get("data"), dict) and data["data"]:
                         self.has_shine_control = True
+                        raw_settings = data["data"]
+                        shine_config = await self.get_shine_setting_config(device_sn)
+                        openapi_to_shine, synthesized_params = build_shine_key_map(raw_settings, shine_config)
+                        self._shine_key_map[device_sn] = openapi_to_shine
+                        self._shine_setting_params_cache[device_sn] = synthesized_params
+                        enriched = enrich_shine_settings(raw_settings, openapi_to_shine)
                         _LOGGER.info(
-                            "Settings retrieved via Shine portal for %s (%d parameter(s))",
+                            "Settings retrieved via Shine portal for %s (%d raw, %d mapped to OpenAPI keys)",
                             device_sn,
-                            len(data["data"]),
+                            len(raw_settings),
+                            len(openapi_to_shine),
                         )
-                        return data["data"]
+                        return enriched
                     elif code in (999, 998) and not _retried:
                         await self._reauthenticate(used_token)
                         return await self.get_shine_device_settings(device_sn, _retried=True)
@@ -554,20 +564,24 @@ class FelicitySolarAPI:
         await self._ensure_authenticated()
         used_token = self.bearer_token
         config_map = await self.get_shine_setting_config(device_sn)
+        key_map = self._shine_key_map.get(device_sn, {})
 
         device_commands = []
+        real_params = []
         for field_name, field_value in content.items():
-            meta = config_map.get(field_name, {})
+            shine_field = key_map.get(field_name, field_name)
+            meta = config_map.get(shine_field, {})
             device_commands.append(
                 {
                     "groupId": meta.get("groupId", 0),
                     "paramType": meta.get("paramType", 0),
                     "useType": meta.get("useType", 0),
-                    "fieldName": field_name,
+                    "fieldName": shine_field,
                     "dataHandlerType": meta.get("dataHandlerType", 0),
                     "fieldValue": field_value,
                 }
             )
+            real_params.append(shine_field)
 
         payload = {
             "deviceSn": device_sn,
@@ -576,7 +590,7 @@ class FelicitySolarAPI:
             "oldVersion": 1,
             "version": "1.0",
             "deviceCommands": device_commands,
-            "realContentParam": list(content.keys()),
+            "realContentParam": real_params,
         }
         try:
             async with self.session.post(
