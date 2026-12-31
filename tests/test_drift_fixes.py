@@ -295,10 +295,10 @@ class TestDriftFixes(unittest.IsolatedAsyncioTestCase):
 
     def test_inverter_grid_frequency_l2_l3_and_exact_sensor_counts(self):
         self.assertEqual(len(BATTERY_DESCRIPTIONS), 50)
-        self.assertEqual(len(INVERTER_DESCRIPTIONS), 107)
+        self.assertEqual(len(INVERTER_DESCRIPTIONS), 108)
 
         desc_map = {d.key: d for d in INVERTER_DESCRIPTIONS}
-        for key in ("acGridFrequencyL2", "acGridFrequencyL3"):
+        for key in ("acGridFrequencyL2", "acGridFrequencyL3", "microInvPower"):
             self.assertIn(key, desc_map)
             self.assertIs(desc_map[key].entity_registry_enabled_default, False)
 

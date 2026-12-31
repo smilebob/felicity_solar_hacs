@@ -63,6 +63,22 @@ SWITCH_DESCRIPTIONS: tuple[SwitchEntityDescription, ...] = (
         name="Overload Auto-Reset",
         icon="mdi:restart",
     ),
+    # IVEM / IVBM / IVPM / IVCM / IVAM / IVPS / IVPA inverter family settings
+    SwitchEntityDescription(
+        key="overloadToBypass",
+        name="Overload to Bypass",
+        icon="mdi:electric-switch",
+    ),
+    SwitchEntityDescription(
+        key="overTempRestart",
+        name="Over-Temperature Auto-Restart",
+        icon="mdi:thermometer-alert",
+    ),
+    SwitchEntityDescription(
+        key="energyGenerationStorage",
+        name="Energy Generation Storage",
+        icon="mdi:solar-power-variant",
+    ),
 )
 
 
@@ -75,18 +91,27 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_e
         for device_sn, device_info in coordinator.data.items():
             device_type = device_info.get("type")
             settings = device_info.get("settings", {})
-            if device_type == DeviceTypeEnum.HIGH_FREQUENCY_INVERTER:
+            if device_type != DeviceTypeEnum.LITHIUM_BATTERY_PACK:
                 if not settings or coordinator.api.has_openapi_permissions is False:
                     _LOGGER.info(
                         "Skipping switch entities for inverter %s: remote control not permitted or settings unavailable",
                         device_sn,
                     )
                     continue
+                param_names = {
+                    p.get("fieldName")
+                    for p in device_info.get("settingParams", [])
+                    if isinstance(p, dict) and p.get("fieldName")
+                }
+                created = 0
                 for desc in SWITCH_DESCRIPTIONS:
+                    if desc.key not in settings and desc.key not in param_names:
+                        continue
                     entities.append(FelicityInverterSwitch(coordinator, device_sn, desc))
+                    created += 1
                 _LOGGER.info(
                     "Created %d switch control entity/entities for inverter %s",
-                    len(SWITCH_DESCRIPTIONS),
+                    created,
                     device_sn,
                 )
 
@@ -107,10 +132,11 @@ class FelicityInverterSwitch(CoordinatorEntity, SwitchEntity):
         device_entry = coordinator.data.get(device_sn, {}) if coordinator and coordinator.data else {}
         model_name = device_entry.get("modelName") or "Solar Inverter"
         firmware_version = device_entry.get("firmwareVersion")
+        device_name = device_entry.get("alias") or f"Felicity Inverter {device_sn}"
 
         device_info = {
             "identifiers": {("felicity_solar", device_sn)},
-            "name": f"Felicity Inverter {device_sn}",
+            "name": device_name,
             "manufacturer": "Felicity Solar",
             "model": model_name,
         }

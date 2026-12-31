@@ -38,8 +38,14 @@ DEFAULT_RSA_PUBLIC_KEY = (
 )
 
 
+DEFAULT_HTTP_TIMEOUT_SECONDS = 30
+MAX_DEVICE_LIST_PAGES = 50
+DEFAULT_DEVICE_LIST_PAGE_SIZE = 50
+MAX_OPENAPI_PAGE_SIZE = 300
+
+
 def create_felicity_client_session(hass=None) -> aiohttp.ClientSession:
-    """Create an aiohttp ClientSession with SSL verification disabled.
+    """Create an aiohttp ClientSession with SSL verification disabled and explicit timeout.
 
     The Felicity Solar API servers (shine.felicitysolar.com, shine-api.felicitysolar.com)
     serve their leaf certificate without the intermediate CA, which causes
@@ -48,7 +54,8 @@ def create_felicity_client_session(hass=None) -> aiohttp.ClientSession:
     """
     _LOGGER.info("Creating HTTP session with SSL verification disabled for Felicity Solar hosts")
     connector = aiohttp.TCPConnector(ssl=False)
-    return aiohttp.ClientSession(connector=connector)
+    timeout = aiohttp.ClientTimeout(total=DEFAULT_HTTP_TIMEOUT_SECONDS)
+    return aiohttp.ClientSession(connector=connector, timeout=timeout)
 
 
 class DeviceTypeEnum(str, Enum):
@@ -68,12 +75,18 @@ class FelicitySolarAPI:
     API_URL_DEVICE_SNAPSHOT = "https://shine-api.felicitysolar.com/device/get_device_snapshot"
     API_URL_USER_LOGIN = "https://shine-api.felicitysolar.com/userlogin"
     API_URL_REFRESH_TOKEN = "https://shine-api.felicitysolar.com/openApi/sec/refreshToken"
+    API_URL_USER_INFO = "https://shine-api.felicitysolar.com/openApi/sec/userInfo"
     API_URL_DEVICE_BASIC = "https://shine-api.felicitysolar.com/openApi/data/deviceDataBasic/"
     API_URL_DEVICE_WARN = "https://shine-api.felicitysolar.com/openApi/data/deviceDataWarn/"
     API_URL_DEVICE_SETTING = "https://shine-api.felicitysolar.com/openApi/cmd/deviceSetting"
     API_URL_DEVICE_SETTING_QUERY = "https://shine-api.felicitysolar.com/openApi/cmd/deviceSetting/"
+    API_URL_DEVICE_SETTING_PARAMS = "https://shine-api.felicitysolar.com/openApi/cmd/deviceSetting/params"
     API_URL_DEVICE_ENERGY = "https://shine-api.felicitysolar.com/openApi/data/deviceDataEnergy"
     API_URL_DEVICE_HISTORY = "https://shine-api.felicitysolar.com/openApi/data/deviceDataHistory/"
+    API_URL_DEVICE_POWER = "https://shine-api.felicitysolar.com/openApi/data/devicePowerData/"
+    API_URL_PLANTS_LIST = "https://shine-api.felicitysolar.com/openApi/plants/list"
+    API_URL_PLANT_POWER = "https://shine-api.felicitysolar.com/openApi/data/plantPowerData/"
+    API_URL_PLANT_ENERGY = "https://shine-api.felicitysolar.com/openApi/data/plantDataEnergy"
 
     def __init__(
         self,
@@ -94,34 +107,32 @@ class FelicitySolarAPI:
         self.API_URL_DEVICE_SNAPSHOT = f"{resolved_base}/device/get_device_snapshot"
         self.API_URL_USER_LOGIN = f"{resolved_base}/userlogin"
         self.API_URL_REFRESH_TOKEN = f"{resolved_base}/openApi/sec/refreshToken"
+        self.API_URL_USER_INFO = f"{resolved_base}/openApi/sec/userInfo"
         self.API_URL_DEVICE_BASIC = f"{resolved_base}/openApi/data/deviceDataBasic/"
         self.API_URL_DEVICE_WARN = f"{resolved_base}/openApi/data/deviceDataWarn/"
         self.API_URL_DEVICE_SETTING = f"{resolved_base}/openApi/cmd/deviceSetting"
         self.API_URL_DEVICE_SETTING_QUERY = f"{resolved_base}/openApi/cmd/deviceSetting/"
+        self.API_URL_DEVICE_SETTING_PARAMS = f"{resolved_base}/openApi/cmd/deviceSetting/params"
         self.API_URL_DEVICE_ENERGY = f"{resolved_base}/openApi/data/deviceDataEnergy"
         self.API_URL_DEVICE_HISTORY = f"{resolved_base}/openApi/data/deviceDataHistory/"
+        self.API_URL_DEVICE_POWER = f"{resolved_base}/openApi/data/devicePowerData/"
+        self.API_URL_PLANTS_LIST = f"{resolved_base}/openApi/plants/list"
+        self.API_URL_PLANT_POWER = f"{resolved_base}/openApi/data/plantPowerData/"
+        self.API_URL_PLANT_ENERGY = f"{resolved_base}/openApi/data/plantDataEnergy"
 
         self.bearer_token: str | None = None
         self.token_expiration: datetime | None = None
         self.refresh_token: str | None = None
         self.devices_serial_numbers: list[str] = []
         self.has_openapi_permissions: bool | None = None
+        self._auth_lock = asyncio.Lock()
+        self._setting_params_cache: dict[tuple[str, str], list[dict]] = {}
+        self._unsupported_optional_endpoints: set[str] = set()
 
     async def initialize(self) -> None:
         _LOGGER.info("Initializing Felicity Solar API for %s", self.email)
         await self._load_from_file()
-
-        if not self._is_logged_in():
-            refreshed = await self._refresh_token()
-            if not refreshed:
-                _LOGGER.info("Authenticating with Felicity Solar")
-                await self._login()
-        else:
-            _LOGGER.info(
-                "Token is valid, expires at %s",
-                self.token_expiration.strftime("%Y-%m-%d %H:%M:%S")
-            )
-
+        await self._ensure_authenticated()
         await self._load_devices_serial_numbers()
         _LOGGER.info(
             "Initialization complete, found %d device(s): %s",
@@ -131,10 +142,7 @@ class FelicitySolarAPI:
 
     async def refresh_devices(self) -> None:
         _LOGGER.info("Refreshing device list for %s", self.email)
-        if not self._is_logged_in():
-            refreshed = await self._refresh_token()
-            if not refreshed:
-                await self._login()
+        await self._ensure_authenticated()
         await self._load_devices_serial_numbers()
         _LOGGER.info("Device refresh complete, %d device(s) found", len(self.devices_serial_numbers))
 
@@ -142,10 +150,41 @@ class FelicitySolarAPI:
         return self.devices_serial_numbers
 
     async def _ensure_authenticated(self) -> None:
-        if not self._is_logged_in():
-            refreshed = await self._refresh_token()
-            if not refreshed:
-                await self._login()
+        if self._is_logged_in():
+            return
+        async with self._auth_lock:
+            if not self._is_logged_in():
+                refreshed = await self._refresh_token()
+                if not refreshed:
+                    await self._login()
+
+    async def _reauthenticate(self, failed_token: str | None = None) -> None:
+        """Serialize forced re-authentication on expired/invalid token codes (998/999)."""
+        async with self._auth_lock:
+            if failed_token and self.bearer_token != failed_token and self._is_logged_in():
+                return
+            await self._login()
+
+    def _mark_optional_endpoint_unsupported(self, endpoint_key: str) -> None:
+        """Silence a single optional/in-development OpenAPI endpoint on 2001528 without disabling global OpenAPI."""
+        if endpoint_key not in self._unsupported_optional_endpoints:
+            self._unsupported_optional_endpoints.add(endpoint_key)
+            _LOGGER.info(
+                "Optional OpenAPI endpoint '%s' returned code 2001528 for %s; skipping future calls to this endpoint only.",
+                endpoint_key,
+                self.email,
+            )
+
+    def _openapi_headers(self, content_type: str | None = None) -> dict[str, str]:
+        headers = {
+            "Accept": "application/json, text/plain, */*",
+            "Authorization": self.bearer_token,
+            "Lang": "en_US",
+            "Node": self.node_code,
+        }
+        if content_type:
+            headers["Content-Type"] = content_type
+        return headers
 
     def _handle_permission_denied(self, device_sn: str, endpoint_name: str) -> None:
         """Handle 2001528 permission denied response and silence future OpenAPI calls."""
@@ -157,19 +196,15 @@ class FelicitySolarAPI:
                 self.email,
             )
 
-    async def get_device_basic_info(self, device_sn: str) -> dict:
-        """Fetch basic device info (firmware version, collector SN, status) from OpenAPI."""
+    async def get_device_basic_info(self, device_sn: str, _retried: bool = False) -> dict:
+        """Fetch basic device info (firmware version, collector SN, status, type/subType) from OpenAPI."""
         if self.has_openapi_permissions is False:
             return {}
         await self._ensure_authenticated()
+        used_token = self.bearer_token
 
         _LOGGER.debug("Fetching basic device info for %s", device_sn)
-        headers = {
-            "Accept": "application/json, text/plain, */*",
-            "Authorization": self.bearer_token,
-            "Lang": "en_US",
-            "Node": self.node_code,
-        }
+        headers = self._openapi_headers()
         url = f"{self.API_URL_DEVICE_BASIC}{device_sn}"
 
         try:
@@ -181,9 +216,11 @@ class FelicitySolarAPI:
                         _LOGGER.debug("Basic info retrieved for %s: %s", device_sn, data["data"])
                         return data["data"]
                     elif code in (999, 998):
-                        _LOGGER.warning("Token expired during basic info fetch for %s, re-authenticating", device_sn)
-                        await self._login()
-                        return await self.get_device_basic_info(device_sn)
+                        if not _retried:
+                            _LOGGER.warning("Token expired during basic info fetch for %s, re-authenticating", device_sn)
+                            await self._reauthenticate(used_token)
+                            return await self.get_device_basic_info(device_sn, _retried=True)
+                        _LOGGER.warning("Basic info fetch for %s still returned code %s after retry", device_sn, code)
                     elif code == 2001528:
                         self._handle_permission_denied(device_sn, "basic info")
                         return {}
@@ -198,23 +235,35 @@ class FelicitySolarAPI:
             _LOGGER.warning("Failed to fetch basic info for device %s: %s", device_sn, err)
         return {}
 
-    async def get_device_warnings(self, device_sn: str) -> list[dict]:
-        """Fetch active alarms and warnings for a device from OpenAPI."""
+    async def get_device_warnings(
+        self,
+        device_sn: str,
+        state: str | None = "0",
+        start_time: str | None = None,
+        end_time: str | None = None,
+        _retried: bool = False,
+    ) -> list[dict]:
+        """Fetch alarms and warnings for a device from OpenAPI (defaulting to active/unprocessed state='0')."""
         if self.has_openapi_permissions is False:
             return []
         await self._ensure_authenticated()
+        used_token = self.bearer_token
 
-        _LOGGER.debug("Fetching warnings for device %s", device_sn)
-        headers = {
-            "Accept": "application/json, text/plain, */*",
-            "Authorization": self.bearer_token,
-            "Lang": "en_US",
-            "Node": self.node_code,
-        }
+        _LOGGER.debug("Fetching warnings for device %s (state=%s)", device_sn, state)
+        headers = self._openapi_headers()
         url = f"{self.API_URL_DEVICE_WARN}{device_sn}"
+        params: dict[str, str] = {}
+        if state is not None and state != "":
+            params["state"] = str(state)
+        if start_time and end_time:
+            params["startTime"] = start_time
+            params["endTime"] = end_time
 
         try:
-            async with self.session.get(url, headers=headers) as response:
+            req_kwargs: dict = {"headers": headers}
+            if params:
+                req_kwargs["params"] = params
+            async with self.session.get(url, **req_kwargs) as response:
                 if response.status == 200:
                     data = await response.json()
                     code = data.get("code")
@@ -225,9 +274,17 @@ class FelicitySolarAPI:
                         elif isinstance(raw_warns, dict):
                             return [raw_warns]
                     elif code in (999, 998):
-                        _LOGGER.warning("Token expired during warning fetch for %s, re-authenticating", device_sn)
-                        await self._login()
-                        return await self.get_device_warnings(device_sn)
+                        if not _retried:
+                            _LOGGER.warning("Token expired during warning fetch for %s, re-authenticating", device_sn)
+                            await self._reauthenticate(used_token)
+                            return await self.get_device_warnings(
+                                device_sn,
+                                state=state,
+                                start_time=start_time,
+                                end_time=end_time,
+                                _retried=True,
+                            )
+                        _LOGGER.warning("Warning fetch for %s still returned code %s after retry", device_sn, code)
                     elif code == 2001528:
                         self._handle_permission_denied(device_sn, "warnings")
                         return []
@@ -242,19 +299,15 @@ class FelicitySolarAPI:
             _LOGGER.warning("Failed to fetch warnings for device %s: %s", device_sn, err)
         return []
 
-    async def get_device_settings(self, device_sn: str) -> dict:
+    async def get_device_settings(self, device_sn: str, _retried: bool = False) -> dict:
         """Fetch remote control settings for an inverter device from OpenAPI."""
         if self.has_openapi_permissions is False:
             return {}
         await self._ensure_authenticated()
+        used_token = self.bearer_token
 
         _LOGGER.info("Fetching remote settings for inverter %s", device_sn)
-        headers = {
-            "Accept": "application/json, text/plain, */*",
-            "Authorization": self.bearer_token,
-            "Lang": "en_US",
-            "Node": self.node_code,
-        }
+        headers = self._openapi_headers()
         url = f"{self.API_URL_DEVICE_SETTING_QUERY}{device_sn}"
         params = {"deviceSn": device_sn}
 
@@ -268,9 +321,11 @@ class FelicitySolarAPI:
                         self.has_openapi_permissions = True
                         return data["data"]
                     elif code in (999, 998):
-                        _LOGGER.warning("Token expired during settings fetch for %s, re-authenticating", device_sn)
-                        await self._login()
-                        return await self.get_device_settings(device_sn)
+                        if not _retried:
+                            _LOGGER.warning("Token expired during settings fetch for %s, re-authenticating", device_sn)
+                            await self._reauthenticate(used_token)
+                            return await self.get_device_settings(device_sn, _retried=True)
+                        _LOGGER.warning("Settings fetch for %s still returned code %s after retry", device_sn, code)
                     elif code == 2001528:
                         self._handle_permission_denied(device_sn, "settings")
                         return {}
@@ -314,12 +369,59 @@ class FelicitySolarAPI:
             _LOGGER.warning("Failed to fetch settings for device %s: %s", device_sn, err)
         return {}
 
-    async def set_device_setting(self, device_sn: str, content: dict) -> bool:
+    async def get_device_setting_params(
+        self,
+        type_code: str,
+        sub_type_code: str,
+        _retried: bool = False,
+    ) -> list[dict]:
+        """Fetch supported remote control setting schema/ranges for a device model from OpenAPI."""
+        if (
+            self.has_openapi_permissions is False
+            or "setting_params" in self._unsupported_optional_endpoints
+            or not type_code
+        ):
+            return []
+        cache_key = (str(type_code), str(sub_type_code or ""))
+        if cache_key in self._setting_params_cache:
+            return self._setting_params_cache[cache_key]
+
+        await self._ensure_authenticated()
+        used_token = self.bearer_token
+        headers = self._openapi_headers()
+        params = {"typeCode": cache_key[0], "subTypeCode": cache_key[1]}
+
+        try:
+            async with self.session.get(self.API_URL_DEVICE_SETTING_PARAMS, headers=headers, params=params) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    code = data.get("code")
+                    if code in (200, 0) and isinstance(data.get("data"), list):
+                        self._setting_params_cache[cache_key] = data["data"]
+                        return data["data"]
+                    elif code in (999, 998):
+                        if not _retried:
+                            _LOGGER.warning("Token expired during setting params fetch, re-authenticating")
+                            await self._reauthenticate(used_token)
+                            return await self.get_device_setting_params(type_code, sub_type_code, _retried=True)
+                    elif code == 2001528:
+                        self._mark_optional_endpoint_unsupported("setting_params")
+                        return []
+                    else:
+                        _LOGGER.debug("Setting params query returned code %s for %s: %s", code, cache_key, data.get("message"))
+        except FelicityAuthError:
+            raise
+        except Exception as err:
+            _LOGGER.warning("Failed to fetch setting params for %s: %s", cache_key, err)
+        return []
+
+    async def set_device_setting(self, device_sn: str, content: dict, _retried: bool = False) -> bool:
         """Send remote control settings for an inverter device to OpenAPI."""
         if self.has_openapi_permissions is False:
             _LOGGER.error("Cannot set parameter on device %s: account %s lacks OpenAPI permissions (code 2001528)", device_sn, self.email)
             return False
         await self._ensure_authenticated()
+        used_token = self.bearer_token
 
         _LOGGER.info("Sending setting command for device %s: %s", device_sn, content)
         headers = {
@@ -343,9 +445,11 @@ class FelicitySolarAPI:
                         _LOGGER.info("Setting command succeeded for %s: %s", device_sn, data.get("data"))
                         return True
                     elif code in (999, 998):
-                        _LOGGER.warning("Token expired during setting command for %s, re-authenticating", device_sn)
-                        await self._login()
-                        return await self.set_device_setting(device_sn, content)
+                        if not _retried:
+                            _LOGGER.warning("Token expired during setting command for %s, re-authenticating", device_sn)
+                            await self._reauthenticate(used_token)
+                            return await self.set_device_setting(device_sn, content, _retried=True)
+                        _LOGGER.error("Setting command for %s still returned code %s after retry", device_sn, code)
                     elif code == 1006051:
                         _LOGGER.error("Failed to send command to device %s (code 1006051) — device may be offline or unreachable", device_sn)
                     elif code == 2001528:
@@ -368,24 +472,22 @@ class FelicitySolarAPI:
         date_str: str | None = None,
         page_num: int = 1,
         page_size: int = 10,
+        _retried: bool = False,
     ) -> dict:
         """Fetch historical aggregated energy data (day/month/year/total) from OpenAPI."""
         if self.has_openapi_permissions is False:
             return {}
         await self._ensure_authenticated()
+        used_token = self.bearer_token
 
+        clamped_size = max(1, min(int(page_size), MAX_OPENAPI_PAGE_SIZE))
         _LOGGER.debug("Fetching energy data for device %s (dim=%s)", device_sn, time_dimension)
-        headers = {
-            "Accept": "application/json, text/plain, */*",
-            "Authorization": self.bearer_token,
-            "Lang": "en_US",
-            "Node": self.node_code,
-        }
+        headers = self._openapi_headers()
         params = {
             "deviceSn": device_sn,
             "timeDimension": time_dimension,
-            "pageNum": str(page_num),
-            "pageSize": str(page_size),
+            "pageNum": str(max(1, int(page_num))),
+            "pageSize": str(clamped_size),
         }
         if date_str:
             params["dateStr"] = date_str
@@ -398,11 +500,18 @@ class FelicitySolarAPI:
                     if code in (200, 0) and "data" in data and isinstance(data["data"], dict):
                         return data["data"]
                     elif code in (999, 998):
-                        _LOGGER.warning("Token expired during energy data fetch for %s, re-authenticating", device_sn)
-                        await self._login()
-                        return await self.get_device_energy_data(
-                            device_sn, time_dimension, date_str, page_num, page_size
-                        )
+                        if not _retried:
+                            _LOGGER.warning("Token expired during energy data fetch for %s, re-authenticating", device_sn)
+                            await self._reauthenticate(used_token)
+                            return await self.get_device_energy_data(
+                                device_sn,
+                                time_dimension,
+                                date_str,
+                                page_num,
+                                page_size,
+                                _retried=True,
+                            )
+                        _LOGGER.warning("Energy data fetch for %s still returned code %s after retry", device_sn, code)
                     elif code == 2001528:
                         self._handle_permission_denied(device_sn, "energy data")
                         return {}
@@ -420,23 +529,21 @@ class FelicitySolarAPI:
         date_str: str | None = None,
         page_num: int = 1,
         page_size: int = 10,
+        _retried: bool = False,
     ) -> dict:
         """Fetch historical real-time snapshot records for a device from OpenAPI."""
         if self.has_openapi_permissions is False:
             return {}
         await self._ensure_authenticated()
+        used_token = self.bearer_token
 
+        clamped_size = max(1, min(int(page_size), MAX_OPENAPI_PAGE_SIZE))
         _LOGGER.debug("Fetching history data for device %s", device_sn)
-        headers = {
-            "Accept": "application/json, text/plain, */*",
-            "Authorization": self.bearer_token,
-            "Lang": "en_US",
-            "Node": self.node_code,
-        }
+        headers = self._openapi_headers()
         url = f"{self.API_URL_DEVICE_HISTORY}{device_sn}"
         params = {
-            "pageNum": str(page_num),
-            "pageSize": str(page_size),
+            "pageNum": str(max(1, int(page_num))),
+            "pageSize": str(clamped_size),
         }
         if date_str:
             params["dateStr"] = date_str
@@ -449,9 +556,17 @@ class FelicitySolarAPI:
                     if code in (200, 0) and "data" in data and isinstance(data["data"], dict):
                         return data["data"]
                     elif code in (999, 998):
-                        _LOGGER.warning("Token expired during history data fetch for %s, re-authenticating", device_sn)
-                        await self._login()
-                        return await self.get_device_history_data(device_sn, date_str, page_num, page_size)
+                        if not _retried:
+                            _LOGGER.warning("Token expired during history data fetch for %s, re-authenticating", device_sn)
+                            await self._reauthenticate(used_token)
+                            return await self.get_device_history_data(
+                                device_sn,
+                                date_str,
+                                page_num,
+                                page_size,
+                                _retried=True,
+                            )
+                        _LOGGER.warning("History data fetch for %s still returned code %s after retry", device_sn, code)
                     elif code == 2001528:
                         self._handle_permission_denied(device_sn, "history data")
                         return {}
@@ -463,8 +578,215 @@ class FelicitySolarAPI:
             _LOGGER.warning("Failed to fetch history data for device %s: %s", device_sn, err)
         return {}
 
-    async def get_device_snapshot(self, device_sn: str) -> dict:
+    async def get_device_power_data(self, device_sn: str, _retried: bool = False) -> dict:
+        """Fetch normalized real-time power flow metrics and plantId for a device from OpenAPI."""
+        if (
+            self.has_openapi_permissions is False
+            or "device_power" in self._unsupported_optional_endpoints
+        ):
+            return {}
         await self._ensure_authenticated()
+        used_token = self.bearer_token
+
+        headers = self._openapi_headers()
+        url = f"{self.API_URL_DEVICE_POWER}{device_sn}"
+        try:
+            async with self.session.get(url, headers=headers) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    code = data.get("code")
+                    if code in (200, 0) and isinstance(data.get("data"), dict):
+                        return data["data"]
+                    elif code in (999, 998) and not _retried:
+                        await self._reauthenticate(used_token)
+                        return await self.get_device_power_data(device_sn, _retried=True)
+                    elif code == 2001528:
+                        self._mark_optional_endpoint_unsupported("device_power")
+                        return {}
+        except FelicityAuthError:
+            raise
+        except Exception as err:
+            _LOGGER.debug("Failed to fetch device power data for %s: %s", device_sn, err)
+        return {}
+
+    async def get_plants_list(
+        self,
+        page_num: int = 1,
+        page_size: int = 50,
+        plant_name: str | None = None,
+        _retried: bool = False,
+    ) -> list[dict]:
+        """Fetch plants registered under the account from OpenAPI."""
+        if (
+            self.has_openapi_permissions is False
+            or "plants_list" in self._unsupported_optional_endpoints
+        ):
+            return []
+        await self._ensure_authenticated()
+        used_token = self.bearer_token
+
+        clamped_size = max(1, min(int(page_size), MAX_OPENAPI_PAGE_SIZE))
+        headers = self._openapi_headers()
+        params: dict[str, str] = {
+            "pageNum": str(max(1, int(page_num))),
+            "pageSize": str(clamped_size),
+        }
+        if plant_name:
+            params["plantName"] = plant_name
+
+        try:
+            async with self.session.get(self.API_URL_PLANTS_LIST, headers=headers, params=params) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    code = data.get("code")
+                    if code in (200, 0) and isinstance(data.get("data"), dict):
+                        items = data["data"].get("dataList")
+                        return items if isinstance(items, list) else []
+                    elif code in (999, 998) and not _retried:
+                        await self._reauthenticate(used_token)
+                        return await self.get_plants_list(
+                            page_num=page_num,
+                            page_size=page_size,
+                            plant_name=plant_name,
+                            _retried=True,
+                        )
+                    elif code == 2001528:
+                        self._mark_optional_endpoint_unsupported("plants_list")
+                        return []
+        except FelicityAuthError:
+            raise
+        except Exception as err:
+            _LOGGER.debug("Failed to fetch plants list: %s", err)
+        return []
+
+    async def get_plant_power_data(self, plant_id: str, _retried: bool = False) -> dict:
+        """Fetch aggregated real-time power data for a plant from OpenAPI."""
+        if (
+            self.has_openapi_permissions is False
+            or "plant_power" in self._unsupported_optional_endpoints
+            or not plant_id
+        ):
+            return {}
+        await self._ensure_authenticated()
+        used_token = self.bearer_token
+
+        headers = self._openapi_headers()
+        url = f"{self.API_URL_PLANT_POWER}{plant_id}"
+        try:
+            async with self.session.get(url, headers=headers) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    code = data.get("code")
+                    if code in (200, 0) and isinstance(data.get("data"), dict):
+                        return data["data"]
+                    elif code in (999, 998) and not _retried:
+                        await self._reauthenticate(used_token)
+                        return await self.get_plant_power_data(plant_id, _retried=True)
+                    elif code == 2001528:
+                        self._mark_optional_endpoint_unsupported("plant_power")
+                        return {}
+        except FelicityAuthError:
+            raise
+        except Exception as err:
+            _LOGGER.debug("Failed to fetch plant power data for %s: %s", plant_id, err)
+        return {}
+
+    async def get_plant_energy_data(
+        self,
+        plant_id: str,
+        time_dimension: str = "day",
+        date_str: str | None = None,
+        page_num: int = 1,
+        page_size: int = 10,
+        start_time: str | None = None,
+        end_time: str | None = None,
+        _retried: bool = False,
+    ) -> dict:
+        """Fetch aggregated historical energy data (day/month/year/total) for a plant from OpenAPI."""
+        if (
+            self.has_openapi_permissions is False
+            or "plant_energy" in self._unsupported_optional_endpoints
+            or not plant_id
+        ):
+            return {}
+        await self._ensure_authenticated()
+        used_token = self.bearer_token
+
+        clamped_size = max(1, min(int(page_size), MAX_OPENAPI_PAGE_SIZE))
+        headers = self._openapi_headers()
+        params: dict[str, str] = {
+            "plantId": str(plant_id),
+            "timeDimension": time_dimension,
+            "pageNum": str(max(1, int(page_num))),
+            "pageSize": str(clamped_size),
+        }
+        if start_time and end_time:
+            params["startTime"] = start_time
+            params["endTime"] = end_time
+        elif date_str:
+            params["dateStr"] = date_str
+
+        try:
+            async with self.session.get(self.API_URL_PLANT_ENERGY, headers=headers, params=params) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    code = data.get("code")
+                    if code in (200, 0) and isinstance(data.get("data"), dict):
+                        return data["data"]
+                    elif code in (999, 998) and not _retried:
+                        await self._reauthenticate(used_token)
+                        return await self.get_plant_energy_data(
+                            plant_id,
+                            time_dimension=time_dimension,
+                            date_str=date_str,
+                            page_num=page_num,
+                            page_size=page_size,
+                            start_time=start_time,
+                            end_time=end_time,
+                            _retried=True,
+                        )
+                    elif code == 2001528:
+                        self._mark_optional_endpoint_unsupported("plant_energy")
+                        return {}
+        except FelicityAuthError:
+            raise
+        except Exception as err:
+            _LOGGER.warning("Failed to fetch plant energy data for %s: %s", plant_id, err)
+        return {}
+
+    async def get_user_info(self, _retried: bool = False) -> dict:
+        """Fetch current authenticated user metadata (orgName, countryName, etc.) from OpenAPI."""
+        if (
+            self.has_openapi_permissions is False
+            or "user_info" in self._unsupported_optional_endpoints
+        ):
+            return {}
+        await self._ensure_authenticated()
+        used_token = self.bearer_token
+
+        headers = self._openapi_headers()
+        try:
+            async with self.session.get(self.API_URL_USER_INFO, headers=headers) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    code = data.get("code")
+                    if code in (200, 0) and isinstance(data.get("data"), dict):
+                        return data["data"]
+                    elif code in (999, 998) and not _retried:
+                        await self._reauthenticate(used_token)
+                        return await self.get_user_info(_retried=True)
+                    elif code == 2001528:
+                        self._mark_optional_endpoint_unsupported("user_info")
+                        return {}
+        except FelicityAuthError:
+            raise
+        except Exception as err:
+            _LOGGER.debug("Failed to fetch user info: %s", err)
+        return {}
+
+    async def get_device_snapshot(self, device_sn: str, _retried: bool = False) -> dict:
+        await self._ensure_authenticated()
+        used_token = self.bearer_token
 
         _LOGGER.debug("Fetching snapshot for device %s", device_sn)
         today_date_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -486,9 +808,11 @@ class FelicitySolarAPI:
 
             code = data.get("code")
             if code in (999, 998):
-                _LOGGER.warning("Token expired during snapshot fetch for %s, re-authenticating", device_sn)
-                await self._login()
-                return await self.get_device_snapshot(device_sn)
+                if not _retried:
+                    _LOGGER.warning("Token expired during snapshot fetch for %s, re-authenticating", device_sn)
+                    await self._reauthenticate(used_token)
+                    return await self.get_device_snapshot(device_sn, _retried=True)
+                raise ValueError(f"Token still expired after retry for {device_sn}: {data}")
 
             if "data" not in data:
                 _LOGGER.error("Snapshot response missing 'data' field for %s: %s", device_sn, data)
@@ -631,36 +955,72 @@ class FelicitySolarAPI:
             "content-type": "application/json",
             "Node": self.node_code,
         }
-        payload = {
-            "pageNum": 1,
-            "pageSize": 10,
-            "deviceSn": "",
-            "status": "",
-            "sampleFlag": "",
-            "oscFlag": ""
-        }
 
-        async with self.session.post(self.API_URL_DEVICE_LIST, headers=headers, json=payload) as response:
-            response.raise_for_status()
-            data = await response.json()
-            code = data.get("code")
-            if code in (999, 998) and not _retried:
-                _LOGGER.warning("Token expired during device list fetch, re-authenticating")
-                await self._login()
-                await self._load_devices_serial_numbers(_retried=True)
-                return
-            if code == 1006062:
-                raise FelicityServerRegionError(
-                    f"Server region mismatch on {self.base_url} (code 1006062): {data.get('message', '')}"
-                )
-            res_data = data.get("data")
-            data_list = res_data.get("dataList", []) if isinstance(res_data, dict) else []
-            devices_sn = [device["deviceSn"] for device in data_list]
-            _LOGGER.info(
-                "Device list loaded: %d device(s) found — %s",
-                len(devices_sn), devices_sn
-            )
-            self.devices_serial_numbers = devices_sn
+        devices_sn: list[str] = []
+        seen: set[str] = set()
+        page_num = 1
+        page_size = DEFAULT_DEVICE_LIST_PAGE_SIZE
+
+        while page_num <= MAX_DEVICE_LIST_PAGES:
+            payload = {
+                "pageNum": page_num,
+                "pageSize": page_size,
+                "deviceSn": "",
+                "status": "",
+                "sampleFlag": "",
+                "oscFlag": "",
+            }
+
+            async with self.session.post(self.API_URL_DEVICE_LIST, headers=headers, json=payload) as response:
+                response.raise_for_status()
+                data = await response.json()
+                code = data.get("code")
+                if code in (999, 998):
+                    if not _retried:
+                        _LOGGER.warning("Token expired during device list fetch, re-authenticating")
+                        await self._reauthenticate(self.bearer_token)
+                        await self._load_devices_serial_numbers(_retried=True)
+                        return
+                    raise ValueError(f"Token still expired during device list fetch (code {code})")
+                if code == 1006062:
+                    raise FelicityServerRegionError(
+                        f"Server region mismatch on {self.base_url} (code 1006062): {data.get('message', '')}"
+                    )
+                if code not in (200, 0, None):
+                    _LOGGER.warning("Device list page %d returned unexpected code %s; preserving cached list", page_num, code)
+                    return
+                res_data = data.get("data")
+                if not isinstance(res_data, dict):
+                    _LOGGER.warning("Device list page %d missing dict 'data'; preserving cached list", page_num)
+                    return
+                data_list = res_data.get("dataList", [])
+                for device in data_list:
+                    sn = device.get("deviceSn") if isinstance(device, dict) else None
+                    if sn and sn not in seen:
+                        seen.add(sn)
+                        devices_sn.append(sn)
+
+                total_pages = None
+                if isinstance(res_data, dict) and res_data.get("totalPage") not in (None, ""):
+                    try:
+                        total_pages = int(res_data["totalPage"])
+                    except (ValueError, TypeError):
+                        total_pages = None
+
+                if not data_list:
+                    break
+                if total_pages is not None:
+                    if page_num >= total_pages:
+                        break
+                elif len(data_list) < page_size:
+                    break
+                page_num += 1
+
+        _LOGGER.info(
+            "Device list loaded: %d device(s) found — %s",
+            len(devices_sn), devices_sn
+        )
+        self.devices_serial_numbers = devices_sn
 
     async def _login(self) -> None:
         _LOGGER.info("Logging in to Felicity Solar as %s", self.email)

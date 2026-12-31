@@ -129,7 +129,95 @@ NUMBER_DESCRIPTIONS: tuple[FelicityNumberDescription, ...] = (
         step=10.0,
         icon="mdi:scale-balance",
     ),
+    # IVEM / IVBM / IVPM / IVCM / IVAM / IVPS / IVPA inverter family settings
+    FelicityNumberDescription(
+        key="maxChargedCurrent",
+        name="Max Charge Current",
+        native_unit_of_measurement=UnitOfElectricCurrent.AMPERE,
+        min_value=10.0,
+        max_value=120.0,
+        step=1.0,
+        icon="mdi:battery-arrow-up",
+    ),
+    FelicityNumberDescription(
+        key="maxGridChargedCurrent",
+        name="Max Grid Charge Current",
+        native_unit_of_measurement=UnitOfElectricCurrent.AMPERE,
+        min_value=0.0,
+        max_value=100.0,
+        step=1.0,
+        icon="mdi:transmission-tower-export",
+    ),
+    FelicityNumberDescription(
+        key="batChargedVoltage",
+        name="Battery Bulk Charge Voltage",
+        native_unit_of_measurement=UnitOfElectricPotential.VOLT,
+        min_value=48.0,
+        max_value=60.0,
+        step=0.1,
+        icon="mdi:lightning-bolt",
+    ),
+    FelicityNumberDescription(
+        key="batFloatVoltage",
+        name="Battery Float Charge Voltage",
+        native_unit_of_measurement=UnitOfElectricPotential.VOLT,
+        min_value=48.0,
+        max_value=60.0,
+        step=0.1,
+        icon="mdi:lightning-bolt-outline",
+    ),
+    FelicityNumberDescription(
+        key="batCutOffVoltage",
+        name="Battery Cut-Off Voltage",
+        native_unit_of_measurement=UnitOfElectricPotential.VOLT,
+        min_value=40.0,
+        max_value=54.0,
+        step=0.1,
+        icon="mdi:battery-alert",
+    ),
+    FelicityNumberDescription(
+        key="dischargeCutOffSOC",
+        name="Discharge Cut-Off SOC",
+        native_unit_of_measurement=PERCENTAGE,
+        min_value=5.0,
+        max_value=100.0,
+        step=1.0,
+        icon="mdi:battery-low",
+    ),
+    FelicityNumberDescription(
+        key="lowSOCBatToChargeConversion",
+        name="Low SOC Back to Grid Charge",
+        native_unit_of_measurement=PERCENTAGE,
+        min_value=5.0,
+        max_value=100.0,
+        step=1.0,
+        icon="mdi:battery-charging-low",
+    ),
+    FelicityNumberDescription(
+        key="batHighSOCtoDischarge",
+        name="High SOC Back to Discharge",
+        native_unit_of_measurement=PERCENTAGE,
+        min_value=10.0,
+        max_value=100.0,
+        step=1.0,
+        icon="mdi:battery-charging-high",
+    ),
 )
+
+
+def _parse_param_range(rang: str | None) -> tuple[float, float] | None:
+    """Parse an OpenAPI range string such as '40~70' into (min_val, max_val)."""
+    if not rang or "~" not in str(rang):
+        return None
+    parts = str(rang).split("~", 1)
+    try:
+        low = float(parts[0].strip())
+        high = float(parts[1].strip())
+        if low < high:
+            return (low, high)
+    except (ValueError, TypeError):
+        return None
+    return None
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities):
@@ -141,18 +229,34 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_e
         for device_sn, device_info in coordinator.data.items():
             device_type = device_info.get("type")
             settings = device_info.get("settings", {})
-            if device_type == DeviceTypeEnum.HIGH_FREQUENCY_INVERTER:
+            if device_type != DeviceTypeEnum.LITHIUM_BATTERY_PACK:
                 if not settings or coordinator.api.has_openapi_permissions is False:
                     _LOGGER.info(
                         "Skipping number entities for inverter %s: remote control not permitted or settings unavailable",
                         device_sn,
                     )
                     continue
+                param_specs = {
+                    p.get("fieldName"): p
+                    for p in device_info.get("settingParams", [])
+                    if isinstance(p, dict) and p.get("fieldName")
+                }
+                created = 0
                 for desc in NUMBER_DESCRIPTIONS:
-                    entities.append(FelicityInverterNumber(coordinator, device_sn, desc))
+                    if desc.key not in settings and desc.key not in param_specs:
+                        continue
+                    entities.append(
+                        FelicityInverterNumber(
+                            coordinator,
+                            device_sn,
+                            desc,
+                            param_spec=param_specs.get(desc.key),
+                        )
+                    )
+                    created += 1
                 _LOGGER.info(
                     "Created %d number control entity/entities for inverter %s",
-                    len(NUMBER_DESCRIPTIONS),
+                    created,
                     device_sn,
                 )
 
@@ -166,23 +270,34 @@ class FelicityInverterNumber(CoordinatorEntity, NumberEntity):
 
     entity_description: FelicityNumberDescription
 
-    def __init__(self, coordinator, device_sn: str, description: FelicityNumberDescription):
+    def __init__(
+        self,
+        coordinator,
+        device_sn: str,
+        description: FelicityNumberDescription,
+        param_spec: dict | None = None,
+    ):
         super().__init__(coordinator)
         self.entity_description = description
         self.device_sn = device_sn
         self._attr_unique_id = f"{device_sn}_{description.key}"
         self._attr_mode = NumberMode.BOX
-        self._attr_native_min_value = description.min_value
-        self._attr_native_max_value = description.max_value
+        dynamic_range = _parse_param_range(param_spec.get("rang") if isinstance(param_spec, dict) else None)
+        if dynamic_range is not None:
+            self._attr_native_min_value, self._attr_native_max_value = dynamic_range
+        else:
+            self._attr_native_min_value = description.min_value
+            self._attr_native_max_value = description.max_value
         self._attr_native_step = description.step
 
         device_entry = coordinator.data.get(device_sn, {}) if coordinator and coordinator.data else {}
         model_name = device_entry.get("modelName") or "Solar Inverter"
         firmware_version = device_entry.get("firmwareVersion")
+        device_name = device_entry.get("alias") or f"Felicity Inverter {device_sn}"
 
         device_info = {
             "identifiers": {("felicity_solar", device_sn)},
-            "name": f"Felicity Inverter {device_sn}",
+            "name": device_name,
             "manufacturer": "Felicity Solar",
             "model": model_name,
         }

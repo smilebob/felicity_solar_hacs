@@ -1,12 +1,13 @@
 {
   "domain": "felicity_solar",
   "name": "Felicity Solar (Smilebob Edition)",
-  "version": "1.1.7",
+  "version": "1.2.0",
   "documentation": "https://github.com/smilebob/felicity_solar_hacs",
   "issue_tracker": "https://github.com/smilebob/felicity_solar_hacs/issues",
   "dependencies": [],
   "codeowners": ["@matheustavarestrindade", "@smilebob"],
   "requirements": ["pycryptodome>=3.18.0", "PyJWT>=2.8.0"],
   "iot_class": "cloud_polling",
-  "config_flow": true
+  "config_flow": true,
+  "categories": ["energy"]
 }

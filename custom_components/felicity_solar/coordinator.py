@@ -237,6 +237,76 @@ class FelicitySolarCoordinator(DataUpdateCoordinator):
             node_code=node_code,
         )
         self._unsupported_cells_logged: set[str] = set()
+        self.plants: dict[str, dict] = {}
+        self.user_info: dict = {}
+
+    async def _async_fetch_plants(self) -> dict[str, dict]:
+        """Fetch plant list and aggregated real-time power data when OpenAPI is permitted."""
+        plants_data: dict[str, dict] = {}
+        if getattr(self.api, "has_openapi_permissions", None) is False:
+            return plants_data
+        get_plants = getattr(self.api, "get_plants_list", None)
+        get_plant_power = getattr(self.api, "get_plant_power_data", None)
+        if not callable(get_plants) or not callable(get_plant_power):
+            return plants_data
+
+        try:
+            raw_plants = await get_plants()
+        except FelicityAuthError:
+            raise
+        except Exception as err:
+            _LOGGER.debug("Skipping plant list fetch: %s", err)
+            return plants_data
+
+        if not isinstance(raw_plants, list) or not raw_plants:
+            if self.plants:
+                _LOGGER.debug("Preserving %d cached plant(s) after empty plant list query", len(self.plants))
+                return dict(self.plants)
+            return plants_data
+
+        for plant in raw_plants:
+            if not isinstance(plant, dict):
+                continue
+            plant_id = str(plant.get("plantId") or "").strip()
+            if not plant_id:
+                continue
+            power_raw: dict = {}
+            try:
+                fetched = await get_plant_power(plant_id)
+                if isinstance(fetched, dict):
+                    power_raw = fetched
+            except FelicityAuthError:
+                raise
+            except Exception as err:
+                _LOGGER.debug("Failed to fetch power data for plant %s: %s", plant_id, err)
+
+            prev_plant_data = self.plants.get(plant_id, {}).get("data", {}) if self.plants else {}
+            if not power_raw and prev_plant_data:
+                plant_metrics = dict(prev_plant_data)
+            else:
+                plant_metrics = {
+                    "pvPower": _safe_float(power_raw.get("pvPower"), default=None),
+                    "gridPower": _safe_float(power_raw.get("gridPower") if power_raw.get("gridPower") is not None else power_raw.get("acTtlInPower"), default=None),
+                    "emsPower": _safe_float(power_raw.get("emsPower"), default=None),
+                    "emsSoc": _safe_int(power_raw.get("emsSoc"), default=None),
+                    "ctPower": _safe_float(power_raw.get("ctPower"), default=None),
+                    "meterPower": _safe_float(power_raw.get("meterPower"), default=None),
+                    "smartLoadPower": _safe_float(power_raw.get("smartLoadPower"), default=None),
+                    "genPower": _safe_float(power_raw.get("genPower"), default=None),
+                    "backupLoadPower": _safe_float(power_raw.get("backupLoadPower"), default=None),
+                    "inverterPower": _safe_float(power_raw.get("inverterPower"), default=None),
+                    "microInvPower": _safe_float(power_raw.get("microInvPower"), default=None),
+                }
+
+            plants_data[plant_id] = {
+                "plantId": plant_id,
+                "plantName": str(plant.get("plantName") or f"Plant {plant_id}"),
+                "timeZone": plant.get("timeZone"),
+                "plantAddress": plant.get("plantAddress"),
+                "plantAuthority": plant.get("plantAuthority"),
+                "data": plant_metrics,
+            }
+        return plants_data
 
     async def _async_update_data(self) -> dict[str, dict]:
         """Fetch data from API for all devices."""
@@ -260,7 +330,15 @@ class FelicitySolarCoordinator(DataUpdateCoordinator):
                     warnings = await self.api.get_device_warnings(device_sn)
 
                     device_type = snapshot.get("productTypeEnum")
-                    firmware_version = basic_info.get("firmwareVersion") or snapshot.get("firmwareVersion")
+                    firmware_version = (
+                        basic_info.get("firmwareVersion")
+                        or basic_info.get("displayVersion")
+                        or basic_info.get("controlVersion")
+                        or snapshot.get("firmwareVersion")
+                    )
+                    device_alias = basic_info.get("alias") or None
+                    type_code = basic_info.get("type")
+                    sub_type_code = basic_info.get("subType")
                     warn_count = len(warnings)
                     last_warn_msg = str(warnings[0].get("warnMsg") or warnings[0].get("name") or warnings[0].get("msg", "Normal")) if warnings else "Normal"
 
@@ -398,6 +476,9 @@ class FelicitySolarCoordinator(DataUpdateCoordinator):
                         devices_data[device_sn] = {
                             "type": DeviceTypeEnum.LITHIUM_BATTERY_PACK,
                             "serialNumber": device_sn,
+                            "alias": device_alias,
+                            "typeCode": type_code,
+                            "subTypeCode": sub_type_code,
                             "firmwareVersion": firmware_version,
                             "collectorSn": basic_info.get("collectorSn"),
                             "data": {
@@ -455,7 +536,40 @@ class FelicitySolarCoordinator(DataUpdateCoordinator):
                                 "Inverter %s settings are empty — remote control entities (select, number, switch) will show 'unknown'",
                                 device_sn,
                             )
-                        raw_model = snapshot.get("deviceModel") or snapshot.get("model") or snapshot.get("productTypeEnum") or "Solar Inverter"
+
+                        setting_params: list[dict] = []
+                        if type_code and getattr(self.api, "has_openapi_permissions", None) is not False:
+                            get_params = getattr(self.api, "get_device_setting_params", None)
+                            if callable(get_params):
+                                try:
+                                    fetched_params = await get_params(str(type_code), str(sub_type_code or ""))
+                                    if isinstance(fetched_params, list):
+                                        setting_params = fetched_params
+                                except FelicityAuthError:
+                                    raise
+                                except Exception as err:
+                                    _LOGGER.debug("Skipping setting params fetch for %s: %s", device_sn, err)
+
+                        power_data: dict = {}
+                        if getattr(self.api, "has_openapi_permissions", None) is not False:
+                            get_power = getattr(self.api, "get_device_power_data", None)
+                            if callable(get_power):
+                                try:
+                                    fetched_power = await get_power(device_sn)
+                                    if isinstance(fetched_power, dict):
+                                        power_data = fetched_power
+                                except FelicityAuthError:
+                                    raise
+                                except Exception as err:
+                                    _LOGGER.debug("Skipping device power data fetch for %s: %s", device_sn, err)
+
+                        raw_model = (
+                            basic_info.get("deviceModel")
+                            or snapshot.get("deviceModel")
+                            or snapshot.get("model")
+                            or snapshot.get("productTypeEnum")
+                            or "Solar Inverter"
+                        )
                         model_display = str(raw_model).replace("_", " ").title()
                         if "Felicity" not in model_display:
                             model_display = f"Felicity {model_display}"
@@ -506,14 +620,28 @@ class FelicitySolarCoordinator(DataUpdateCoordinator):
                         else:
                             bms_status = None
 
+                        try:
+                            resolved_device_type = (
+                                DeviceTypeEnum(device_type)
+                                if device_type in {e.value for e in DeviceTypeEnum}
+                                else DeviceTypeEnum.HIGH_FREQUENCY_INVERTER
+                            )
+                        except ValueError:
+                            resolved_device_type = DeviceTypeEnum.HIGH_FREQUENCY_INVERTER
+
                         devices_data[device_sn] = {
-                            "type": DeviceTypeEnum.HIGH_FREQUENCY_INVERTER,
+                            "type": resolved_device_type,
                             "productTypeEnum": device_type,
                             "modelName": model_display,
+                            "alias": device_alias,
+                            "typeCode": type_code,
+                            "subTypeCode": sub_type_code,
+                            "plantId": str(power_data.get("plantId")) if power_data.get("plantId") else None,
                             "serialNumber": device_sn,
                             "firmwareVersion": firmware_version,
                             "collectorSn": basic_info.get("collectorSn"),
                             "settings": settings,
+                            "settingParams": setting_params,
                             "data": {
                                 "acInputVoltage": _safe_float(snapshot.get("acRInVolt")),
                                 "acInputFrequency": _safe_float(snapshot.get("acRInFreq")),
@@ -621,7 +749,17 @@ class FelicitySolarCoordinator(DataUpdateCoordinator):
                                     snapshot.get("eBatDisCharTotal") or snapshot.get("ebatDischarTotal") or snapshot.get("ebatDisCharTotal") or snapshot.get("bat1DisCharTotal")
                                 ),
                                 "totalEnergy": _safe_float(snapshot.get("totalEnergy")),
-                                "smartLoadPower": _safe_float(snapshot.get("smartTotalPower") or snapshot.get("smartLoadPower")),
+                                "smartLoadPower": _safe_float(
+                                    snapshot.get("smartTotalPower")
+                                    or snapshot.get("smartLoadPower")
+                                    or power_data.get("smartLoadPower")
+                                ),
+                                "microInvPower": _safe_float(
+                                    power_data.get("microInvPower")
+                                    if power_data.get("microInvPower") is not None
+                                    else snapshot.get("microInvPower"),
+                                    default=None,
+                                ),
                                 "smartLoadVoltage": _safe_float(snapshot.get("smartLoadVolt")),
                                 "smartLoadCurrent": _safe_float(snapshot.get("smartLoadCurr")),
                                 "smartLoadFrequency": _safe_float(snapshot.get("smartLoadFreq")),
@@ -652,9 +790,11 @@ class FelicitySolarCoordinator(DataUpdateCoordinator):
                     _LOGGER.error("Failed to fetch snapshot for device %s: %s", device_sn, err)
                     continue
 
+            self.plants = await self._async_fetch_plants()
+
             _LOGGER.info(
-                "Data update complete: %d device(s) with data out of %d",
-                len(devices_data), len(serial_numbers)
+                "Data update complete: %d device(s) with data out of %d, %d plant(s)",
+                len(devices_data), len(serial_numbers), len(self.plants)
             )
             return devices_data
 

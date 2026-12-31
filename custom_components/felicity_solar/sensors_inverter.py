@@ -228,8 +228,10 @@ INVERTER_DESCRIPTIONS: tuple[SensorEntityDescription, ...] = (
     SensorEntityDescription(key="energyBatteryDischargeTotal", name="Total Battery Discharged Energy", native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
                             device_class=SensorDeviceClass.ENERGY, state_class=SensorStateClass.TOTAL_INCREASING),
 
-    # Smart Load Port (disabled by default)
+    # Smart Load Port & Micro-Inverter (disabled by default)
     SensorEntityDescription(key="smartLoadPower", name="Smart Load Power",
+                            native_unit_of_measurement=UnitOfPower.WATT, device_class=SensorDeviceClass.POWER, state_class=SensorStateClass.MEASUREMENT, entity_registry_enabled_default=False),
+    SensorEntityDescription(key="microInvPower", name="Micro Inverter Power",
                             native_unit_of_measurement=UnitOfPower.WATT, device_class=SensorDeviceClass.POWER, state_class=SensorStateClass.MEASUREMENT, entity_registry_enabled_default=False),
     SensorEntityDescription(key="smartLoadVoltage", name="Smart Load Voltage",
                             native_unit_of_measurement=UnitOfElectricPotential.VOLT, device_class=SensorDeviceClass.VOLTAGE, state_class=SensorStateClass.MEASUREMENT, entity_registry_enabled_default=False),
@@ -274,15 +276,20 @@ class FelicityInverterSensor(CoordinatorEntity, SensorEntity):
         device_entry = coordinator.data.get(device_sn, {}) if coordinator and coordinator.data else {}
         model_name = device_entry.get("modelName") or "Solar Inverter"
         firmware_version = device_entry.get("firmwareVersion")
+        device_name = device_entry.get("alias") or f"Felicity Inverter {device_sn}"
+        plant_id = device_entry.get("plantId")
+        plants = getattr(coordinator, "plants", None) or {}
 
         device_info = {
             "identifiers": {("felicity_solar", device_sn)},
-            "name": f"Felicity Inverter {device_sn}",
+            "name": device_name,
             "manufacturer": "Felicity Solar",
             "model": model_name,
         }
         if firmware_version:
             device_info["sw_version"] = str(firmware_version)
+        if plant_id and str(plant_id) in plants:
+            device_info["via_device"] = ("felicity_solar", f"plant_{plant_id}")
 
         self._attr_device_info = device_info
 

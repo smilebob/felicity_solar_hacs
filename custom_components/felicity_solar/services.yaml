@@ -30,13 +30,13 @@ set_eco_rule:
         text:
     rule_index:
       name: Rule Index
-      description: The ECO rule slot number (1 to 6).
+      description: The ECO rule slot number (1 to 10; 1 to 6 on T-REX/IVGM, up to 10 on IVEM/IVPM).
       required: true
       default: 1
       selector:
         number:
           min: 1
-          max: 6
+          max: 10
           step: 1
     rule_mode:
       name: Rule Mode
@@ -165,6 +165,91 @@ query_energy_data:
       example: "2026-09-09"
       selector:
         text:
+    page_num:
+      name: Page Number
+      description: Page index starting at 1.
+      required: false
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 100
+          step: 1
+    page_size:
+      name: Page Size
+      description: Number of records per page (1 to 300).
+      required: false
+      default: 10
+      selector:
+        number:
+          min: 1
+          max: 300
+          step: 1
+
+query_plant_energy_data:
+  name: Query Plant Historical Energy Data
+  description: Query aggregated energy production/consumption records for an entire plant from the OpenAPI.
+  fields:
+    plant_id:
+      name: Plant ID
+      description: The Felicity Solar plant identifier.
+      required: true
+      example: "11614669775"
+      selector:
+        text:
+    time_dimension:
+      name: Time Dimension
+      description: Dimension to query (day, month, year, total).
+      required: true
+      default: "day"
+      selector:
+        select:
+          options:
+            - "day"
+            - "month"
+            - "year"
+            - "total"
+    date_str:
+      name: Date
+      description: Target date filter in YYYY-MM-DD format (optional, mutually exclusive with start_time/end_time).
+      required: false
+      example: "2026-09-09"
+      selector:
+        text:
+    start_time:
+      name: Start Time
+      description: Range start in YYYY-MM-DD HH:mm:ss format (must be paired with end_time).
+      required: false
+      example: "2026-09-01 00:00:00"
+      selector:
+        text:
+    end_time:
+      name: End Time
+      description: Range end in YYYY-MM-DD HH:mm:ss format (must be paired with start_time).
+      required: false
+      example: "2026-09-09 23:59:59"
+      selector:
+        text:
+    page_num:
+      name: Page Number
+      description: Page index starting at 1.
+      required: false
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 100
+          step: 1
+    page_size:
+      name: Page Size
+      description: Number of records per page (1 to 300).
+      required: false
+      default: 10
+      selector:
+        number:
+          min: 1
+          max: 300
+          step: 1
 
 query_history_data:
   name: Query Real-time History Data
@@ -184,3 +269,23 @@ query_history_data:
       example: "2026-09-09"
       selector:
         text:
+    page_num:
+      name: Page Number
+      description: Page index starting at 1.
+      required: false
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 100
+          step: 1
+    page_size:
+      name: Page Size
+      description: Number of records per page (1 to 300).
+      required: false
+      default: 10
+      selector:
+        number:
+          min: 1
+          max: 300
+          step: 1

@@ -27,6 +27,7 @@ PLATFORMS = [
 SERVICE_SET_SETTING = "set_device_setting"
 SERVICE_SET_ECO_RULE = "set_eco_rule"
 SERVICE_QUERY_ENERGY = "query_energy_data"
+SERVICE_QUERY_PLANT_ENERGY = "query_plant_energy_data"
 SERVICE_QUERY_HISTORY = "query_history_data"
 
 
@@ -42,6 +43,28 @@ def _get_coordinator_for_device(hass: HomeAssistant, device_sn: str) -> Felicity
         if isinstance(coordinator, FelicitySolarCoordinator):
             return coordinator
     return None
+
+
+def _get_coordinator_for_plant(hass: HomeAssistant, plant_id: str) -> FelicitySolarCoordinator | None:
+    domain_data = hass.data.get(DOMAIN, {})
+    coordinators = [c for c in domain_data.values() if isinstance(c, FelicitySolarCoordinator)]
+    for coordinator in coordinators:
+        plants = getattr(coordinator, "plants", None) or {}
+        if str(plant_id) in plants:
+            return coordinator
+    if len(coordinators) == 1:
+        return coordinators[0]
+    return None
+
+
+def _parse_int_field(value, default: int) -> int | None:
+    """Safely parse an integer service parameter, returning None on invalid input."""
+    if value is None or value == "":
+        return default
+    try:
+        return int(value)
+    except (ValueError, TypeError):
+        return None
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
@@ -87,7 +110,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     # Register custom Home Assistant services
     async def async_handle_set_setting(call: ServiceCall):
-        device_sn = str(call.data.get("device_sn"))
+        raw_sn = call.data.get("device_sn")
+        if raw_sn is None or not str(raw_sn).strip():
+            return {"success": False, "error": "device_sn is required"}
+        device_sn = str(raw_sn).strip()
         params = call.data.get("params", {})
         coord = _get_coordinator_for_device(hass, device_sn)
         if not coord:
@@ -99,8 +125,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         return {"success": success}
 
     async def async_handle_set_eco_rule(call: ServiceCall):
-        device_sn = str(call.data.get("device_sn"))
-        rule_index = int(call.data.get("rule_index", 1))
+        raw_sn = call.data.get("device_sn")
+        if raw_sn is None or not str(raw_sn).strip():
+            return {"success": False, "error": "device_sn is required"}
+        device_sn = str(raw_sn).strip()
+        rule_index = _parse_int_field(call.data.get("rule_index"), default=1)
+        if rule_index is None or not 1 <= rule_index <= 10:
+            _LOGGER.error("Invalid eco rule_index %s for device %s (expected 1..10)", call.data.get("rule_index"), device_sn)
+            return {"success": False, "error": "rule_index must be an integer between 1 and 10"}
         coord = _get_coordinator_for_device(hass, device_sn)
         if not coord:
             _LOGGER.error("Coordinator not found for device %s", device_sn)
@@ -124,23 +156,79 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         return {"success": success}
 
     async def async_handle_query_energy(call: ServiceCall):
-        device_sn = str(call.data.get("device_sn"))
+        raw_sn = call.data.get("device_sn")
+        if raw_sn is None or not str(raw_sn).strip():
+            return {"error": "device_sn is required"}
+        device_sn = str(raw_sn).strip()
         time_dim = str(call.data.get("time_dimension", "day"))
         date_str = call.data.get("date_str")
+        page_num = _parse_int_field(call.data.get("page_num"), default=1)
+        page_size = _parse_int_field(call.data.get("page_size"), default=10)
+        if page_num is None or page_size is None:
+            return {"error": "page_num and page_size must be valid integers"}
         coord = _get_coordinator_for_device(hass, device_sn)
         if not coord:
             _LOGGER.error("Coordinator not found for device %s", device_sn)
             return {"error": "Device coordinator not found"}
-        return await coord.api.get_device_energy_data(device_sn, time_dimension=time_dim, date_str=date_str)
+        return await coord.api.get_device_energy_data(
+            device_sn,
+            time_dimension=time_dim,
+            date_str=date_str,
+            page_num=page_num,
+            page_size=page_size,
+        )
+
+    async def async_handle_query_plant_energy(call: ServiceCall):
+        raw_plant = call.data.get("plant_id")
+        if raw_plant is None or not str(raw_plant).strip():
+            return {"error": "plant_id is required"}
+        plant_id = str(raw_plant).strip()
+        time_dim = str(call.data.get("time_dimension", "day"))
+        date_str = call.data.get("date_str")
+        start_time = call.data.get("start_time")
+        end_time = call.data.get("end_time")
+        page_num = _parse_int_field(call.data.get("page_num"), default=1)
+        page_size = _parse_int_field(call.data.get("page_size"), default=10)
+        if page_num is None or page_size is None:
+            return {"error": "page_num and page_size must be valid integers"}
+        if bool(start_time) != bool(end_time):
+            return {"error": "start_time and end_time must be provided together"}
+        if date_str and (start_time or end_time):
+            return {"error": "date_str and start_time/end_time are mutually exclusive"}
+        coord = _get_coordinator_for_plant(hass, plant_id)
+        if not coord:
+            _LOGGER.error("Coordinator not found for plant %s", plant_id)
+            return {"error": "Plant coordinator not found"}
+        return await coord.api.get_plant_energy_data(
+            plant_id,
+            time_dimension=time_dim,
+            date_str=date_str,
+            page_num=page_num,
+            page_size=page_size,
+            start_time=start_time,
+            end_time=end_time,
+        )
 
     async def async_handle_query_history(call: ServiceCall):
-        device_sn = str(call.data.get("device_sn"))
+        raw_sn = call.data.get("device_sn")
+        if raw_sn is None or not str(raw_sn).strip():
+            return {"error": "device_sn is required"}
+        device_sn = str(raw_sn).strip()
         date_str = call.data.get("date_str")
+        page_num = _parse_int_field(call.data.get("page_num"), default=1)
+        page_size = _parse_int_field(call.data.get("page_size"), default=10)
+        if page_num is None or page_size is None:
+            return {"error": "page_num and page_size must be valid integers"}
         coord = _get_coordinator_for_device(hass, device_sn)
         if not coord:
             _LOGGER.error("Coordinator not found for device %s", device_sn)
             return {"error": "Device coordinator not found"}
-        return await coord.api.get_device_history_data(device_sn, date_str=date_str)
+        return await coord.api.get_device_history_data(
+            device_sn,
+            date_str=date_str,
+            page_num=page_num,
+            page_size=page_size,
+        )
 
     if not hass.services.has_service(DOMAIN, SERVICE_SET_SETTING):
         hass.services.async_register(
@@ -161,6 +249,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             DOMAIN,
             SERVICE_QUERY_ENERGY,
             async_handle_query_energy,
+            supports_response=SupportsResponse.OPTIONAL,
+        )
+    if not hass.services.has_service(DOMAIN, SERVICE_QUERY_PLANT_ENERGY):
+        hass.services.async_register(
+            DOMAIN,
+            SERVICE_QUERY_PLANT_ENERGY,
+            async_handle_query_plant_energy,
             supports_response=SupportsResponse.OPTIONAL,
         )
     if not hass.services.has_service(DOMAIN, SERVICE_QUERY_HISTORY):
@@ -226,6 +321,7 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 SERVICE_SET_SETTING,
                 SERVICE_SET_ECO_RULE,
                 SERVICE_QUERY_ENERGY,
+                SERVICE_QUERY_PLANT_ENERGY,
                 SERVICE_QUERY_HISTORY,
             ):
                 if hass.services.has_service(DOMAIN, service):
